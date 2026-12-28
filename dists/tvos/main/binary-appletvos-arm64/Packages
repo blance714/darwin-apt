@@ -4172,6 +4172,28 @@ Description: Pattern scanning and text processing language
  Mawk is smaller and much faster than gawk. It has some compile-time
  limits such as NF = 32767 and sprintf buffer = 1020.
 
+Package: mise
+Version: 2026.2.10
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 22488
+Depends: libiosexec1 (>= 1.3.1)
+Recommends: ca-certificates, git, curl, bash
+Filename: pool/main/m/mise/mise_2026.2.10_appletvos-arm64.deb
+Size: 10492410
+MD5sum: 2e8927803c3f6ad311756e63e34c539a
+SHA1: 44efa08f35ce4568e64297cc0fd0c128366650b9
+SHA256: 396d1288cb46b3c59c4680a75c275bd5516be8682e8f697f46435aef52cd47f4
+Section: Development
+Priority: optional
+Description: Polyglot runtime manager, env var loader, and task runner
+ mise (mise-en-place) is a front-end to your dev env: it manages dev tool
+ versions (like asdf/nvm/pyenv/rbenv), manages project environment variables
+ (like direnv), and runs project tasks (like make).
+ .
+ Built for rootless tvOS with built-in support for the precompiled tvOS
+ Node.js mirror (https://apt.blance714.site/mise/node/).
+
 Package: nano
 Version: 9.2
 Architecture: appletvos-arm64
