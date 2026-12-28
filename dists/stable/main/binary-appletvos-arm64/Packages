@@ -2804,6 +2804,57 @@ Description: implementation of QUIC protocol (development)
  .
  This package contains the development files.
 
+Package: libnode-dev
+Version: 22.24.0
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 1444
+Depends: libnode127 (= 22.24.0), libbrotli-dev, libc-ares-dev, libicu-dev, libnghttp2-dev, libsqlite3-dev, libssl-dev, libuv1-dev, libzstd-dev
+Conflicts: libnode-lts-dev
+Replaces: libnode-lts-dev
+Provides: libv8-dev
+Filename: pool/main/l/libnode-dev/libnode-dev_22.24.0_appletvos-arm64.deb
+Size: 274146
+MD5sum: ed4f69e28718425f48035672bdc70551
+SHA1: ba7cf4fe67abc88c146c9c14faa02d71e4610ee4
+SHA256: ea2f6c502155cef7438c6077d0f0959f2d87bb02a1d5cb6c0150a752069b9c58
+Section: Development
+Description: evented I/O for V8 javascript (development files)
+ Node.js is a platform built on Chrome's JavaScript runtime for easily
+ building fast, scalable network applications. Node.js uses an
+ event-driven, non-blocking I/O model that makes it lightweight and
+ efficient, perfect for data-intensive real-time applications that run
+ across distributed devices.
+ .
+ This package provides development headers for libnode127.
+
+Package: libnode127
+Version: 22.24.0
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 31276
+Depends: libiosexec1 (>= 1.3.1), libbrotli1, libc-ares2, libicu79, libnghttp2-14, libsqlite3-1, libssl4, libuv1, libzstd1
+Filename: pool/main/l/libnode127/libnode127_22.24.0_appletvos-arm64.deb
+Size: 9894042
+MD5sum: 14268a6650b4a76d1ada7e28faab2fac
+SHA1: cf1c3f0d4f6de98a579e208ff5515dd8fffc8573
+SHA256: eddec5ba630b36a87bc064589f300807f6f8091ee1540cb63bc19a836080f5d0
+Section: Libraries
+Description: evented I/O for V8 javascript - runtime library
+ Node.js is a platform built on Chrome's JavaScript runtime for easily
+ building fast, scalable network applications. Node.js uses an
+ event-driven, non-blocking I/O model that makes it lightweight and
+ efficient, perfect for data-intensive real-time applications that run
+ across distributed devices.
+ .
+ Node.js is bundled with several useful libraries to handle server
+ tasks:
+ .
+ System, Events, Standard I/O, Modules, Timers, Child Processes, POSIX,
+ HTTP, Multipart Parsing, TCP, DNS, Assert, Path, URL, Query Strings.
+ .
+ This package provides the dynamic library for Node.js.
+
 Package: libnpth0
 Version: 1.8
 Architecture: appletvos-arm64
@@ -3892,6 +3943,38 @@ Description: Universally Unique ID library
  multiple purposes, from tagging objects with an extremely short lifetime
  to reliably identifying very persistent objects across a network.
 
+Package: libuv1
+Version: 1.53.0
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 240
+Depends: libiosexec1 (>= 1.3.1), libiosexec1
+Filename: pool/main/l/libuv1/libuv1_1.53.0_appletvos-arm64.deb
+Size: 90846
+MD5sum: baf9686e0e7b3b54b5228904cafb2678
+SHA1: c9963a964551dbeef16150f4ae88640ab9050c20
+SHA256: 39b13ee8e569b8a10aadf793cea53f1b6a8612577c3f068a71486ec899878b95
+Section: Libraries
+Priority: optional
+Multi-Arch: foreign
+Description: asynchronous event notification library - runtime library
+
+Package: libuv1-dev
+Version: 1.53.0
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 1572
+Depends: libuv1 (= 1.53.0)
+Filename: pool/main/l/libuv1-dev/libuv1-dev_1.53.0_appletvos-arm64.deb
+Size: 697728
+MD5sum: bfcc9e8ac3487ab0f83c1ab2640c6862
+SHA1: 58f5b98f3abac0383945cc467908c4cdfc27186e
+SHA256: b293d898aa2f4345ad9f25ff54f7256e2ebc0a6911d1c36fad79fb4fe1d20bcd
+Section: Development
+Priority: optional
+Multi-Arch: foreign
+Description: asynchronous event notification library - development files
+
 Package: libwget5
 Version: 2.3.0
 Architecture: appletvos-arm64
@@ -4309,6 +4392,37 @@ Description: server implementing HTTP/2 protocol
  This is a standalone server implementing the HTTP/2 protocol with
  HTTP/1.1 fallback for clients that do not support it. It can be used
  to serve files from a local directory.
+
+Package: nodejs
+Version: 22.24.0
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 16532
+Depends: libiosexec1 (>= 1.3.1), libnode127 (= 22.24.0)
+Recommends: ca-certificates
+Conflicts: nodejs-lts, npm
+Replaces: nodejs-lts, npm
+Provides: nodejs-lts, npm
+Filename: pool/main/n/nodejs/nodejs_22.24.0_appletvos-arm64.deb
+Size: 2497234
+MD5sum: a0946efa3cba82de27b9bf8bc2329f49
+SHA1: 294c3835ba7306164505c7e070bf6a5dd73f6e4b
+SHA256: 40bdf344d8384be8032c78d86dfae28eea27e02c42c997c1fc32356d69a1d8fa
+Section: Scripting
+Description: evented I/O for V8 javascript - runtime executable
+ Node.js is a platform built on Chrome's JavaScript runtime for easily
+ building fast, scalable network applications. Node.js uses an
+ event-driven, non-blocking I/O model that makes it lightweight and
+ efficient, perfect for data-intensive real-time applications that run
+ across distributed devices.
+ .
+ Node.js is bundled with several useful libraries to handle server
+ tasks:
+ .
+ System, Events, Standard I/O, Modules, Timers, Child Processes, POSIX,
+ HTTP, Multipart Parsing, TCP, DNS, Assert, Path, URL, Query Strings.
+ .
+ This package includes the node runtime, npm, npx, and corepack.
 
 Package: openssh
 Version: 1:0
