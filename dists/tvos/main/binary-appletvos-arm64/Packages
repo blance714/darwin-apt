@@ -4173,17 +4173,17 @@ Description: Pattern scanning and text processing language
  limits such as NF = 32767 and sprintf buffer = 1020.
 
 Package: mise
-Version: 2026.2.10
+Version: 2026.2.10-1
 Architecture: appletvos-arm64
 Maintainer: Procursus Team <support@procurs.us>
-Installed-Size: 22488
+Installed-Size: 22484
 Depends: libiosexec1 (>= 1.3.1)
 Recommends: ca-certificates, git, curl, bash
-Filename: pool/main/m/mise/mise_2026.2.10_appletvos-arm64.deb
-Size: 10492410
-MD5sum: 2e8927803c3f6ad311756e63e34c539a
-SHA1: 44efa08f35ce4568e64297cc0fd0c128366650b9
-SHA256: 396d1288cb46b3c59c4680a75c275bd5516be8682e8f697f46435aef52cd47f4
+Filename: pool/main/m/mise/mise_2026.2.10-1_appletvos-arm64.deb
+Size: 10469044
+MD5sum: f9c77f55d3a553c55e101dc427f2d546
+SHA1: 4b7db23c725d58bac4a984a3fee288b7ef906405
+SHA256: 0caf27ef5bd26d6f634c707721d0da77adc24dc66bdf9827998e234ee3ec6415
 Section: Development
 Priority: optional
 Description: Polyglot runtime manager, env var loader, and task runner
