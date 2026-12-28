@@ -454,7 +454,8 @@ def generate_index_html(
       color: var(--muted);
       margin-top: 2px;
       font-family: var(--mono);
-      word-break: break-all;
+      overflow-wrap: break-word;
+      word-break: normal;
     }}
     .card {{
       background: var(--bg-card);
@@ -462,6 +463,8 @@ def generate_index_html(
       border-radius: var(--radius);
       padding: 20px;
       margin-bottom: 20px;
+      max-width: 100%;
+      overflow: hidden;
     }}
     .card h2 {{
       margin: 0 0 12px;
@@ -473,12 +476,15 @@ def generate_index_html(
     }}
     .setup-grid {{
       display: grid;
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
       gap: 16px;
+    }}
+    .setup-grid > div {{
+      min-width: 0;
     }}
     @media (min-width: 860px) {{
       .setup-grid {{
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       }}
     }}
     .snippet-label {{
@@ -489,6 +495,16 @@ def generate_index_html(
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
+    }}
+    .snippet-label > span {{
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }}
+    .snippet-note {{
+      margin: 6px 0 0;
+      font-size: 12px;
+      color: var(--muted);
     }}
     pre {{
       margin: 0;
@@ -496,6 +512,7 @@ def generate_index_html(
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 12px 14px;
+      max-width: 100%;
       overflow-x: auto;
       font-family: var(--mono);
       font-size: 12.5px;
@@ -503,6 +520,7 @@ def generate_index_html(
       line-height: 1.5;
     }}
     button.copy-btn {{
+      flex-shrink: 0;
       background: var(--bg-elev);
       color: var(--text);
       border: 1px solid var(--border);
@@ -679,10 +697,17 @@ def generate_index_html(
           <pre id="cmd-oneliner">curl -fsSL {html.escape(base_url)}/setup.sh | sudo sh</pre>
 
           <div class="snippet-label" style="margin-top:14px">
-            <span>Sileo / Zebra / Flat APT Repo</span>
+            <span>Sileo / Zebra Repo URL (paste directly)</span>
+            <button class="copy-btn" data-copy="cmd-sileo">Copy</button>
+          </div>
+          <pre id="cmd-sileo">{html.escape(base_url)}/</pre>
+
+          <div class="snippet-label" style="margin-top:14px">
+            <span>Flat CLI APT (zero-key quick add)</span>
             <button class="copy-btn" data-copy="cmd-flat">Copy</button>
           </div>
-          <pre id="cmd-flat">deb [signed-by=/var/jb/usr/share/keyrings/blance-archive-keyring.gpg] {html.escape(base_url)}/ ./</pre>
+          <pre id="cmd-flat">deb [trusted=yes] {html.escape(base_url)}/ ./</pre>
+          <p class="snippet-note">For verified flat APT, install the keyring first and swap <code>[trusted=yes]</code> for <code>[signed-by=/var/jb/usr/share/keyrings/blance-archive-keyring.gpg]</code>.</p>
         </div>
 
         <div>
@@ -695,6 +720,7 @@ URIs: {html.escape(base_url)}/
 Suites: {html.escape(primary_suite)}
 Components: {COMPONENTS}
 Signed-By: /var/jb/usr/share/keyrings/blance-archive-keyring.gpg</pre>
+          <p class="snippet-note">Using <code>setup.sh</code> installs the Ed25519 keyring and writes this file automatically (or swap <code>Signed-By</code> for <code>Trusted: yes</code> if skipping keyring setup).</p>
         </div>
       </div>
 
@@ -757,8 +783,10 @@ Signed-By: /var/jb/usr/share/keyrings/blance-archive-keyring.gpg</pre>
         const liveBase = window.location.origin + path;
         document.getElementById("cmd-oneliner").textContent =
           `curl -fsSL ${{liveBase}}/setup.sh | sudo sh`;
+        document.getElementById("cmd-sileo").textContent =
+          `${{liveBase}}/`;
         document.getElementById("cmd-flat").textContent =
-          `deb [signed-by=/var/jb/usr/share/keyrings/blance-archive-keyring.gpg] ${{liveBase}}/ ./`;
+          `deb [trusted=yes] ${{liveBase}}/ ./`;
         document.getElementById("cmd-deb822").textContent =
 `Types: deb
 URIs: ${{liveBase}}/

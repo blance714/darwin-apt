@@ -6,7 +6,7 @@ Version: 1.0
 Architectures: appletvos-arm64 all
 Components: main
 Description: Rootless APT repository for Apple platforms (tvOS & iOS, /var/jb)
-Date: Mon, 28 Dec 2026 09:55:04 +0000
+Date: Mon, 28 Dec 2026 10:09:33 +0000
 MD5Sum:
  48e5e204a250f22153e0248fd195041e           145893 Packages
  5cb29610e24f52ff188ca63dcbbfe851            39705 Packages.gz
