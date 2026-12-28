@@ -3328,33 +3328,33 @@ Description: C library for the Public Suffix List
  This package contains runtime libraries.
 
 Package: libpython3.15
-Version: 3.15.3
+Version: 3.15.3-1
 Architecture: appletvos-arm64
 Maintainer: Procursus Team <support@procurs.us>
 Installed-Size: 32556
 Depends: libiosexec1 (>= 1.3.1), libncursesw6 (>= 6.0), libreadline8 (>= 8.0), libssl4, libffi8, liblzma5 (>= 5.2.5), libgdbm6, libintl8, firmware (>= 14.0) | libexpat1, libcrypt2, libsqlite3-1, libuuid16, libzstd1
 Conflicts: python3.15 (<< 3.9.5)
 Replaces: python3.15 (<< 3.9.5)
-Filename: pool/main/l/libpython3.15/libpython3.15_3.15.3_appletvos-arm64.deb
-Size: 8985782
-MD5sum: ae07aedda636bb539a55d127d5f9fff9
-SHA1: 8fc9fb404843ef1f8b64051a87eba04ead09ab56
-SHA256: d423c86c19b871a19d873364668b156033b30922556340a975b28a570975e1d8
+Filename: pool/main/l/libpython3.15/libpython3.15_3.15.3-1_appletvos-arm64.deb
+Size: 8985920
+MD5sum: 4a2dae1c4d312a6f21193a98c51b1417
+SHA1: 0cf3c05fb6e361ec5bd68c30239764a731e253bd
+SHA256: d379c13b7e8e1cbc36beb65b4436a628f3e2b5b815b14dabf2c530ef2732773b
 Section: Libraries
 Priority: optional
 Description: Interpreted, interactive, object-oriented programming language. Contains the standard library and other shared libraries.
 
 Package: libpython3.15-dev
-Version: 3.15.3
+Version: 3.15.3-1
 Architecture: appletvos-arm64
 Maintainer: Procursus Team <support@procurs.us>
 Installed-Size: 3224
-Depends: libpython3.15 (= 3.15.3), libcrypt-dev, firmware (>= 14.0) | libexpat1-dev
-Filename: pool/main/l/libpython3.15-dev/libpython3.15-dev_3.15.3_appletvos-arm64.deb
-Size: 496674
-MD5sum: 2810db6404adb044ba1a96b2b72681e9
-SHA1: d3c7daf38c2182097b553f0f6f65a16ae7711774
-SHA256: 015815ead58429fad48e645045bac920c0a61e20e0a353f76e65a437409b8721
+Depends: libpython3.15 (= 3.15.3-1), libcrypt-dev, firmware (>= 14.0) | libexpat1-dev
+Filename: pool/main/l/libpython3.15-dev/libpython3.15-dev_3.15.3-1_appletvos-arm64.deb
+Size: 496820
+MD5sum: 06f6d7e9f6a195cabc56365658d4e9fb
+SHA1: 81ac28c8e5f1ac54a1ea1a20aae893998af9b272
+SHA256: bd9e4d676cae837cd28b5e2b4a97d59b87cc8434e8706a1ad95d45b2e01e923e
 Section: Development
 Priority: optional
 Description: Interpreted, interactive, object-oriented programming language. Contains the header files necessary for developing.
@@ -4621,16 +4621,16 @@ Description: Explore the Public Suffix List
  the Public Suffix List.
 
 Package: python3
-Version: 3.15.3
+Version: 3.15.3-1
 Architecture: appletvos-arm64
 Maintainer: Procursus Team <support@procurs.us>
 Installed-Size: 16
 Depends: python3.15
-Filename: pool/main/p/python3/python3_3.15.3_appletvos-arm64.deb
-Size: 5784
-MD5sum: 6f93a2fffb04b3f807b21c7c15ad9a66
-SHA1: ac68aac8d7664889db4a36a928b47441ef975b9d
-SHA256: 7a89b8c0e3496938f43b793699089c2a9cfd27beace7ed4648fcbf0bc3f606f1
+Filename: pool/main/p/python3/python3_3.15.3-1_appletvos-arm64.deb
+Size: 5788
+MD5sum: e6702f59177b941e3a972c62ef90547b
+SHA1: 87da024e115ae6db48f6e1b754b1bce4e83f7240
+SHA256: ca7aa20a28950170cf998964504f4e5d53fd84b132a237e4b100c9f25c42677d
 Section: Scripting
 Priority: optional
 Description: Interpreted, interactive, object-oriented programming language.
@@ -4638,16 +4638,16 @@ Description: Interpreted, interactive, object-oriented programming language.
  After installing pip, place an SDK for your platform in /usr/share/SDKs. (e.g. /usr/share/SDKs/iPhoneOS.sdk)
 
 Package: python3.15
-Version: 3.15.3
+Version: 3.15.3-1
 Architecture: appletvos-arm64
 Maintainer: Procursus Team <support@procurs.us>
 Installed-Size: 116
-Depends: libiosexec1 (>= 1.3.1), libpython3.15 (= 3.15.3)
-Filename: pool/main/p/python3.15/python3.15_3.15.3_appletvos-arm64.deb
-Size: 20822
-MD5sum: 5106ffa0933944d14336efd2809747d6
-SHA1: 6c9ea01c507969cb692f0301fba2087c5380754d
-SHA256: aa717df8e5779129214cb0df1b201a020977d1e64b1e134f3567a2eb09c9be52
+Depends: libiosexec1 (>= 1.3.1), libpython3.15 (= 3.15.3-1)
+Filename: pool/main/p/python3.15/python3.15_3.15.3-1_appletvos-arm64.deb
+Size: 20824
+MD5sum: 423b903694b5cc8b29d2f667f23d39f9
+SHA1: c9d0c065f64fba61fe4eefc352b8ffabc5fa5e0d
+SHA256: 9fa05241b00400226f85defaf9559264ff963478a214832390944ac76b59cac7
 Section: Scripting
 Priority: optional
 Description: Interpreted, interactive, object-oriented programming language.

@@ -9,32 +9,32 @@ Version: 1.0
 Architectures: appletvos-arm64 all
 Components: main
 Description: Rootless APT repository for Apple platforms (tvOS & iOS, /var/jb)
-Date: Mon, 28 Dec 2026 15:32:56 +0000
+Date: Mon, 28 Dec 2026 15:44:27 +0000
 MD5Sum:
- 646c15b8838936425131b85ff93f7e24           206944 Packages
- e7cf267751d2303f0fd611017ab60d3f            58742 Packages.gz
- 7df0a65382e778ed676984dd6a4edd97            48176 Packages.xz
- 640d58b9316806570b90bc3c98c8454b            49560 Packages.zst
+ bb62214c57534469b9ac29bbd622b5d0           206964 Packages
+ 970858f3d9449ca9bfec83b696466a28            58750 Packages.gz
+ 3f0c19e904abe5709c84edee82c8a247            48180 Packages.xz
+ 0b9c9cb6c13522d58bddec81a96d56fc            49568 Packages.zst
 SHA1:
- e0b87b9e6491700233b0dd6fe0f2698058619f4f           206944 Packages
- 222ccd05b7d761439cd3ac0d97393f4406ac918c            58742 Packages.gz
- 6d17028a1a13694629b461502f2ed445f4991d55            48176 Packages.xz
- 3fab2f241b5edf01a323f420b4790fc139d216dd            49560 Packages.zst
+ e1c4d09ababb5085d3ad51d938d8685556296e12           206964 Packages
+ 6580972376c6a2d673624754ca86a5b76e6d8466            58750 Packages.gz
+ 8ebfec7f2536c35622f22fbdf61e793bf6f963b5            48180 Packages.xz
+ 54e78d1c95b9a1d858f161520ed7e5e28780205f            49568 Packages.zst
 SHA256:
- a4f1fcaa103bd317f5340f67465849783e8b07dad02304b97c889869c3bc0f7d           206944 Packages
- ba3792db0e8c6483d34b41c4d7acc2142c2dad4b7191c541d27ac591768c1bce            58742 Packages.gz
- d8f8afd80ec4fb2678a07a39022b1383efa43488049c25c51473d60abf67de26            48176 Packages.xz
- fda26152f525b3b8d4a2aa8b0b6696031895fdb6411a0678841d566b7042fe17            49560 Packages.zst
+ a48e855b1e032ad713450d7e5148b97fbd3603d8e84bc52e10331a5d7dd647f6           206964 Packages
+ 46c97255139560edfd668c6540fa61eb20a00e8b51083bb02b388a669b7896f8            58750 Packages.gz
+ 38203789e5429202a74180496983b9913f952669ae75ebfb965c18ae05cda81c            48180 Packages.xz
+ 09c21b9c0ef6e7928ba7c94dafe6aa906ec036105ae094aeaf1d6075498b9014            49568 Packages.zst
 SHA512:
- 3b478fd4dc4504e57fb1f6dd22551da69eef1c8bb936700f1450f0afd80ab4b7bbe47d786d66750da2502ce29c2b1a3e6f76b3356c986e9d41583413aba83951           206944 Packages
- 0c1eedd6b5939b204e5b8c96258d65fb2a095c47ce18008e7e065491c0cb0cffc21605e18bfa252473b87b100cf26f3da0634ce75cc6bec4588f2850e82b724d            58742 Packages.gz
- 249e15c6b439fbc69b3e46972351c5ee84f4f863961f410cfed69e7424af40aad62cc55a3502f5e65aecd5665fa126631ff8fa904a30f733b7b1820d298e07bd            48176 Packages.xz
- ac604ee1404b4043e037f7b2758dc93d8ea97ade7a33e0b5df9b2ed10b87d670e7378ef43e3b0dfc4fe6aeaefdd1386704a08a8a389daeb58180b114ccedd478            49560 Packages.zst
+ 1dfd4b40af39cd738192a07a5c3391704de74a538178863e0b57fac94fbfd649df4548e467294fadb61a87e14122a2628f039953f4155ad2a15267ca05dd523f           206964 Packages
+ ecf58fdf475dd47639d7bf0c6f0bfcdd5b4630842dbce0b9bc056f790b429d086c2b40c4800f7fc7fc596ca772bf090086090019ef28f57ab7106d961c807d38            58750 Packages.gz
+ 6fb37963ab81329b96eb88d70025e66b8a92d4bc73cdc4bdafbd47e6435f4a5467c100d34d7e1fd87d8029daea9a80f3e44475bed423c4b01878b57f25e0ca05            48180 Packages.xz
+ bd3f2fb7881e10a2f5269886f320893e574bf88fa16372376d08fbb17ae09f0a25db9faf143b55f89f5623a39ee9f96180312a403c3cfa50b611e2c43f9ede67            49568 Packages.zst
 -----BEGIN PGP SIGNATURE-----
 
-iJEEARYKADkWIQQA+Xmsx9iDauj5Wvb+LDBsCkDZuAUCazKBKBsUgAAAAAAEAA5t
-YW51MiwyLjUrMS4xMiwwLDMACgkQ/iwwbApA2bjcQQD/Y8+cLnTPyBBG9P4NeekL
-piL+rBKWtfY42TOgHMbpK7sA/RLFEaFvlk4j4/B7SCqH0Zqu+u/sTkFMAZuZu/Pb
-GQYN
-=+pSN
+iJEEARYKADkWIQQA+Xmsx9iDauj5Wvb+LDBsCkDZuAUCazKD3BsUgAAAAAAEAA5t
+YW51MiwyLjUrMS4xMiwwLDMACgkQ/iwwbApA2bgfvgD/cy+R551uMbePTR6ad49k
+RnGCcG4OB61paOvkuewP5XkA/1OPi0fPRSMf3UM34paOsT3cGdOaK0KIM7Phq7fQ
+il0J
+=37pI
 -----END PGP SIGNATURE-----
