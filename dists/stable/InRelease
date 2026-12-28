@@ -9,7 +9,7 @@ Version: 1.0
 Architectures: appletvos-arm64 all
 Components: main
 Description: Rootless APT repository for Apple platforms (tvOS & iOS, /var/jb)
-Date: Mon, 28 Dec 2026 10:09:33 +0000
+Date: Mon, 28 Dec 2026 12:09:56 +0000
 MD5Sum:
  48e5e204a250f22153e0248fd195041e           145893 main/binary-appletvos-arm64/Packages
  5cb29610e24f52ff188ca63dcbbfe851            39705 main/binary-appletvos-arm64/Packages.gz
@@ -56,9 +56,9 @@ SHA512:
  cb5b1da625ae0e1cb1aadcaaeeb77ebbeda2920af61ff6ee926be67f1889fac14dcb985623a3c5edc7caba41e2bf17b9411632e9d822f0eab43646a9367164c5              120 main/binary-all/Release
 -----BEGIN PGP SIGNATURE-----
 
-iJEEARYKADkWIQQA+Xmsx9iDauj5Wvb+LDBsCkDZuAUCazI1XRsUgAAAAAAEAA5t
-YW51MiwyLjUrMS4xMiwwLDMACgkQ/iwwbApA2bigWQEA3GWo1EA9+r5lt1rnqOL/
-O7SQrh8g2ZryO1l/KBoIG3gBAMqrJTeSCWVphpsGWDlhO6DSap8ycmQyDTiNjCHz
-pPgJ
-=iZoD
+iJEEARYKADkWIQQA+Xmsx9iDauj5Wvb+LDBsCkDZuAUCazJRlBsUgAAAAAAEAA5t
+YW51MiwyLjUrMS4xMiwwLDMACgkQ/iwwbApA2bjWbAD+M60XOM6Moi/AFOzo4Kc8
+h5wdHVjYwCyF6htLYa/dddcA/3Mf1NR2BfKSxAgH9zrZTc0JzTqneMxpqj81G3Vz
+++4F
+=1HGn
 -----END PGP SIGNATURE-----
