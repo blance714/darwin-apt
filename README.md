@@ -57,7 +57,7 @@ git add -A && git commit -m "Update APT packages" && git push
 
 ## Cloudflare Pages Deployment Settings
 
-- **Git Repository**: `blance714/apt`
+- **Git Repository**: `blance714/darwin-apt`
 - **Production branch**: `main`
 - **Framework preset**: `None`
 - **Build command**: *(leave empty)*
