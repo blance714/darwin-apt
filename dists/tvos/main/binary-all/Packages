@@ -35,6 +35,30 @@ Description: Common CA certificates
  .
  Please note that Procursus can neither confirm nor deny whether the certificate authorities whose certificates are included in this package have in any way been audited for trustworthiness or RFC 3647 compliance. Full responsibility to assess them belongs to the local system administrator.
 
+Package: gnupg
+Version: 2.5.21
+Architecture: all
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 5536
+Depends: dirmngr (= 2.5.21), gnupg-utils (= 2.5.21), gpg (= 2.5.21), gpg-agent (= 2.5.21), gpg-wks-client (= 2.5.21), gpg-wks-server (= 2.5.21), gpgconf(= 2.5.21), gpgsm (= 2.5.21), gpgv (= 2.5.21), scdaemon (= 2.5.21), pinentry
+Conflicts: gnupg2
+Replaces: gnupg2
+Filename: pool/main/g/gnupg/gnupg_2.5.21_all.deb
+Size: 1248206
+MD5sum: b0644ebc188b5e5d28dd5944fd22fea4
+SHA1: 8bc6326b4aadfb55b70bc8ae4ac173a82a72b772
+SHA256: 6cadf595fbbd32ac8c46e58b3975f002ece12f2ba6686c780a3a1a25e67bdbcd
+Section: Security
+Priority: standard
+Description: GNU privacy guard - a free PGP replacement
+ GnuPG is GNU's tool for secure communication and data storage.
+ It can be used to encrypt data and to create digital signatures.
+ It includes an advanced key management facility and is compliant
+ with the proposed OpenPGP Internet standard as described in RFC4880.
+ .
+ This package contains the full suite of GnuPG tools for cryptographic
+ communications and data storage.
+
 Package: libssl-doc
 Version: 4.0.4
 Architecture: all
