@@ -52,10 +52,10 @@ Maintainer: Procursus Team <support@procurs.us>
 Installed-Size: 704
 Depends: liblzma5 (>= 5.2.5)
 Filename: pool/main/a/autopoint/autopoint_1.0_appletvos-arm64.deb
-Size: 668402
-MD5sum: 0984319b1a4f6eb459e6fc5acf1559ef
-SHA1: e80b03d9e98ae95b0a5d4e1f73e7cb231bb7edae
-SHA256: bcae2fe9b5d2d996b0368da14c3a92869df7fc67b4ddb6879e19ea1f36a1f2a4
+Size: 668412
+MD5sum: b5a50ec678712410edf331786b28fe69
+SHA1: 5135ba570f4a96245f3a7355a085c75c43ac10f8
+SHA256: 8c86c591f7472f78c1764f7426578bcdbd6888297cda8a8133e63a4167c19855
 Section: Development
 Priority: optional
 Homepage: http://www.gnu.org/software/gettext/
@@ -135,10 +135,10 @@ Maintainer: Procursus Team <support@procurs.us>
 Installed-Size: 96
 Depends: libiosexec1 (>= 1.3.1), libbrotli1 (= 1.2.1)
 Filename: pool/main/b/brotli/brotli_1.2.1_appletvos-arm64.deb
-Size: 18450
-MD5sum: 73988b9a1a9c1ad965d60120955d88d6
-SHA1: c779b80a8c35a24cdb525898eea364d238a68837
-SHA256: e8b9f05943a73ac1cd56322f28c545337882d7bfe95cb6d8af296d44fbf86724
+Size: 18432
+MD5sum: 5842bbfbc86e15108af6b85fd9f4602d
+SHA1: 6b20cd0f812b19f3c9417ac187ed22fd3dd1b17a
+SHA256: 793198a951125e860934e6c42809f87bb2196fc513feb96d7133de9603a32ebb
 Section: Utilities
 Priority: optional
 Homepage: https://www.brotli.org/
@@ -176,10 +176,10 @@ Architecture: all
 Maintainer: Procursus Team <support@procurs.us>
 Installed-Size: 192
 Filename: pool/main/c/ca-certificates/ca-certificates_20261228_all.deb
-Size: 108280
-MD5sum: abe43411fa5826440e8b2ea432ef8db3
-SHA1: 66e15a6d4a58a01ab51adecdfae8bd510717989a
-SHA256: 69e3df1de4e0fe4896e1a992c3592a7dcc8fc1c6da343f37a467c3545f5f5190
+Size: 108270
+MD5sum: 7cd496c9f2e77edf7c22cda881f95a0b
+SHA1: 43e1e49432e4acaf1c0f4db924f8a3a1c70f473f
+SHA256: 339a381260128145739f5f48c4ac24e842615b204382d7ad0adc19da57f4b734
 Section: Utilities
 Priority: optional
 Multi-Arch: foreign
@@ -360,10 +360,10 @@ Depends: libiosexec1 (>= 1.3.1), gpgconf (= 2.5.21), libassuan9, libgcrypt20, li
 Conflicts: gnupg2, gnupg (<< 2.5.21)
 Replaces: gnupg2
 Filename: pool/main/d/dirmngr/dirmngr_2.5.21_appletvos-arm64.deb
-Size: 286408
-MD5sum: bdf8c6ed9fe624ba5dd8cf051e6b3493
-SHA1: 0e2ba3c175488ad60f8527cb6aa0ba6424062a72
-SHA256: e984b1015918a898323483f67fb2eac64e8cf13a733a2e96260d320624065652
+Size: 286426
+MD5sum: 7ca35ddf63fafb89c437855ebca6473a
+SHA1: 2fb0299319077c0f4f09b619edd42ffbde3d73df
+SHA256: 8d72c07748160a6454306df577690de485b37ffbae4fd1a903836610bf2df933
 Section: Security
 Priority: standard
 Description: GNU privacy guard - network certificate management service
@@ -520,6 +520,34 @@ Multi-Arch: foreign
 Homepage: http://www.gnu.org/software/findutils/
 Description: indexes and searches filesystems
 
+Package: gdbmtool
+Version: 1.26
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 436
+Depends: libiosexec1 (>= 1.3.1), libgdbm6 (= 1.26), libreadline8 (>= 8.0), libintl8, libncursesw6
+Suggests: libgdbm6-locale
+Conflicts: libgdbm (<< 1.26)
+Filename: pool/main/g/gdbmtool/gdbmtool_1.26_appletvos-arm64.deb
+Size: 99280
+MD5sum: 625673affbf772fa477023d09967840b
+SHA1: 9178209387a820325959dba678407a3a31390c0f
+SHA256: 3bf1bdba3eb45e6c966f025da84180e9336f01de2fa25f80b940aa482d5f6e89
+Section: Utilities
+Description: GNU dbm database routines (command line tools)
+ GNU dbm ('gdbm') is a library of database functions that use extendible
+ hashing and works similarly to the standard UNIX 'dbm' functions.
+ .
+ The basic use of 'gdbm' is to store key/data pairs in a data file, thus
+ providing a persistent version of the 'dictionary' Abstract Data Type
+ ('hash' to perl programmers).
+ .
+ This package includes following command line tools:
+ .
+  * gdbm_dump -- dump database content into system-independant format
+  * gdbm_load -- recreate database from dump, created by gdbm_dump
+  * gdbmtool -- view and modify an existing database or to create a new one.
+
 Package: gettext
 Version: 1.0
 Architecture: appletvos-arm64
@@ -527,10 +555,10 @@ Maintainer: Procursus Team <support@procurs.us>
 Installed-Size: 16356
 Depends: libiosexec1 (>= 1.3.1), libncursesw6, gettext-base, libintl8, libtextstyle0v5, libunistring5
 Filename: pool/main/g/gettext/gettext_1.0_appletvos-arm64.deb
-Size: 1953190
-MD5sum: 5c5101e66d9f7dabc8ccea6c70ed096b
-SHA1: 7e2e209232d07ec455a0c7dfbd02f1949fcf84dd
-SHA256: d2efd9da1b2e4673315b47fa16326a0177d6bb263c105e99707e1ef1704d354c
+Size: 1953170
+MD5sum: 238791f6c765d0b7775164bb08c6adbe
+SHA1: 911aa8748e100deef78fcde4670d7d8f104f83df
+SHA256: b99829add09004a56c02fddfcb04386b10bb22bf9f6060031dfddca54f2a792e
 Section: System
 Priority: optional
 Homepage: http://www.gnu.org/software/gettext/
@@ -546,9 +574,9 @@ Conflicts: gettext (<< 1.0)
 Replaces: gettext (<< 1.0)
 Filename: pool/main/g/gettext-base/gettext-base_1.0_appletvos-arm64.deb
 Size: 87464
-MD5sum: 7939fe669c494ed904e3b3d6ababa137
-SHA1: f56ab2f510347b2ea024578d7d303d50b958ba31
-SHA256: e0165241c811f085920477bf77a63d4db1e2cb9e93c9bd0d3c357699bd24664e
+MD5sum: 2b5d0d2ed9160a1a12e77a1816431f56
+SHA1: 1f8aa43e733a7124e88ac814567ac23bc386f0cd
+SHA256: 4f42cdd25a6d721f8293dabf4bf149c031ac3f45fc5ef76ecbfa8527fa5365f7
 Section: System
 Priority: optional
 Homepage: http://www.gnu.org/software/gettext/
@@ -572,6 +600,29 @@ Section: Localizations
 Priority: important
 Description: Locale files necessary for command line tool translation.
 
+Package: git
+Version: 2.56.1
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 29588
+Depends: libiosexec1 (>= 1.3.1), libcurl4, libssl4, libintl8, libpcre2-8-0, libidn2-0, firmware (>= 14.0) | libexpat1, pager
+Filename: pool/main/g/git/git_2.56.1_appletvos-arm64.deb
+Size: 9135262
+MD5sum: 30166e9d9c1e5ded082b38a890491503
+SHA1: 2ee170b7ca3b493e2f74edecaf1272ad959388a8
+SHA256: 54b420ec1e015f42ae371be914ed05680b02bd620378ef0d9c8166d16da8c7ef
+Section: Data_Storage
+Priority: optional
+Description: fast, scalable, distributed revision control system
+ Git is popular version control system designed to handle very large
+ projects with speed and efficiency; it is used for many high profile
+ open source projects, most notably the Linux kernel.
+ .
+ Git falls in the category of distributed source code management tools.
+ Every Git working directory is a full-fledged repository with full
+ revision tracking capabilities, not dependent on network access or a
+ central server.
+
 Package: gnupg
 Version: 2.5.21
 Architecture: all
@@ -581,10 +632,10 @@ Depends: dirmngr (= 2.5.21), gnupg-utils (= 2.5.21), gpg (= 2.5.21), gpg-agent (
 Conflicts: gnupg2
 Replaces: gnupg2
 Filename: pool/main/g/gnupg/gnupg_2.5.21_all.deb
-Size: 1248208
-MD5sum: ac850cbcf5adadcc63ab8246013b07f7
-SHA1: b2f63f73e34da0f6b8d2894a52032042d8103cf3
-SHA256: 2715dc168c9082f244cc0bf4553bcda84454d45b4912a930137c738c1856dbab
+Size: 1248206
+MD5sum: b0644ebc188b5e5d28dd5944fd22fea4
+SHA1: 8bc6326b4aadfb55b70bc8ae4ac173a82a72b772
+SHA256: 6cadf595fbbd32ac8c46e58b3975f002ece12f2ba6686c780a3a1a25e67bdbcd
 Section: Security
 Priority: standard
 Description: GNU privacy guard - a free PGP replacement
@@ -605,10 +656,10 @@ Depends: libiosexec1 (>= 1.3.1), libassuan9, libgcrypt20, libgpg-error0, libksba
 Conflicts: gnupg2, gnupg (<< 2.5.21)
 Replaces: gnupg2
 Filename: pool/main/g/gnupg-utils/gnupg-utils_2.5.21_appletvos-arm64.deb
-Size: 240456
-MD5sum: ab3580adf5413212e3534e4a513ff642
-SHA1: e6ec73d2b67e15ad931b2e042b2016bc68cd1289
-SHA256: 9c5415fc383f3d7220585e4a8dac927845888254c0949f3f0faf6054a7c3719a
+Size: 240440
+MD5sum: b15672a00f23ad24b307713902b885b9
+SHA1: 1b307d34385d775557c4df3e3081c512587924cd
+SHA256: 1556f4eb951c629ae668b3d428cabece29e18e89e78d03f8d572e80dcfb4abcd
 Section: Security
 Priority: standard
 Description: GNU privacy guard - utility programs
@@ -633,10 +684,10 @@ Installed-Size: 1392
 Depends: libiosexec1 (>= 1.3.1), libgnutls30 (>= 3.8.14), libintl8 (>= 0.20.0), libgmp10, libidn2-0, libunistring5, libnettle9, libhogweed7, libp11-kit0, libtasn1-6, libzstd1, libbrotli1
 Conflicts: gnutls (<< 1:0)
 Filename: pool/main/g/gnutls-bin/gnutls-bin_3.8.14_appletvos-arm64.deb
-Size: 333574
-MD5sum: fcf51b84179167872051acd8058b7df6
-SHA1: 29bf9b89d565f1c0bdbd5108ebedc40b2a5626fa
-SHA256: e1f717c5759b8ccd822d1902d7504507f26889dcb0df78af27683783d7dd9dc9
+Size: 333582
+MD5sum: 34e87c058ed50ec4eee3474b1cf54615
+SHA1: b821ffebc661b1457703bcce6bb3efd9ed83524a
+SHA256: b8793a65a5d140b664d49d0ecb72cf06ae32a11025ab83e6855f7e55aa4e2e7a
 Section: Utilities
 Priority: optional
 Description: GNU TLS library - commandline utilities
@@ -671,10 +722,10 @@ Depends: libiosexec1 (>= 1.3.1), libassuan9, libgcrypt20 (>= 1.10.3), libgpg-err
 Conflicts: gnupg2, gnupg (<< 2.5.21)
 Replaces: gnupg2
 Filename: pool/main/g/gpg/gpg_2.5.21_appletvos-arm64.deb
-Size: 638738
-MD5sum: 029a7255a0ba2ba72ff607cb275542a8
-SHA1: 73e1e6525e4ce7638833e30c92857b2a3b3bcd28
-SHA256: 8ba104703919950f7dc957e464be17a649f067f6186eb6129c547f5353112960
+Size: 638724
+MD5sum: 79899c738f7b5a213345f7a29f1c2d3b
+SHA1: ffe156225ab1aa22e3bf915b3ed53377b042433f
+SHA256: 90e7813fb16011a0faeaa7e955a9fd3cbe179741129253e4386f55450d393db1
 Section: Security
 Priority: standard
 Description: GNU Privacy Guard -- minimalist public key operations
@@ -698,10 +749,10 @@ Depends: libiosexec1 (>= 1.3.1), gpgconf (= 2.5.21), gpg (= 2.5.21), dirmngr (= 
 Conflicts: gnupg2, gnupg (<< 2.5.21)
 Replaces: gnupg2
 Filename: pool/main/g/gpg-agent/gpg-agent_2.5.21_appletvos-arm64.deb
-Size: 299678
-MD5sum: c6b700829a695e322ed965d9642d57de
-SHA1: 91343347962a23defdd223091217d5286de6d42b
-SHA256: 45785c9b6cc38588085912c3cfe2c23b17990ed3af1f3633cc1ec5f95c9b823d
+Size: 299670
+MD5sum: 58acba0caa44a5ceb3b97965a112a6cb
+SHA1: c1aa1a1d7eb9bde6be71a20d2687dc7e5b82eba5
+SHA256: a8335dcdcc0657056acd6733442e2ed61397b3801b58feb35eae2d68087d2ba0
 Section: Security
 Priority: standard
 Description: GNU privacy guard - cryptographic agent
@@ -726,10 +777,10 @@ Depends: libiosexec1 (>= 1.3.1), gpgconf (= 2.5.21), gpg (= 2.5.21), dirmngr (= 
 Conflicts: gnupg2, gnupg (<< 2.5.21)
 Replaces: gnupg2
 Filename: pool/main/g/gpg-wks-client/gpg-wks-client_2.5.21_appletvos-arm64.deb
-Size: 160744
-MD5sum: 5d4253e626aa3851ea585711cfadbe57
-SHA1: c83fd30c3c77ba6269782cbd3d616ca7ce66026b
-SHA256: 4185d737a12b91efd5480935d1ca4b6c39945f82e96d2777986c981b7ac608ad
+Size: 160736
+MD5sum: 663976d9686f0317d2332ee918c4f573
+SHA1: e82eccd6e1bf30a9cbdd42ac48a4e0c77d219a3a
+SHA256: 032ff6c0f7611abedc8c1a196ceec82a51a9fa9bc2b7de5b262d1293173f21a5
 Section: Security
 Priority: standard
 Description: GNU privacy guard - Web Key Service client
@@ -756,10 +807,10 @@ Depends: libiosexec1 (>= 1.3.1), gpgconf (= 2.5.21), gpg (= 2.5.21), libgcrypt20
 Conflicts: gnupg2, gnupg (<< 2.5.21)
 Replaces: gnupg2
 Filename: pool/main/g/gpg-wks-server/gpg-wks-server_2.5.21_appletvos-arm64.deb
-Size: 153892
-MD5sum: 850cc504ff90452644acf6785a07c915
-SHA1: 1073f3b330ea23f8918df341d398400ff19bb57d
-SHA256: 2e821fe470e97a447a07729f87de83a97dd1ab92e3a5b726c8d33f4b53d1db2a
+Size: 153880
+MD5sum: c930db1e80f5087c06a3cb2da9e14d1f
+SHA1: bbcc36c4493512a45c3386ab238594a8c9e88df6
+SHA256: e95475c06db606ffc2d6d933f26d345fede4dbce9cd31de5885596a305039631
 Section: Security
 Priority: standard
 Description: GNU privacy guard - Web Key Service server
@@ -786,10 +837,10 @@ Depends: libiosexec1 (>= 1.3.1), libassuan9, libgcrypt20 (>= 1.10.3), libgpg-err
 Conflicts: gnupg2, gnupg (<< 2.5.21)
 Replaces: gnupg2
 Filename: pool/main/g/gpgconf/gpgconf_2.5.21_appletvos-arm64.deb
-Size: 185748
-MD5sum: 1dd9d9fa08725634a0dc597d12e2c915
-SHA1: cdc2497691a06b791e7641093eb0c4bc0abc53a6
-SHA256: 42c9a62b4d65055d703d7d8be54b8dc322a22f1f37ae16c14430cbcb2e409b75
+Size: 185734
+MD5sum: d6ee5eb268d6b239f8a29d632eafedbf
+SHA1: 9d06662430620c4e299f98f368f82717158e839c
+SHA256: 453babb73a5fe54f79ba8be40c19063e822d1e7715c3713cccbb7408c91b4940
 Section: Security
 Priority: standard
 Description: GNU privacy guard - core configuration utilities
@@ -808,10 +859,10 @@ Installed-Size: 1004
 Depends: libiosexec1 (>= 1.3.1), libgpg-error0 (= 1.61)
 Conflicts: libgpg-error (<< 1.61)
 Filename: pool/main/g/gpgrt-tools/gpgrt-tools_1.61_appletvos-arm64.deb
-Size: 221918
-MD5sum: c7f63b3b777248d0de4c1754070bfd30
-SHA1: 1719412877f0fd89709a1992d9a9399cec2e1c70
-SHA256: 5964abf71f57a935a72d15babcda7fa83d45e77fe5968891eaccc56ba1014f85
+Size: 221926
+MD5sum: 73729d3d3c9942c405ebe53ef5e16cd4
+SHA1: 9aaa1fa834155c1950716c7472ccf9629021d75b
+SHA256: 485fbc19284b0c6e78c30950655ac18f69979bccb13a8f4a3764287e9b028d03
 Section: Utilities
 Priority: optional
 Multi-Arch: foreign
@@ -826,10 +877,10 @@ Depends: libiosexec1 (>= 1.3.1), gpgconf (= 2.5.21), libassuan9, libgcrypt20 (>=
 Conflicts: gnupg2, gnupg (<< 2.5.21)
 Replaces: gnupg2
 Filename: pool/main/g/gpgsm/gpgsm_2.5.21_appletvos-arm64.deb
-Size: 324386
-MD5sum: 6845fb26e31b184df9fcea161c8ad052
-SHA1: 3d0642994d96e7abb434d0c1fb2e45108b80920b
-SHA256: 5dd642e96ff2ec1092cb98038105ec1643adace5696ade92391b2c206676144f
+Size: 324380
+MD5sum: b5e4c1eeff2e5b346dcfd4d3cda7ee40
+SHA1: 181925a5b6f4518771b98af2ad96536e7b06fc0e
+SHA256: 48f5d237e7d975798110d69892e10f39d583278d57d812fb22a446501b2e028f
 Section: Security
 Priority: standard
 Description: GNU privacy guard - S/MIME version
@@ -851,10 +902,10 @@ Depends: libiosexec1 (>= 1.3.1), libassuan9, libgcrypt20 (>= 1.10.3), libgpg-err
 Conflicts: gnupg2, gnupg (<< 2.5.21)
 Replaces: gnupg2
 Filename: pool/main/g/gpgv/gpgv_2.5.21_appletvos-arm64.deb
-Size: 246854
-MD5sum: c3040ce12e5ccae86569f92e16edfef4
-SHA1: 1a50fb3a3b9cf4d6e6c4ffd04b40d119a0247777
-SHA256: cdbc849197b04fd6b5b43b6805fb5a5eb6074f230b0afcbc3c765c35aacb7e01
+Size: 246852
+MD5sum: 0a928c03e2fbd6a24e3dc5628a10ec3d
+SHA1: 9918c6f7f456457817c9b6449af361bf69e62c81
+SHA256: 0354c5ccef237b6c9c0a7109cc3e655f28fb804e36c1edd580991e2783ff3093
 Section: Security
 Priority: standard
 Description: GNU privacy guard - signature verification tool
@@ -966,10 +1017,10 @@ Depends: libiosexec1 (>= 1.3.1), libidn2-0 (= 2.3.8)
 Conflicts: libidn2 (<< 2.3.8)
 Replaces: libidn2 (<< 2.3.8)
 Filename: pool/main/i/idn2/idn2_2.3.8_appletvos-arm64.deb
-Size: 39356
-MD5sum: 13c3384b1cb8ce02fcfd989a32effb1b
-SHA1: 8c93c99c19d1523aba9db7b8a28ee307d0249f64
-SHA256: 041081912fd9bfd869f67cdab9fd8de2e5dd53b770e58bcc193cb96a73c318b4
+Size: 39336
+MD5sum: a432707a343a83cef71cf56047897075
+SHA1: 0060a3db2156653286a934febbc4a0203fdd4291
+SHA256: b58ef7127a4649338e246fe8d3b02a4c6a4df2a09e9a0f208274f2d3f081044d
 Section: Utilities
 Priority: optional
 Multi-Arch: foreign
@@ -1001,10 +1052,10 @@ Depends: libiosexec1 (>= 1.3.1), libsqlite3-1 (>= 3.14.0), libnpth0 (>= 1.7), li
 Conflicts: gnupg2, gnupg (<< 2.5.21)
 Replaces: gnupg2
 Filename: pool/main/k/keyboxd/keyboxd_2.5.21_appletvos-arm64.deb
-Size: 167986
-MD5sum: ed30dfc15eed254bc405d0893e08ea07
-SHA1: cf2675cbe82e05900e1abc11de5086556616cec0
-SHA256: b07147cf535b9fb3a9d7883f0e44a4a66ad4481e103b327bc5e6d60f0f9e4852
+Size: 167978
+MD5sum: 522a01e3f1201db0a78d92fc9410bf5a
+SHA1: aefa7231503bfc4312adea822eab1641e485b669
+SHA256: 6f899bc29444d42126e253c161ae990259f6fddfc67c413e8990a2bfbed03cce
 Section: Security
 Priority: standard
 Description: GNU Privacy Guard -- public key material service
@@ -1041,6 +1092,23 @@ Section: Development
 Priority: standard
 Homepage: https://www.sqlite.org/
 Description: LALR(1) Parser Generator for C or C++
+
+Package: less
+Version: 643
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 536
+Depends: libiosexec1 (>= 1.3.1), libncursesw6, libpcre2-8-0
+Replaces: system-cmds (<= 433.4-11)
+Provides: more, pager
+Filename: pool/main/l/less/less_643_appletvos-arm64.deb
+Size: 161170
+MD5sum: 2f7d06d7271603578913320f8f80bac9
+SHA1: af6e0ae07e02de4ef0726a6801facbf04370786f
+SHA256: 40e03e7f569203b8b2856cac9c192b02bd703ad9b31a2e1f050b3b4e11aceab0
+Section: Utilities
+Priority: important
+Description: provides less information than more does
 
 Package: libapt-pkg-dev
 Version: 3.3.2
@@ -1090,10 +1158,10 @@ Maintainer: Procursus Team <support@procurs.us>
 Installed-Size: 104
 Depends: libassuan9 (= 3.0.2), libgpg-error-dev
 Filename: pool/main/l/libassuan-dev/libassuan-dev_3.0.2_appletvos-arm64.deb
-Size: 33912
-MD5sum: c3214433d188194beb8d882817d6cb53
-SHA1: 11acb3d733ba804b7732e746d7dc9861703b957a
-SHA256: 761b67033bc64e0f90159bbdc2d9702372a315c2bfff18209ee80e9ecc5b167a
+Size: 33918
+MD5sum: a8a3e42cffd9b2708a5787d3d5572260
+SHA1: 53a7e6f2c54c0b0b5dc218bde7409a7f74a60244
+SHA256: ac1082bc458c260551dfcb39267d6af7425d98d10341513a395ef8dc3da21cc2
 Section: Development
 Priority: optional
 Description: IPC library for the GnuPG components -- header files
@@ -1110,10 +1178,10 @@ Maintainer: Procursus Team <support@procurs.us>
 Installed-Size: 172
 Depends: libiosexec1 (>= 1.3.1), libgpg-error0
 Filename: pool/main/l/libassuan9/libassuan9_3.0.2_appletvos-arm64.deb
-Size: 54628
-MD5sum: c8c8aee7cf732b71ed1f744651adf45c
-SHA1: 5351a3369616e57e4dd289315cec3ec35c8e2aea
-SHA256: 31cfd7e0809e8d9271bc158d19bbf0fe81da1b0bf5f3adb648a73e88e849b93b
+Size: 54632
+MD5sum: c9bf64a1bf1ec082ec87f8614fb1fd97
+SHA1: f04f047c19ac582357a69749eb6313c8176258a4
+SHA256: 74deb7af8eb03741d685bdc9338ea6a034c5fc2e216573d492a1a89b6f682223
 Section: Libraries
 Priority: optional
 Description: IPC library for the GnuPG components
@@ -1128,10 +1196,10 @@ Maintainer: Procursus Team <support@procurs.us>
 Installed-Size: 1504
 Depends: libbrotli1 (= 1.2.1)
 Filename: pool/main/l/libbrotli-dev/libbrotli-dev_1.2.1_appletvos-arm64.deb
-Size: 856482
-MD5sum: 3d02e378e7de00a99c9d0e0dc47de051
-SHA1: da6188b0137abc12aa8f274f7175ced2d9bb33b0
-SHA256: c1d379848f3e252a3922b9b0af5b153b109f1c48fa5f751a96458b69c60b6176
+Size: 856484
+MD5sum: 97942e64a139c2bb9d36fccccaaf2e0e
+SHA1: 9ddb7389f9ce691a6bbbb39dfa1d14b9bccba399
+SHA256: ad852d177ff45993670c80ff7e934394431bc42b3ec79909ad7461f196274dba
 Section: Development
 Priority: optional
 Homepage: https://www.brotli.org/
@@ -1144,10 +1212,10 @@ Maintainer: Procursus Team <support@procurs.us>
 Installed-Size: 972
 Depends: libiosexec1 (>= 1.3.1)
 Filename: pool/main/l/libbrotli1/libbrotli1_1.2.1_appletvos-arm64.deb
-Size: 415202
-MD5sum: 8dcd7f498c6b842b87657518c963cea1
-SHA1: 5582562a26b267a692ab128e93f1c050b45efc6c
-SHA256: e503ec77d99b3adee462711244e34cf2f2359bc755a7753d640f71fe53c6d900
+Size: 415200
+MD5sum: e26dfd82ea5c8ad69656a0b32f04671d
+SHA1: 321a3529b08a59af821501dc7702ffa7af942ddd
+SHA256: ef5883684033b2ec1372133be5f710a982d781ff25649cdd3e550213198e6478
 Section: Development
 Priority: optional
 Homepage: https://www.brotli.org/
@@ -1594,9 +1662,9 @@ Installed-Size: 132
 Depends: libffi8 (= 3.7.1)
 Filename: pool/main/l/libffi-dev/libffi-dev_3.7.1_appletvos-arm64.deb
 Size: 35378
-MD5sum: 811a58a7045978b3235aaeab6b1e504b
-SHA1: fd98d18d9de76073f0e52edff9fba963bd8116ed
-SHA256: f2eba9ae168f855d1febaae3ac544139011185d2ed246bf614ad6ec42f4becb0
+MD5sum: 362a0230086098aa5b7565fe93ad438e
+SHA1: 0327ba5974bc0e7ade0a68aca261e6a08accbdf4
+SHA256: 53dd1e8c8c7e0371c766c7b06a5a178d43a7909f707483c8ff69570e765cf925
 Section: Development
 Priority: optional
 Multi-Arch: foreign
@@ -1616,9 +1684,9 @@ Installed-Size: 124
 Depends: libiosexec1 (>= 1.3.1)
 Filename: pool/main/l/libffi8/libffi8_3.7.1_appletvos-arm64.deb
 Size: 9876
-MD5sum: 615a76476d358654e46701a37731dc9a
-SHA1: b5e4e3d2c1002635498faddb48c7447e05278129
-SHA256: 8011f5d18cf67ef242a2d7cc090bcc6cc9eca58c3092041cb23208de157f33b1
+MD5sum: 72c8f9d66e8815d0525b47db0765ddbe
+SHA1: d6a0796006e3b14d39e30d88c8bdc1930719a6e5
+SHA256: 884844ea0864e90c629a2cd78669e7a59e045d580236e539a6146f45fb1976e2
 Section: Libraries
 Priority: optional
 Multi-Arch: foreign
@@ -1637,10 +1705,10 @@ Conflicts: gcrypt (<<1:0), libgcrypt (<<1:0)
 Replaces: gcrypt, libgcrypt
 Provides: gcrypt (=1.12.2), libgcrypt (=1.12.2)
 Filename: pool/main/l/libgcrypt20/libgcrypt20_1.12.2_appletvos-arm64.deb
-Size: 514456
-MD5sum: d583a7a2de25efab07ba00a96112d6f3
-SHA1: fa54491ecd32c159ba18b12fead85d4068b664b5
-SHA256: 52ad005354bb637bc23ab4409a067c83ac9989ff0bf622d8f2111b6268688efb
+Size: 514430
+MD5sum: 0f752b41d2e07aebdfeafcf38716df4b
+SHA1: 1c54247fdd8375eb21472d4dae8ea651a7a0f07b
+SHA256: 4777d4723434d07b7a159b4d09ccc0d55b4f324eae2e8bf6ef4ad4da28aada6c
 Section: Libraries
 Priority: optional
 Multi-Arch: foreign
@@ -1653,14 +1721,62 @@ Maintainer: Procursus Team <support@procurs.us>
 Installed-Size: 2796
 Depends: libiosexec1 (>= 1.3.1), libgpg-error-dev (>= 1.37), libgcrypt20 (= 1.12.2)
 Filename: pool/main/l/libgcrypt20-dev/libgcrypt20-dev_1.12.2_appletvos-arm64.deb
-Size: 1285584
-MD5sum: 790beb6d140655972c93b17bdce4ccfa
-SHA1: 65931be764e854bd77a022c1625fa0a669de02ab
-SHA256: 6e70f10682c960e3d4486e8f10c08c3d291ddaebcc2487dcd4a85a3edd42d5fb
+Size: 1285572
+MD5sum: c832a2611ea633e9a954e5a751e1ce97
+SHA1: ea452e0515e23e0ad4cb5a60eb218156f567adc2
+SHA256: 71990676eda1bd783ac4d4ab02b19df25ebf777fc310e95c88802f49f04a7d4f
 Section: Development
 Priority: optional
 Multi-Arch: foreign
 Description: LGPL cryptographic algorithm library (Development files)
+
+Package: libgdbm-dev
+Version: 1.26
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 320
+Depends: libgdbm6
+Conflicts: libgdbm (<< 1.26)
+Filename: pool/main/l/libgdbm-dev/libgdbm-dev_1.26_appletvos-arm64.deb
+Size: 137328
+MD5sum: c8615d9d1778ce4a8d36e1070febd85b
+SHA1: 6d5e23b4d0f9b185ffda50c8842e2adf951bfcee
+SHA256: 851b7de3fb506479e7f2deae20e62de25a3948cbd3863a33bda000270270f749
+Section: Development
+Description: GNU dbm database routines (development files)
+ GNU dbm ('gdbm') is a library of database functions that use extendible
+ hashing and works similarly to the standard UNIX 'dbm' functions.
+ .
+ The basic use of 'gdbm' is to store key/data pairs in a data file, thus
+ providing a persistent version of the 'dictionary' Abstract Data Type
+ ('hash' to perl programmers).
+ .
+ Note, that to build old programs, that use legacy 'dbm' interface,
+ you have to install libgdbm-compat-dev binary package.
+
+Package: libgdbm6
+Version: 1.26
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 520
+Depends: libiosexec1 (>= 1.3.1), libintl8
+Suggests: libgdbm6-locale
+Conflicts: libgdbm (<< 1.26)
+Replaces: libgdbm (<< 1.26)
+Provides: libgdbm (= 1.26)
+Filename: pool/main/l/libgdbm6/libgdbm6_1.26_appletvos-arm64.deb
+Size: 134760
+MD5sum: 1d04dba2cb1da98a599194d9bb2271b0
+SHA1: 78069be696985a495546369dd878c12b23161aba
+SHA256: 21b49f9497241dec250582f977c71379e2622c51f8f0962dfc5e01ba829eb51c
+Section: Libraries
+Description: GNU dbm database routines (runtime version)
+ GNU dbm ('gdbm') is a library of database functions that use extendible
+ hashing and works similarly to the standard UNIX 'dbm' functions.
+ .
+ The basic use of 'gdbm' is to store key/data pairs in a data file, thus
+ providing a persistent version of the 'dictionary' Abstract Data Type
+ ('hash' to perl programmers).
 
 Package: libgettextpo-dev
 Version: 1.0
@@ -1669,10 +1785,10 @@ Maintainer: Procursus Team <support@procurs.us>
 Installed-Size: 1480
 Depends: libgettextpo0 (= 1.0)
 Filename: pool/main/l/libgettextpo-dev/libgettextpo-dev_1.0_appletvos-arm64.deb
-Size: 561840
-MD5sum: a5c62d24681fed3c8090e4e1f577c933
-SHA1: 1c0f9575b8b89187e04d48100b1f0ba71398d8ee
-SHA256: 2524b5fece62195baf3a7120388243a3d7937e5309619d72f7c74b017e29fbb3
+Size: 561860
+MD5sum: 4f801e4e232b8af8e0e1841a0956221f
+SHA1: 76191c3151ac6db2f7523d9e11af55cebf49535b
+SHA256: 5c8dbd6d05c01adca3903a45b1f801e8b88b66c0cfcda5bb51f71a2406fdf283
 Section: Development
 Homepage: http://www.gnu.org/software/gettext/
 Description: process PO files - static libraries and headers
@@ -1684,10 +1800,10 @@ Maintainer: Procursus Team <support@procurs.us>
 Installed-Size: 376
 Depends: libiosexec1 (>= 1.3.1), libunistring5, libintl8
 Filename: pool/main/l/libgettextpo0/libgettextpo0_1.0_appletvos-arm64.deb
-Size: 168276
-MD5sum: cdf57e5eaf90405f3e98dd0f00fffb10
-SHA1: 64bf6dd7db7f7d992476a26921603b575b72603c
-SHA256: b922445980c12cb8b726e2a3e0b1d03bc92314f98e4784281842054eef01a2d0
+Size: 168278
+MD5sum: 84836193cbb1b3fb59f81fb20d41c9d1
+SHA1: 761fa993fbeefcb469677ac718f82fa21e7ef482
+SHA256: f9e8839c33d7e8e77f6b9a4418f9ab33bf8a3a04b2614188db7173b528c4e862
 Section: Libraries
 Homepage: http://www.gnu.org/software/gettext/
 Description: process PO files - shared library
@@ -1699,10 +1815,10 @@ Maintainer: Procursus Team <support@procurs.us>
 Installed-Size: 2724
 Depends: libgmp10 (= 6.3.0), libgmpxx4ldbl (= 6.3.0)
 Filename: pool/main/l/libgmp-dev/libgmp-dev_6.3.0_appletvos-arm64.deb
-Size: 730114
-MD5sum: e4227305303fd404889de585a01cac89
-SHA1: 72f1ce7cc1e04e6dab85ee21f04a7c0c349491b5
-SHA256: 467f195d6e7f04121ef9643491e537d732cc7483a7b99bcaf2606b6192017d10
+Size: 730108
+MD5sum: 5fa5b67cf500db7591d75592aefdcb99
+SHA1: 195d23fd32bbf55c4e0fcab5585d130ec8752243
+SHA256: c2cba597d613729f8cec15b7aa78c3c4e42c893d8be0f6dc3036b969fd0970d6
 Section: Development
 Priority: optional
 Homepage: https://gmplib.org/
@@ -1724,10 +1840,10 @@ Maintainer: Procursus Team <support@procurs.us>
 Installed-Size: 576
 Depends: libiosexec1 (>= 1.3.1)
 Filename: pool/main/l/libgmp10/libgmp10_6.3.0_appletvos-arm64.deb
-Size: 293762
-MD5sum: 8dcef718bdca9b61e691da6a63bd283c
-SHA1: 01756f09da6807549c1c56b89ea777ec3cd54728
-SHA256: aa0bdcff6c2779ea496649eb241cdeda44135df789e7c8651b0131650b5beb35
+Size: 293752
+MD5sum: 1db6b4c80aded13f2cc6081083859c46
+SHA1: efec5da125df3bbaab413ac8e908ce168dd2d03e
+SHA256: 1f51082caefcaee5ec3a329922ed11ecbf55a93f2bcaf2977b2f61b74787ba61
 Section: Libraries
 Priority: optional
 Homepage: https://gmplib.org/
@@ -1746,10 +1862,10 @@ Maintainer: Procursus Team <support@procurs.us>
 Installed-Size: 144
 Depends: libiosexec1 (>= 1.3.1), libgmp10 (= 6.3.0)
 Filename: pool/main/l/libgmpxx4ldbl/libgmpxx4ldbl_6.3.0_appletvos-arm64.deb
-Size: 38834
-MD5sum: 4c973ca40e892c9baba5c95a0a7440bb
-SHA1: ffe8197e1163d57126d7554eb4afc7553aeeaf71
-SHA256: 1c42900a289dc67d45ef3115b417ee217ea0c385e2fe84775dea845e0d59f103
+Size: 38832
+MD5sum: 12381b4ec55545d42be68bddd7e42e51
+SHA1: b9e3af49317cf9ee87a5403f7474a1e4ab473052
+SHA256: 662eefd6c81b8559fec33e16f54a58d4a8bf5d59c8464655aa9d4a4676c0f1f7
 Section: Libraries
 Priority: optional
 Homepage: https://gmplib.org/
@@ -1768,10 +1884,10 @@ Conflicts: gnutls (<< 1:0)
 Replaces: gnutls (<< 1:0)
 Provides: gnutls (= 1:0)
 Filename: pool/main/l/libgnutls30/libgnutls30_3.8.14_appletvos-arm64.deb
-Size: 943804
-MD5sum: 92394b22c4ec8ad890d3cd45e2058bb4
-SHA1: 7374c50561eb40fecaa0f011d7937010044f2668
-SHA256: c5bbe645e8fffd61ca8bbb1d5b44635526b5b50f0dbed056145b8804b840a370
+Size: 943802
+MD5sum: a19a98214b9143c4f5e0ff2921901715
+SHA1: d678a200f1cc35c0450c18a651f5d30e0f6fd741
+SHA256: 2fa82d0e15a2182fc786db85efbec6cb3e6f07b8c46b1e5be7ad69fc5b2fa4ba
 Section: Libraries
 Priority: optional
 Homepage: http://www.gnu.org/software/gnutls/
@@ -1799,10 +1915,10 @@ Installed-Size: 568
 Depends: libgnutls30 (>= 3.8.14), libgnutlsxx30 (>= 3.8.14), libp11-kit-dev, libtasn1-6-dev, nettle-dev, libidn2-dev
 Conflicts: gnutls (<< 1:0)
 Filename: pool/main/l/libgnutls30-dev/libgnutls30-dev_3.8.14_appletvos-arm64.deb
-Size: 206054
-MD5sum: 94a3fe9a8ec9f7f17f36cc37fbfac034
-SHA1: a0b44133124073689b77fb18aacd8f8767995203
-SHA256: f0fc96985f5c26bcc7745f54e19910aa68b271a47df4e84a9512987b580b6777
+Size: 206052
+MD5sum: 0108a090416c628c26235d653ca9614e
+SHA1: fcbc25b2107523f897a2ba01bbb7551c7b452a2d
+SHA256: 91a1bc03c9b2d0a2f2ff080888dadf201145ba4689c06221d113a57376daaa7e
 Section: Libraries
 Priority: optional
 Homepage: http://www.gnu.org/software/gnutls/
@@ -1831,9 +1947,9 @@ Depends: libiosexec1 (>= 1.3.1), libintl8 (>= 0.20.0), libgmp10, libidn2-0, libu
 Conflicts: gnutls (<< 1:0)
 Filename: pool/main/l/libgnutlsxx30/libgnutlsxx30_3.8.14_appletvos-arm64.deb
 Size: 142862
-MD5sum: 8b3e02332e339fe6b1c56e47fc8f64d4
-SHA1: 6b0ea59cf8479e7aaba4d023d686f3b99599b3f9
-SHA256: 31066318ddebe71b90f3d73f5279bf06595472da8c8c2ea3618b5b876e0c0a64
+MD5sum: 08056db94928c46b4ac92d1ffcd6a335
+SHA1: bf612c7927fe4771aa9abf17dec823848a37e950
+SHA256: 7522026490d667199b89842fca4d8c81c9c6a1865231b3e940791abe8d140130
 Section: Libraries
 Priority: optional
 Homepage: http://www.gnu.org/software/gnutls/
@@ -1860,9 +1976,9 @@ Maintainer: Procursus Team <support@procurs.us>
 Installed-Size: 588
 Filename: pool/main/l/libgpg-error-dev/libgpg-error-dev_1.61_appletvos-arm64.deb
 Size: 228294
-MD5sum: 8335052b040872e623736f5edf589087
-SHA1: 4c762c233e0e88281338c5b8fcb8c477c7dcbe93
-SHA256: e3d2999a5b853bf21ffa0918f63a8be4a5b8366e400df2df2a78e307eb620ab9
+MD5sum: 37628a37806b81d40fcfaed585e6fb9e
+SHA1: 3faea2ee244cb687ef7a0e55e8afedb91a183467
+SHA256: 28f5c4976129bd94e7e61d863e6cb6252549aca869b72eda4e55f433fb362d60
 Section: Development
 Priority: optional
 Description: GnuPG development runtime library (developer tools)
@@ -1883,10 +1999,10 @@ Maintainer: Procursus Team <support@procurs.us>
 Installed-Size: 236
 Depends: libiosexec1 (>= 1.3.1), libintl8
 Filename: pool/main/l/libgpg-error0/libgpg-error0_1.61_appletvos-arm64.deb
-Size: 94838
-MD5sum: 8240587fdea5bc35368e94e9140656be
-SHA1: d571544999696237b5f00dc0cba42ed6972d7e67
-SHA256: 434fe902f23586cf79732d0e18478b237e0e02971ba2db06cebdef3f5374b0f3
+Size: 94832
+MD5sum: afd3a56726da52d7ae23c260e2b79cdd
+SHA1: 7948c5cea311cade19f9e989af17acb807d35b23
+SHA256: 4fd6b94d2fa99d9dccd35a790ceea57ec69e26b4c394e644d6a95511c7ac508f
 Section: Libraries
 Priority: optional
 Description: GnuPG development runtime library
@@ -1933,9 +2049,9 @@ Installed-Size: 320
 Depends: libiosexec1 (>= 1.3.1), libgmp10, libnettle9 (= 4.0)
 Filename: pool/main/l/libhogweed7/libhogweed7_4.0_appletvos-arm64.deb
 Size: 216416
-MD5sum: abc7ec5241113dcdc60d8817d0e97fe6
-SHA1: 4786bfbce753365843cb52323b755f21e3802442
-SHA256: 27064fab2c85916a04ad673989b015a742b0dd3825d14b6cc5624d482671979e
+MD5sum: ca8ad5ab7dc01928f5c0c8fdbb6d3144
+SHA1: 6d04445290557f383b5ed97625866ea0105a408f
+SHA256: 5d95d8a7064b345daf6e0fd4837946c1bc8f3c449e8d321b6ba0d4158e9c5cb1
 Section: Libraries
 Priority: optional
 Homepage: http://www.lysator.liu.se/~nisse/nettle/
@@ -2030,10 +2146,10 @@ Conflicts: libidn2 (<< 2.3.8)
 Replaces: libidn2 (<< 2.3.8)
 Provides: libidn2 (= 2.3.8)
 Filename: pool/main/l/libidn2-0/libidn2-0_2.3.8_appletvos-arm64.deb
-Size: 126020
-MD5sum: 9cc4b3332e0987ca48e2c8e48a91aa96
-SHA1: c5d78c5882162b3ac20ea953090f18d7dc5b2474
-SHA256: 18a2e854df6330c4d60d1ddd5ab84ecd833e9ecf11eb0721a29f3218e9c6cddd
+Size: 126012
+MD5sum: f9fba312f92028ebd5d724771caab181
+SHA1: 446284dc3bda7ba80d5600282a9b81bdfffc8f84
+SHA256: 70f950389fe87303ff17b6434fefa41874a3347b28513f83e3d8b1e3cb400fb5
 Section: Libraries
 Priority: optional
 Multi-Arch: foreign
@@ -2049,10 +2165,10 @@ Depends: libidn2-0 (= 2.3.8)
 Conflicts: libidn2 (<< 2.3.8)
 Replaces: libidn2 (<< 2.3.8)
 Filename: pool/main/l/libidn2-dev/libidn2-dev_2.3.8_appletvos-arm64.deb
-Size: 223296
-MD5sum: 6be96592f9ce4aaaa301311345bacba0
-SHA1: 9299497eb3fd0bc720f480f8346ae05d9e655ee3
-SHA256: 27a624b004c93451d539287877d04d91c5914c4ed97570cd4a478223ec471e5c
+Size: 223290
+MD5sum: 819bf15edabdeb43d3f601e3be8d2a49
+SHA1: d555226bdac717e9dea6b5688cee4cd9f13a5eb5
+SHA256: 1bf62785faa7c8eb6c24307710fa8012849a70478b98f29e6a73b0a8ec55aa7a
 Section: Development
 Priority: optional
 Multi-Arch: foreign
@@ -2069,9 +2185,9 @@ Conflicts: gettext (<< 1.0)
 Replaces: gettext (<< 1.0)
 Filename: pool/main/l/libintl-dev/libintl-dev_1.0_appletvos-arm64.deb
 Size: 232868
-MD5sum: b3d83fe0953f78960fb61b67b3f76824
-SHA1: b8360905ae0a14498ad30c83f8e1a8f1b4145e85
-SHA256: d6772808124d550af906ff2d261466da85ab7c2a347d26c82313de8e52a24323
+MD5sum: e9a53bc16201700d20d21403e9362026
+SHA1: 4c335e4168071413dee7203e2713ae8f63f15f8b
+SHA256: 0f4a61ccb450e5c5d5836d8c92b5388ae0343f58ea14b1b5413749b4aaa1627c
 Section: Development
 Homepage: http://www.gnu.org/software/gettext/
 Description: internationalization helper for strings - development files
@@ -2083,10 +2199,10 @@ Maintainer: Procursus Team <support@procurs.us>
 Installed-Size: 240
 Depends: libiosexec1 (>= 1.3.1)
 Filename: pool/main/l/libintl8/libintl8_1.0_appletvos-arm64.deb
-Size: 76696
-MD5sum: 875c9531b7f3709a6705c4a80caa2acc
-SHA1: 666e3830b2f9163c6fd603f96500567bc4e7da0b
-SHA256: 3d96778aef7c7cf0cadc01f114d3bfec00d1e01ae03c0e214d67375d8428575e
+Size: 76698
+MD5sum: 298c80650599db220e6f88485d288c07
+SHA1: 88c7f08685c660505bec96a967abaee66f5627df
+SHA256: e9ba98a82d0d267b8ee091cdc137e1cc07c933cd47d03ea6aa8ab5b7c888a5bc
 Section: System
 Homepage: http://www.gnu.org/software/gettext/
 Description: internationalization helper for strings
@@ -2099,10 +2215,10 @@ Maintainer: Procursus Team <support@procurs.us>
 Installed-Size: 84
 Depends: libiosexec1 (= 1.3.1)
 Filename: pool/main/l/libiosexec-dev/libiosexec-dev_1.3.1_appletvos-arm64.deb
-Size: 30818
-MD5sum: 6a7ec1d207bdc75726fcf0a325376608
-SHA1: 30c6cf1774612259dc6f9d41bab0b0780fc105cd
-SHA256: fe4064d1114b111ffc570ddea3bf76ceba19bb9638232dc6f81f8f0a9a972a9d
+Size: 30810
+MD5sum: 5e90d3eca0bf1f00ae67cb8cb8606b84
+SHA1: 92d5baa67ccbea280076086bdf156d603a29dcc6
+SHA256: a32a70b2cbe4b0924433fa3159fd928d7a79c62afac4eb2baa047430d9a6048f
 Section: Development
 Priority: optional
 Homepage: http://github.com/ProcursusTeam/libiosexec
@@ -2115,10 +2231,10 @@ Essential: yes
 Maintainer: Procursus Team <support@procurs.us>
 Installed-Size: 76
 Filename: pool/main/l/libiosexec1/libiosexec1_1.3.1_appletvos-arm64.deb
-Size: 10400
-MD5sum: c34cb766f33e3f7344b335e4b74db899
-SHA1: 25d3bced06d95994a22ba0e6275986260da4d750
-SHA256: 328849568f2bc1b2beda0f48a00d22e4342c43b1e68d64356942476ad8cf1c41
+Size: 10402
+MD5sum: 9332f90a3a9964d3e32e78cd834508d0
+SHA1: 19983cbd56255104c43826852e23e318f2dce1d7
+SHA256: 860641e5ab23b72ae57b20662f8fb76bd0819dcc153673d518b8c377868bc6ed
 Section: Libraries
 Priority: required
 Homepage: http://github.com/ProcursusTeam/libiosexec
@@ -2266,9 +2382,9 @@ Depends: libiosexec1 (>= 1.3.1)
 Conflicts: lz4 (<< 1.11.1)
 Filename: pool/main/l/liblz4-1/liblz4-1_1.11.1_appletvos-arm64.deb
 Size: 70166
-MD5sum: 62e1d0228c3a81c5d7d0b384fc9c0741
-SHA1: d89474390b9aa96691fde2ab19f89334ea9945b0
-SHA256: dd38d5fc996dba452ff3b6686060c2a1b79b14d5b9cc9d1f4fca528ed66149f2
+MD5sum: 8f61d59fae81123789ec1065b29bade7
+SHA1: fe816227c2d311d0290be4e4eb5dcd859f9db6c4
+SHA256: 72314cb874376206eefeb2bb291cecd7a0931673e19175fbb29a86095e0f46af
 Section: Libraries
 Priority: important
 Homepage: http://tukaani.org/lzma/
@@ -2282,10 +2398,10 @@ Installed-Size: 404
 Depends: liblz4-1 (= 1.11.1)
 Conflicts: lz4 (<< 1.11.1)
 Filename: pool/main/l/liblz4-dev/liblz4-dev_1.11.1_appletvos-arm64.deb
-Size: 222210
-MD5sum: b4548068e2b193f2bac7b87412ae2eac
-SHA1: 594d4badbd2749a1e5c738326a24dae4f307bb7d
-SHA256: eab04b55f6fbcb90c74349f3dc86b13f9f7a3d8d08fd253acffad8e7245915fa
+Size: 222202
+MD5sum: 875c8183c3544b01c20a71e14da79830
+SHA1: 2008ab136bd17fa609870a8fedcaf690cc62844e
+SHA256: 23c0a1f57ef03ac0c296543dd64adb77fe696a80af3f7907af7c6b82242ea292
 Section: Development
 Homepage: http://tukaani.org/lzma/
 Description: Fast LZ compression algorithm library - development files
@@ -2299,10 +2415,10 @@ Depends: liblzma5 (>= 5.8.5)
 Conflicts: xz (<<1:0), lzma (<<3:0)
 Replaces: xz, lzma
 Filename: pool/main/l/liblzma-dev/liblzma-dev_5.8.5_appletvos-arm64.deb
-Size: 237422
-MD5sum: 5c856a7c7e1a5d419701cb9bb63c95be
-SHA1: e6927a52ba9573d6d0ce3e0f8a973ee1f61ad9af
-SHA256: 485f8a9d648e0cafa96661c4f9e0928c5433b3e4b4d89aa25a08c877fec97675
+Size: 237414
+MD5sum: 87c1ee844c4096bc5e38d854d095edf5
+SHA1: 7232bfb2eaeee4e04a2d7e64c44bd7086a92dc40
+SHA256: fbbcd3e50629dd379526d52e01240ffd5d6ad6a40bed9f48d90a6a95251cdfb8
 Section: Development
 Priority: standard
 Homepage: https://tukaani.org/xz/
@@ -2325,10 +2441,10 @@ Depends: libiosexec1 (>= 1.3.1)
 Conflicts: xz (<<1:0), lzma (<<3:0)
 Replaces: xz, lzma
 Filename: pool/main/l/liblzma5/liblzma5_5.8.5_appletvos-arm64.deb
-Size: 136430
-MD5sum: f9ad73b1c5a285453dea3ba6d7ce49e5
-SHA1: 1708895acb389f27228f87639469dcaef8987faf
-SHA256: 00b3d047671bef3274d0902a59e37a9c3e49de90ffa4b13e0e93d50342fe7cef
+Size: 136408
+MD5sum: f2bfeaf58393d4aaa31caf7d81e98d3c
+SHA1: 7f08e216f6c5f754e61cea4f2fce09d8425e6912
+SHA256: 67e46f6a91f8759482df6b10170172fae2491407a4214ac4547d8a0392d5e7f4
 Section: Libraries
 Priority: standard
 Homepage: https://tukaani.org/xz/
@@ -2434,10 +2550,10 @@ Depends: libncursesw6 (= 6.6)
 Conflicts: ncurses (<< 6.6)
 Replaces: ncurses (<< 6.6)
 Filename: pool/main/l/libncurses-dev/libncurses-dev_6.6_appletvos-arm64.deb
-Size: 1080438
-MD5sum: c113b629af507de52a85543700811d40
-SHA1: 1dce973d037bbc8ba36a94b928287d34360977ab
-SHA256: 06d83c35cdd21fb8649c4ceaa8fa1fd8a0c04c85bb671b9e4902ce454ecbbfc2
+Size: 1080426
+MD5sum: 1bdf04dc91a14170116b4090e4efeb77
+SHA1: 70c2aeaf2e3b9ec7769a2a424cb9a7dbfa4094ae
+SHA256: 4a79f17172c1093facaefecd2cd145fff482974f7f2acc5ba661fd934ae56724
 Section: Development
 Priority: optional
 Description: developer's libraries for ncurses
@@ -2452,10 +2568,10 @@ Conflicts: ncurses (<< 6.6)
 Replaces: ncurses (<< 6.6)
 Provides: ncurses (= 6.6)
 Filename: pool/main/l/libncursesw6/libncursesw6_6.6_appletvos-arm64.deb
-Size: 402242
-MD5sum: 9ea85ba932fd9290cd6a287d0ea044e4
-SHA1: 0288c289d6b980e4da1db27b7121260c1080be01
-SHA256: 5dd767ce5787e836951d72bacc75ca3ead879385b333317dee7e77bc33fc6097
+Size: 402246
+MD5sum: ae78f6596e191085d4624d4cbadf7fe0
+SHA1: ba1a508f747998f802cc7e687106c922a18e6be1
+SHA256: d49f1bccf60770f43822155582b5bbd94667e7d05e62572774b722fc14195d7d
 Section: Libraries
 Priority: required
 Description: shared libraries for terminal handling (wide character support)
@@ -2467,10 +2583,10 @@ Maintainer: Procursus Team <support@procurs.us>
 Installed-Size: 368
 Depends: libiosexec1 (>= 1.3.1)
 Filename: pool/main/l/libnettle9/libnettle9_4.0_appletvos-arm64.deb
-Size: 192196
-MD5sum: b157f05349992845213a2e91c61fa12d
-SHA1: 24ae59991cc78c8c455fc152220a690bf6eb00c8
-SHA256: 4955a258bebff642d2c9c4c543bcb31c1f1f07beaa6947a9efa594442995ca94
+Size: 192184
+MD5sum: 217714e84c8161167bdd8a410fe4bf25
+SHA1: d849f9d0c9dec34b8cc5a8805022daf087bb8a12
+SHA256: fdddf841aff871a3cdfa95e5fb5d499d37df645a4fb3c3067cf7f2cea8fa9e6a
 Section: Libraries
 Priority: optional
 Homepage: http://www.lysator.liu.se/~nisse/nettle/
@@ -2698,10 +2814,10 @@ Conflicts: gnupth, npth (<< 1.8)
 Replaces: npth (<< 1.8)
 Provides: npth (= 1.8)
 Filename: pool/main/l/libnpth0/libnpth0_1.8_appletvos-arm64.deb
-Size: 9184
-MD5sum: aee0a77ed01c43193544259ce0db49af
-SHA1: 068d2044b99e356a5aea908790bb91ae7abbaf87
-SHA256: 142d8a6e0dad7eba3f07b6add3eb5f222951be0bf38c88455d309650110033de
+Size: 9196
+MD5sum: fcb0e22c5f56dd8a6a12008d52da4745
+SHA1: 6d2377d778e12b2f54836e91a6c3c077e40c3621
+SHA256: 4a2439d27aa7a01137bcece1cf21e0449e349a054e0260ad113602a2b0f1ed48
 Section: Libraries
 Priority: optional
 Multi-Arch: foreign
@@ -2716,10 +2832,10 @@ Depends: libnpth0 (= 1.8)
 Conflicts: npth (<< 1.8)
 Replaces: npth (<< 1.8)
 Filename: pool/main/l/libnpth0-dev/libnpth0-dev_1.8_appletvos-arm64.deb
-Size: 24384
-MD5sum: 2cfa5ffc850b7fb0ea92606bfdf46c39
-SHA1: 1249f68f9cd79d799e67fd167723b9bac9cbba4c
-SHA256: 0353978760ffbffbbace482a030654b083ba2b213b7421cf12384a62e48593c7
+Size: 24368
+MD5sum: c8444836f1d316c46b7ef98d61348a66
+SHA1: 852416c11029b54e18a8def55e2860f227216f21
+SHA256: 46ffcaa81da3993c71d77609a2732408aed104adc409cf04ae5aa1afd3866ff4
 Section: Development
 Priority: optional
 Multi-Arch: foreign
@@ -2763,10 +2879,10 @@ Installed-Size: 760
 Depends: libp11-kit0 (>= 0.26.4), libintl-dev, libffi-dev
 Conflicts: p11-kit (<< 0.26.4)
 Filename: pool/main/l/libp11-kit-dev/libp11-kit-dev_0.26.4_appletvos-arm64.deb
-Size: 107402
-MD5sum: a922149d1f6418aeaa3b3fd2f4eb88d9
-SHA1: 7a90034fd206b4247cfebe412bbe2c8b47446b7e
-SHA256: 38cff860405423b1aaa0b669e6aaae785bf7d9294f20b86cd410a7cba1c6587b
+Size: 107388
+MD5sum: b1fe53540fc8beed5772a202de380957
+SHA1: 40e07b1dee43f792039afd7e4a9ac519b0a69b5f
+SHA256: 563da8a9b4ce742b5b13dd2fa427c34bdf439553d041bee6a9003d8a06c6b3cc
 Section: Development
 Priority: optional
 Multi-Arch: foreign
@@ -2790,10 +2906,10 @@ Depends: libiosexec1 (>= 1.3.1), libintl8, libffi8, ca-certificates
 Conflicts: p11-kit (<< 0.26.4)
 Replaces: p11-kit (<< 0.26.4)
 Filename: pool/main/l/libp11-kit0/libp11-kit0_0.26.4_appletvos-arm64.deb
-Size: 214762
-MD5sum: d24ca621e8c2362042467756b72b93f1
-SHA1: 12f40e40ce7e1b2afb20ec5ad1fe8b0017b0fab5
-SHA256: 2699add6fac446abde98f783e8a0642dcb434f958010dab6e86d1216278329a6
+Size: 214756
+MD5sum: f108ebbeba8382c1e710b10ac8340bb3
+SHA1: f581c51ac7d28008d424af2cf25ccb3d17f69a9d
+SHA256: 1f302bd146268677ff59e449b187c20b82cbc528f7e3c8bc65b3d6920a988d82
 Section: Libraries
 Priority: standard
 Multi-Arch: foreign
@@ -2944,10 +3060,10 @@ Installed-Size: 556
 Depends: libiosexec1 (>= 1.3.1)
 Conflicts: pcre2 (<<1:0), libpcre2 (<< 10.47)
 Filename: pool/main/l/libpcre2-16-0/libpcre2-16-0_10.47_appletvos-arm64.deb
-Size: 233714
-MD5sum: 69978e5918e6fbf76404d445d8fda37e
-SHA1: 8538f96e2a7b956666265c0c7f15b728a7c8a9b4
-SHA256: 540f3c595e1b3462fb02bc0628d42160bb311b770522147d26e212f494be6305
+Size: 233712
+MD5sum: a92d0a9875ba677fa0413a4e6386cf85
+SHA1: 37185e5870aad008a255ac625dffbb153929dfb4
+SHA256: 7c7652e6ef87cbf5483425fbd8f5c30777187780625b187c4464456f222ab56a
 Section: Libraries
 Priority: standard
 Multi-Arch: foreign
@@ -2967,10 +3083,10 @@ Installed-Size: 540
 Depends: libiosexec1 (>= 1.3.1)
 Conflicts: pcre2 (<<1:0), libpcre2 (<< 10.47)
 Filename: pool/main/l/libpcre2-32-0/libpcre2-32-0_10.47_appletvos-arm64.deb
-Size: 223250
-MD5sum: b4528e1691c37ca8d1fc09f520c29c5b
-SHA1: 1bd84c229d0d9f1602f906a97dedca5e58763e76
-SHA256: 7ee3cdbf821d3562bba389949a872c61c8047b8c2fdc7bd17cbc800abbcac322
+Size: 223230
+MD5sum: 95c0f6c06a19f39288a48776bf4dd2ce
+SHA1: 08bff7c6387736d5a68314e97d03490d0bdc4e2d
+SHA256: 2a40939d634e2ad82046ec60e523de1cec0d50127683aac78b4eecea0b3d36fe
 Section: Libraries
 Priority: standard
 Multi-Arch: foreign
@@ -2992,10 +3108,10 @@ Conflicts: pcre2 (<< 1:0), libpcre2 (<< 1:0)
 Replaces: pcre2, libpcre2
 Provides: pcre2 (= 1:0), libpcre2 (= 10.47)
 Filename: pool/main/l/libpcre2-8-0/libpcre2-8-0_10.47_appletvos-arm64.deb
-Size: 247378
-MD5sum: 0b7fa0520aa2b242fe8b9008f280f1b7
-SHA1: 9528788cd97f9a5a967aafc2077c3d760fa70293
-SHA256: 5d0111454e6359aa82efe3fb0a58f5eecf6cc60752780f127a446edc3d350f49
+Size: 247362
+MD5sum: 93e8e6d5115bfff2c957f8315bc686a3
+SHA1: 991bb8f70e13c04565a7165b285ed3d5d39dadbe
+SHA256: d068d46a2658bcbbb1166a2a84455c40d457c8a1930360555b7464eebb3b9330
 Section: Libraries
 Priority: standard
 Multi-Arch: foreign
@@ -3014,10 +3130,10 @@ Maintainer: Procursus Team <support@procurs.us>
 Installed-Size: 3404
 Conflicts: pcre2 (<<1:0), libpcre2 (<< 10.47)
 Filename: pool/main/l/libpcre2-dev/libpcre2-dev_10.47_appletvos-arm64.deb
-Size: 1964876
-MD5sum: aaa8b8a13fd5c1b54fbb3dc8b4bfcb5b
-SHA1: 7655ed224f9f2b560f4704c6643ba3409312eaa0
-SHA256: 5f2508f517729c1725ee81f4f39564c7a1a398f71ee5f0a1e773650e46c89eb9
+Size: 1964868
+MD5sum: 6a9d97750402b7d67b173c2ec44b4d4c
+SHA1: 83c79eff772054e672c01042ef730dd0a60d40cf
+SHA256: 56df8e80ee31cd81f0f4b8c91eb8d96f0d95e42b6c33765444a15fd202009152
 Section: Development
 Priority: standard
 Multi-Arch: foreign
@@ -3038,10 +3154,10 @@ Installed-Size: 100
 Depends: libiosexec1 (>= 1.3.1), libpcre2-8-0 (>= 10.47)
 Conflicts: pcre2 (<< 1:0), libpcre2 (<< 10.47)
 Filename: pool/main/l/libpcre2-posix3/libpcre2-posix3_10.47_appletvos-arm64.deb
-Size: 28564
-MD5sum: 144f88140a4d9c530d2ad496ee83fd78
-SHA1: 8864a154f9424f04f815b91643fcc4925f175535
-SHA256: b0b0478979213d9224de89a59e3ccf37f0c0ce962d290731cde0b6a8f8a7c1a7
+Size: 28568
+MD5sum: e1b9cfd5e8472aa7a6d9f49ccb045800
+SHA1: 43c363987b4d15160e9115ec5ec66a53b1797878
+SHA256: 75471226ba9fe04f78fea8f57f5498f6526b9fd8b31a6341e5587ae4aef9e157
 Section: Libraries
 Priority: standard
 Multi-Arch: foreign
@@ -3211,6 +3327,38 @@ Description: C library for the Public Suffix List
  .
  This package contains runtime libraries.
 
+Package: libpython3.15
+Version: 3.15.3
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 120796
+Depends: libiosexec1 (>= 1.3.1), libncursesw6 (>= 6.0), libreadline8 (>= 8.0), libssl4, libffi8, liblzma5 (>= 5.2.5), libgdbm6, libintl8, firmware (>= 14.0) | libexpat1, libcrypt2, libsqlite3-1, libuuid16, libzstd1
+Conflicts: python3.15 (<< 3.9.5)
+Replaces: python3.15 (<< 3.9.5)
+Filename: pool/main/l/libpython3.15/libpython3.15_3.15.3_appletvos-arm64.deb
+Size: 37820432
+MD5sum: a04e345cacf4b744d0c565de428f24af
+SHA1: 3e97db0836a26a79f464cb1e552e57b17b659ce2
+SHA256: 80ef5b18bafb35c374b40fbf27029f012180d446d93c61aefcd759e2b3ec3f34
+Section: Libraries
+Priority: optional
+Description: Interpreted, interactive, object-oriented programming language. Contains the standard library and other shared libraries.
+
+Package: libpython3.15-dev
+Version: 3.15.3
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 3224
+Depends: libpython3.15 (= 3.15.3), libcrypt-dev, firmware (>= 14.0) | libexpat1-dev
+Filename: pool/main/l/libpython3.15-dev/libpython3.15-dev_3.15.3_appletvos-arm64.deb
+Size: 496668
+MD5sum: c441af723180ce5c90998c17bd434a5e
+SHA1: 5dd98b53b3280b9994a2a7b48d5757725a4f36fa
+SHA256: e5b8ffc70d13967753e5d866061db8610eec222c9acc2b63facc86002458e3f4
+Section: Development
+Priority: optional
+Description: Interpreted, interactive, object-oriented programming language. Contains the header files necessary for developing.
+
 Package: libreadline-dev
 Version: 8.3.0-1
 Architecture: appletvos-arm64
@@ -3220,10 +3368,10 @@ Depends: libreadline8 (= 8.3.0-1), libncursesw6
 Conflicts: readline (<< 8.3.0-1)
 Replaces: readline (<< 8.3.0-1)
 Filename: pool/main/l/libreadline-dev/libreadline-dev_8.3.0-1_appletvos-arm64.deb
-Size: 343876
-MD5sum: b2d5ddb3a315584ac5e9ead44b020fc2
-SHA1: 8d4271b67efe0ec5c8d3fcf56cae9d7a62d40f73
-SHA256: eb5009306e15ca7d42b41d322b53fc2c773d43a42ce01749081a7bebfdeab9ca
+Size: 343878
+MD5sum: 315aa1ff50b7e50b81c8def8c56a5b7f
+SHA1: 0ecc0b00b9577eb2ca33acae746e8bb91ccde8bb
+SHA256: 3108ab7e86c7b7fe619f71fda7acbf0fd19797e5f99401a4c10e1e75796753da
 Section: Development
 Priority: optional
 Description: GNU readline and history libraries, development files
@@ -3238,10 +3386,10 @@ Conflicts: readline (<< 8.3.0-1)
 Replaces: readline (<< 8.3.0-1)
 Provides: readline (= 8.3.0-1)
 Filename: pool/main/l/libreadline8/libreadline8_8.3.0-1_appletvos-arm64.deb
-Size: 161806
-MD5sum: ae32de406e2d2b8baca8447660bb8694
-SHA1: 8e4f9bddb4fbc504bd1baebf970a6ba6eed9ed4e
-SHA256: 4fcd9e20495171c5fe4f25bbb7b39c2b70f76570629c9035bf06285f70811e02
+Size: 161824
+MD5sum: 69f33f74f64ee028637cbe761272635b
+SHA1: 7b8f714f29d505d8f70e2c67d21f75f218428e9d
+SHA256: e8b5eae28add21634fb8b553dca5392628a4a6a12e11ecbaa542f4cbc2b9259a
 Section: Libraries
 Priority: required
 Description: GNU readline and history libraries, run-time libraries
@@ -3412,10 +3560,10 @@ Maintainer: Procursus Team <support@procurs.us>
 Installed-Size: 17960
 Depends: libssl4 (= 4.0.4)
 Filename: pool/main/l/libssl-dev/libssl-dev_4.0.4_appletvos-arm64.deb
-Size: 7215710
-MD5sum: 3c0190138838b2cfdfa6af04a281fe43
-SHA1: c7fa5ecd68b94f39cd8e1d41b12ebaf9133c83d2
-SHA256: e63a590d57db77dfb56bb3241574e3975bf67d32bbcc548f859ae530c6b4cdef
+Size: 7215700
+MD5sum: 4a9f083fb7ce7a25fd4c7c145c79334f
+SHA1: 20496b1c607bfc8a3e5e47b9201a7d2d1f923fd7
+SHA256: 98860dfccabadf555a9d7f5fc6c9b54fe6b66b10fc4fe2901cdfc5b35a8909f2
 Section: Development
 Priority: standard
 Description: Secure Sockets Layer toolkit - development files
@@ -3432,10 +3580,10 @@ Architecture: all
 Maintainer: Procursus Team <support@procurs.us>
 Installed-Size: 4248
 Filename: pool/main/l/libssl-doc/libssl-doc_4.0.4_all.deb
-Size: 2721892
-MD5sum: db679d7d53e5482d0d2a2997635e9eab
-SHA1: cbe1152757017753e8aff4090884411caa66dfb2
-SHA256: e465a5d0fbe30ef1ae308ab4542485dd401292778f014829ef963abdf480646e
+Size: 2721882
+MD5sum: 531aebc0414947c10d0b0c71e8600792
+SHA1: c2a743382d07923601eaa6f59817981031564f31
+SHA256: 06ebc806bbf13c52241a522d97de413a476d75723a99bc58daf85a31a400c85b
 Section: Documentation
 Description: Secure Sockets Layer toolkit - development documentation
  This package is part of the OpenSSL project's implementation of the SSL
@@ -3451,10 +3599,10 @@ Maintainer: Procursus Team <support@procurs.us>
 Installed-Size: 5600
 Depends: libiosexec1 (>= 1.3.1), ca-certificates
 Filename: pool/main/l/libssl4/libssl4_4.0.4_appletvos-arm64.deb
-Size: 2698356
-MD5sum: 5bc22e52ff175fc90c28e79a4752b7cc
-SHA1: 18c1ce9f335667b908ce63f2e827e7d70bca54ae
-SHA256: 166626f4798dea630b02cdfcc3c3d4ddca2a0bd1c3c077317a207c56273ab003
+Size: 2698366
+MD5sum: dd9dd8de02cdafdd81e0351b3900b640
+SHA1: 4a724540929f9af7de213b775b85506259c40e38
+SHA256: e779ee733b40c1196398da588f24f5272895d46d1166e5a8027313a9e6887c16
 Section: Libraries
 Priority: standard
 Description: Secure Sockets Layer toolkit - shared libraries
@@ -3474,10 +3622,10 @@ Conflicts: libtasn1 (<< 1:0)
 Replaces: libtasn1 (<< 1:0)
 Provides: libtasn1 (= 4.21.0)
 Filename: pool/main/l/libtasn1-6/libtasn1-6_4.21.0_appletvos-arm64.deb
-Size: 58064
-MD5sum: 7d85ab1a9f735cf4ee4988947fb2d659
-SHA1: 3ff1a79c7716896d558b886c950e2315bfb35519
-SHA256: 65c8004d9ad27ef07e96de6859d50b50e878d8b0760c20903f48b3443da68f20
+Size: 58052
+MD5sum: 8413f0de99621545de80993ce3cb6082
+SHA1: cb78d702443bc0d3d1355ba24285bb7422ab0d2c
+SHA256: 4320cbcf9d74115e6fe9c9d7b27b538ae141f89bb74f9c0bb4324cc293e4f4a4
 Section: Libraries
 Priority: optional
 Multi-Arch: foreign
@@ -3502,10 +3650,10 @@ Installed-Size: 428
 Depends: libtasn1-6 (>= 4.21.0)
 Conflicts: libtasn1 (<< 4.21.0)
 Filename: pool/main/l/libtasn1-6-dev/libtasn1-6-dev_4.21.0_appletvos-arm64.deb
-Size: 165298
-MD5sum: 0f8e993b211d5dcdd73169604183f718
-SHA1: 027e9d5ee6c2d17472ff89afa2f5f21bf05cdf67
-SHA256: bd40b3c56a0afe070020657bc5fd8840f32deebb39f21e21ac57e344ad59d140
+Size: 165296
+MD5sum: 9cb882595c8ff8b23e1e734028c5544e
+SHA1: b0bccc08d701c63a1524479ba71fd1eb9c8a5a2b
+SHA256: 568026ebb47d992a8da800dd2559e93dcfd4895f5107b8f77490db65d14a12a9
 Section: Development
 Priority: optional
 Multi-Arch: foreign
@@ -3531,9 +3679,9 @@ Depends: libiosexec1 (>= 1.3.1), libtasn1-6 (>= 4.21.0)
 Conflicts: libtasn1 (<< 4.21.0)
 Filename: pool/main/l/libtasn1-bin/libtasn1-bin_4.21.0_appletvos-arm64.deb
 Size: 49402
-MD5sum: fe630ad7768e4b9d9f6d6d11b5bc661d
-SHA1: ca7f5002a85d4f73e87608614256a40b7f31e975
-SHA256: b16f92c202d255a762e1aef9e71cccabbb1cf98740c8096de698fb173c9aa852
+MD5sum: 515208433ea761a473038320cf425f3f
+SHA1: 3bd03d6d1a2846ecb7ef90251be7394b2b879027
+SHA256: ed799a46ddabbace678ef42af5f50f74d740a673fcb07e8a05a58859053e2aa0
 Section: Security
 Priority: optional
 Multi-Arch: foreign
@@ -3558,10 +3706,10 @@ Maintainer: Procursus Team <support@procurs.us>
 Installed-Size: 2204
 Depends: libtextstyle0v5 (= 1.0)
 Filename: pool/main/l/libtextstyle-dev/libtextstyle-dev_1.0_appletvos-arm64.deb
-Size: 881154
-MD5sum: 75dd8f88a00c86f8a8c3ed547f7a864a
-SHA1: 0e16420804367cd234018617bf28bfbe6b06b2ba
-SHA256: b73be7fe541f3d2e5bdd027a27d084056a974982d3fb8a3614cd35f949baa5cb
+Size: 881148
+MD5sum: 3b73c267b951ce22d3fb76c1daf00a14
+SHA1: d842bb0b87cd45f8149bbf4eb5412d62bae89426
+SHA256: 813242d49dc7af66f2fec08da0ea876a29b77d4cfdb4d65b0c17e3a5f22b57b5
 Section: Development
 Homepage: http://www.gnu.org/software/gettext/
 Description: internationalization helper for strings - development files
@@ -3573,10 +3721,10 @@ Maintainer: Procursus Team <support@procurs.us>
 Installed-Size: 316
 Depends: libiosexec1 (>= 1.3.1), libncursesw6
 Filename: pool/main/l/libtextstyle0v5/libtextstyle0v5_1.0_appletvos-arm64.deb
-Size: 138956
-MD5sum: 7d8334bbeef02d1f71480c154a88be11
-SHA1: 236edbe1d1bd7e7eb7cdcd799ccacd80955f89d0
-SHA256: 2722ee064caaf4027c95e1411d5d034ebfd8d1a7d45ac9f213454568f194176b
+Size: 138952
+MD5sum: 7423deb0389e28555e20c647807b1c7a
+SHA1: da481604ff4d87d1849fce6ad7cb8a555a1649ec
+SHA256: e5217fea2eb8e4cd539cf1b6587615cfd08df8e354396e4989bc42bdc931a68a
 Section: Libraries
 Homepage: http://www.gnu.org/software/gettext/
 Description: internationalization helper for strings
@@ -3591,9 +3739,9 @@ Conflicts: libunistring (<< 1.4.2)
 Replaces: libunistring (<< 1.4.2)
 Filename: pool/main/l/libunistring-dev/libunistring-dev_1.4.2_appletvos-arm64.deb
 Size: 1415304
-MD5sum: ae4fdea4e5d4e5e3d226b3e541a23660
-SHA1: ca652aaa01b131149f21bcf99f99bb64fe3a8f56
-SHA256: 04c25b673f01ddf3df8b8bae80207ed5430bcdb7fcfb868861fe93b50a4baac0
+MD5sum: 5de97c332018fd5e8c4224617cea4719
+SHA1: d05669eac1c74f68bebbb2cf229d316b3c2e8905
+SHA256: 52ac9b590e7c4179c7e8f579b5203c4ea8bc380f68742991d52ec7a6c2e8acc1
 Section: Development
 Priority: optional
 Multi-Arch: foreign
@@ -3607,10 +3755,10 @@ Maintainer: Procursus Team <support@procurs.us>
 Installed-Size: 2020
 Depends: libiosexec1 (>= 1.3.1)
 Filename: pool/main/l/libunistring5/libunistring5_1.4.2_appletvos-arm64.deb
-Size: 755782
-MD5sum: d8966afd58e5835de07a6d931d028846
-SHA1: a5b84f4e9e64440bd24d3d20dde3adfa3417bbf0
-SHA256: 97ac081a2ca223b1cd3fb357dbdfb5b8964b50221b8762c7e7e1c270a0adfdcf
+Size: 755774
+MD5sum: f4ddd582eec1c371477911b4af89698d
+SHA1: ba7a698fc2ca2d63981d9e77d70582cec1c24925
+SHA256: e88a743fa3d59ed7e3e221705cb8d0941f9333bd493631ce7527459af686072d
 Section: Libraries
 Priority: optional
 Multi-Arch: foreign
@@ -3776,10 +3924,10 @@ Maintainer: Procursus Team <support@procurs.us>
 Installed-Size: 304
 Depends: libxxhash0 (= 0.8.2)
 Filename: pool/main/l/libxxhash-dev/libxxhash-dev_0.8.2_appletvos-arm64.deb
-Size: 90480
-MD5sum: 0807e4e1d6f107bbae54a08a810044a7
-SHA1: 3f90bb1a841ec530acaf7ff859360c5fc6e10dba
-SHA256: 31e6aa7b46f0e582c30d5d1f0f0396fbc9ec52b01dab1659e81beb6012644280
+Size: 90490
+MD5sum: 90601ad1b6d1550a376680cfeef59230
+SHA1: a3bd636f679a14e28f14d6621af224130c05cd48
+SHA256: 216cece00f01a620769f0dafae2528470450ef2b27289deb91e8532cd1324bdf
 Section: Development
 Description: header files and a static library for libxxhash
  xxHash is an Extremely fast Hash algorithm, running at RAM speed limits.
@@ -3796,10 +3944,10 @@ Maintainer: Procursus Team <support@procurs.us>
 Installed-Size: 56
 Depends: libiosexec1 (>= 1.3.1)
 Filename: pool/main/l/libxxhash0/libxxhash0_0.8.2_appletvos-arm64.deb
-Size: 11096
-MD5sum: f2918cc37ff69ce375445085ec584a3a
-SHA1: 61eead82b5802e5a0c423231683029c014058078
-SHA256: a96810423f7736aaf66ea85a59705fa607730c9d970bfb26049132f7f9ed07a7
+Size: 11104
+MD5sum: de7714b79e70620a6791f85e44e161c8
+SHA1: 8f1884abaa10f726326721271ad27c29bcb3853d
+SHA256: da48316bed0ac409b3ee0d26aba89ff8a8a09576e9ebd9531462d35bc2d35545
 Section: Libraries
 Description: shared library for xxhash
  xxHash is an Extremely fast Hash algorithm, running at RAM speed limits.
@@ -3851,10 +3999,10 @@ Maintainer: Procursus Team <support@procurs.us>
 Installed-Size: 1216
 Depends: libzstd1 (= 1.6.0), liblzma-dev, liblz4-dev
 Filename: pool/main/l/libzstd-dev/libzstd-dev_1.6.0_appletvos-arm64.deb
-Size: 636546
-MD5sum: 9cd2a02b5878a8d888c6c09ffc279380
-SHA1: 86b46f3cd67bd07631fb63fe5e596d4f34f49a5c
-SHA256: dc58ec75b825aee7e8635ee681702a45efb88596c361adc34e8bb465730d490f
+Size: 636536
+MD5sum: 29b0f1c86d999c2ed6fedafac5b0ce2c
+SHA1: cb14d861f38ddd6dae5f144e6d4d6fa3559c348d
+SHA256: bdcd826780ed73cdb0b4b48a3138a7a16f783bf444f1c2dc5a6aac9cce62e53b
 Section: Development
 Description: fast lossless compression algorithm -- development files
  Zstd, short for Zstandard, is a fast lossless compression algorithm, targeting
@@ -3869,10 +4017,10 @@ Maintainer: Procursus Team <support@procurs.us>
 Installed-Size: 508
 Depends: libiosexec1 (>= 1.3.1), liblz4-1, liblzma5 (>= 5.2.5)
 Filename: pool/main/l/libzstd1/libzstd1_1.6.0_appletvos-arm64.deb
-Size: 201542
-MD5sum: 61ce282647bcf0a7920fbb7510950e83
-SHA1: d944596f1f1bc62cacfc8ba23f433717f92100bc
-SHA256: f2dd31f3c3425469b060cc42f0ee32294b11da8e487f4dc7eedc9c9befe83d9c
+Size: 201532
+MD5sum: eb8e6c07bb4c95dff0e2cf283dcdc1db
+SHA1: 54e17f25c241044719039b6a8d95d47dd38fbefb
+SHA256: da3afa80bac088b351044d7607e4404c77bce6ca4b1a0159dd1ba1306bc82643
 Section: Libraries
 Description: fast lossless compression algorithm
  Zstd, short for Zstandard, is a fast lossless compression algorithm, targeting
@@ -3903,10 +4051,10 @@ Maintainer: Procursus Team <support@procurs.us>
 Installed-Size: 284
 Depends: libiosexec1 (>= 1.3.1), liblz4-1 (= 1.11.1)
 Filename: pool/main/l/lz4/lz4_1.11.1_appletvos-arm64.deb
-Size: 112290
-MD5sum: 5fd863177d6e3376e7d4d95ebfc4347e
-SHA1: b0b8e822135e7807c1ba53e54728e34a07babbca
-SHA256: a5ac01fd0a5e2a61ca2206939c5fcec5e02d24c79c090108af7205760fc25e29
+Size: 112288
+MD5sum: 8c8b4ce5c7728c635437bf3cc4fe1cc5
+SHA1: 799f8abc9732cbd041e559bda9ee9c6afb51ef03
+SHA256: 5d0e8f26aee05e44cb22a934489bf1954a782abf6e3f9e0efd33639f33246b27
 Section: Archiving
 Priority: important
 Multi-Arch: foreign
@@ -3984,10 +4132,10 @@ Depends: libiosexec1 (>= 1.3.1), libncursesw6 (= 6.6)
 Conflicts: ncurses (<< 6.6)
 Replaces: ncurses (<< 6.6)
 Filename: pool/main/n/ncurses-bin/ncurses-bin_6.6_appletvos-arm64.deb
-Size: 384300
-MD5sum: 6f235b8e5f298105e045c57012f22269
-SHA1: 2ed3fcc959e61012e3fc1cb91687934afb9a9bc0
-SHA256: 882405850dbd6eaf4fe38adca8e76f6cdeabb09c71c88d6c63fe0095546a4e93
+Size: 384308
+MD5sum: 829ecda9ff4dd5a78c71ee5d02d59cbd
+SHA1: 60c4d9925f113264d289d82ee42e722bac659463
+SHA256: 1aa6927a6986dfa4f55bc458d841d0da4a76c3df91aae2c3487c855d740fd0b8
 Section: Utilities
 Priority: important
 Description: terminal-related programs and man pages
@@ -4001,10 +4149,10 @@ Depends: libncursesw6 (= 6.6)
 Conflicts: ncurses (<< 6.6)
 Replaces: ncurses (<< 6.6)
 Filename: pool/main/n/ncurses-doc/ncurses-doc_6.6_all.deb
-Size: 577642
-MD5sum: 98b1baab536c3d484d5ac4a31da1b02b
-SHA1: 31bedb3d0ace1aece0260062204d260443f13bc5
-SHA256: 3415dafb9db50cfc46eaa03866d28baf31f014393b058cee0628bcc563409560
+Size: 577638
+MD5sum: 947a561b32295887dda2ac85461218f2
+SHA1: 9031f29e249da8284c85df7df4c189e86feb7c9c
+SHA256: 9c27cc2a9fb38b86eb4f222a4648ccc6a34a470ef1e38f476e03f7d3ff0684b7
 Section: Development
 Priority: optional
 Description: developer's guide and documentation for ncurses
@@ -4018,10 +4166,10 @@ Depends: libncursesw6 (= 6.6)
 Conflicts: ncurses (<< 6.6)
 Replaces: ncurses (<< 6.6)
 Filename: pool/main/n/ncurses-term/ncurses-term_6.6_all.deb
-Size: 568926
-MD5sum: 3734009eb763b050ece94d7692d875a7
-SHA1: aa931616c86f5706cd127b0f8734f1aaf5d9199f
-SHA256: f541d07710819cc5b9d8bf7adbc07d58074653c4073095377c5b964c6a7d73b3
+Size: 568916
+MD5sum: 74b7c219526546aed5995f5887b6a613
+SHA1: 48bfb17659afd4d1dc598a42563b09a8780a6a9f
+SHA256: 64a4c5858a93a748dd1f64b489e883dda11cdba8b97f985c6cd7ff887fe66df6
 Section: System
 Priority: required
 Description: This package contains terminfo data files to support most types of terminals.
@@ -4058,10 +4206,10 @@ Depends: libiosexec1 (>= 1.3.1), libgmp10, libnettle9, libhogweed7
 Conflicts: nettle
 Replaces: nettle
 Filename: pool/main/n/nettle-bin/nettle-bin_4.0_appletvos-arm64.deb
-Size: 53974
-MD5sum: 3bf9da0889438ea3a019e20180ae66b7
-SHA1: a9f709d7a7d786bd234da2b1d260e25b1aba3ce0
-SHA256: 969f7039eeb421a550e0a80b8decb09103376f75fb1d5fc4188c0f92f6fc9df1
+Size: 53970
+MD5sum: 05d5e513f5f26052c1415f78a879d5d5
+SHA1: 5e7a238f89b6624f166c7be9e52e06d9847ed045
+SHA256: 7e361c86858698a920f720b5bb78fee193afb0b79ea78643df99d7eb38a8505e
 Section: Utilities
 Priority: optional
 Homepage: http://www.lysator.liu.se/~nisse/nettle/
@@ -4076,10 +4224,10 @@ Depends: libnettle9 (= 4.0), libhogweed7 (= 4.0)
 Conflicts: nettle
 Replaces: nettle
 Filename: pool/main/n/nettle-dev/nettle-dev_4.0_appletvos-arm64.deb
-Size: 1407966
-MD5sum: 69e5a91574996ba16a2c0199e83cdba6
-SHA1: 91979d6dd88d48a7d54b316b2fd818a41809a1e6
-SHA256: 37d017a799f7318863b53ddf4dbded72a292837f907ca574caa584d47399edb6
+Size: 1407962
+MD5sum: 75d9d0fd4c86100f40e3d9901c01b20e
+SHA1: b2761ffb739b6d294f4cde81022710a1f7eb31d9
+SHA256: abd86652782c09d7fd1f19416318c08266835200b3e776ecf0a3828138aac9d1
 Section: Development
 Priority: optional
 Homepage: http://www.lysator.liu.se/~nisse/nettle/
@@ -4235,10 +4383,10 @@ Maintainer: Procursus Team <support@procurs.us>
 Installed-Size: 940
 Depends: libiosexec1 (>= 1.3.1), libssl4 (= 4.0.4)
 Filename: pool/main/o/openssl/openssl_4.0.4_appletvos-arm64.deb
-Size: 367390
-MD5sum: 5740faf53193bd9e9d326c75e060cfba
-SHA1: 8a17f4378398e25820f9043bd81baec31b62651d
-SHA256: 20016b97751af2356eaa255c471856902def228c3c8ee1eb55c0fc0f173ee22a
+Size: 367388
+MD5sum: a50f92965361e327b4d07e292f6ce8fe
+SHA1: b618e1c9fac5730208f05d7ecac3d13044b37f5c
+SHA256: 0d529c68c0a193396c27740da73fa6585c4c3cb52ccb80ebbe7901ab12f84896
 Section: Security
 Priority: standard
 Description: Secure Sockets Layer toolkit - cryptographic utility
@@ -4262,10 +4410,10 @@ Maintainer: Procursus Team <support@procurs.us>
 Installed-Size: 708
 Depends: libiosexec1 (>= 1.3.1), libp11-kit0 (>= 0.26.4), p11-kit-modules (>= 0.26.4), libtasn1-6, libintl8, ca-certificates
 Filename: pool/main/p/p11-kit/p11-kit_0.26.4_appletvos-arm64.deb
-Size: 132298
-MD5sum: dca4b189a6addac5a582a9de8c5fdfd8
-SHA1: adb0ecaed2a315e0c66f72d109c1f3f2fc8be7ef
-SHA256: caaea86960fd0d446e5ed7d7ffe9d921a92ab474e3b6b6d6ac0cea3fcb1ebf0f
+Size: 132280
+MD5sum: 8d98f28b370c182a73ee6b65b5d44daa
+SHA1: 4b4714ee0a1db1c519d2073bf734bf423099eb01
+SHA256: af6f089e8f2899e92e764c2bd2a4c04a25391a02ffd35cb612194fb66b715fdb
 Section: Security
 Priority: optional
 Multi-Arch: foreign
@@ -4288,10 +4436,10 @@ Depends: libiosexec1 (>= 1.3.1), libp11-kit0 (= 0.26.4), libtasn1-6, libintl8, l
 Conflicts: p11-kit (<< 0.26.4)
 Replaces: p11-kit (<< 0.26.4)
 Filename: pool/main/p/p11-kit-modules/p11-kit-modules_0.26.4_appletvos-arm64.deb
-Size: 206148
-MD5sum: 63f198c69efc287f7b2176ff6b26ec9d
-SHA1: 15045a6686c0f101540d5f491a3a5d64ee35ebaa
-SHA256: 4df1dd2e1e82406a388c822e9f36abb20b76d92e547b190583f9b9dc39041305
+Size: 206132
+MD5sum: cb2be0d5bc690ee1cf7741c554c6960b
+SHA1: ef7f520a3083c679da18f73a43bf00a9e5c0b63f
+SHA256: 126be3877983f9d944ace9a50351527bd2509fa9b6ee17dc713f1dc20dba2c7a
 Section: Security
 Priority: optional
 Multi-Arch: foreign
@@ -4344,10 +4492,10 @@ Depends: libiosexec1 (>= 1.3.1), libpcre2-8-0 (= 10.47), libpcre2-16-0 (= 10.47)
 Conflicts: pcre2 (<< 1:0), libpcre2 (<< 10.47)
 Replaces: pcre2
 Filename: pool/main/p/pcre2-utils/pcre2-utils_10.47_appletvos-arm64.deb
-Size: 180650
-MD5sum: 17841f402a6990fa040ab9232710733f
-SHA1: cb457f28c7855c5d7821f992c10e021484de28c2
-SHA256: 0aaa993f4d9258622a3c5809cee10b8b8aaa5955305394ed4b73721c1ded559d
+Size: 180640
+MD5sum: 09a245bcd06a4afb1b6a1b17ec67f8c1
+SHA1: 396f3ebf4ed5bfad5603ce1243a451a20f3b08a3
+SHA256: d6b6c58f90bb845ad09903acff09f1ef76e83739716f3cc333b0ecc0dba66d9f
 Section: Utilities
 Priority: standard
 Multi-Arch: foreign
@@ -4472,6 +4620,71 @@ Description: Explore the Public Suffix List
  This package provides a command line tool (psl) for exploring
  the Public Suffix List.
 
+Package: python3
+Version: 3.15.3
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 16
+Depends: python3.15
+Filename: pool/main/p/python3/python3_3.15.3_appletvos-arm64.deb
+Size: 5784
+MD5sum: 527403c1dc5e356ad9ef67b07bcf86f3
+SHA1: 631a64540f285dfbf250bd486507817ce9701a31
+SHA256: 08cf536da29c6802fd447533865e701f5dd0331a1ea2e09dd3df73cdeaae8591
+Section: Scripting
+Priority: optional
+Description: Interpreted, interactive, object-oriented programming language.
+ Installing pip from the command line can be done with the `sudo python -m ensurepip` command.
+ After installing pip, place an SDK for your platform in /usr/share/SDKs. (e.g. /usr/share/SDKs/iPhoneOS.sdk)
+
+Package: python3.15
+Version: 3.15.3
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 116
+Depends: libiosexec1 (>= 1.3.1), libpython3.15 (= 3.15.3)
+Filename: pool/main/p/python3.15/python3.15_3.15.3_appletvos-arm64.deb
+Size: 20812
+MD5sum: 3334159fb48d4c5ca5e9117fc4154fd8
+SHA1: 81a69febed9c9d75d0099ed06b450040a7d8f984
+SHA256: 3db1934048bf496813973b4687b8389e1e2fec3f1d1b01cd57e186f0afdc5c51
+Section: Scripting
+Priority: optional
+Description: Interpreted, interactive, object-oriented programming language.
+
+Package: ripgrep
+Version: 14.1.1
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 4616
+Depends: libiosexec1 (>= 1.3.1), libpcre2-8-0
+Filename: pool/main/r/ripgrep/ripgrep_14.1.1_appletvos-arm64.deb
+Size: 1599634
+MD5sum: ac5058027f0051d124aa85edffaf70d7
+SHA1: ff6e730aea79ae0eac2422ab9f4185680488dd03
+SHA256: f1d1e6672b1c8cfbe310e6857195f3269b64880774a0c9c8145c8d80a0cec092
+Section: Utilities
+Priority: optional
+Description: Recursively searches directories for a regex pattern
+ ripgrep is a line-oriented search tool that recursively searches your current
+ directory for a regex pattern while respecting your gitignore rules and
+ automatically skip hidden files/directories (smart filtering) and binary files.
+ ripgrep is similar to other popular search tools like The Silver Searcher, ack
+ and grep.
+ .
+ ripgrep is generally faster than both The Silver Searcher and GNU grep. It
+ defaults to recursive directory search and won't search files ignored by your
+ `.gitignore` files. Use ripgrep if you like speed, filtering by default, fewer
+ bugs, and Unicode support.
+ .
+ On the other hand, if you like multiline search, then ripgrep may not quite
+ meet your needs (yet), and it will never support fancy regex features such as
+ backreferences or lookaround
+ .
+ This package contains the following binaries built from the Rust crate
+ "ripgrep":
+  - rg
+
 Package: rsync
 Version: 3.2.4-1
 Architecture: appletvos-arm64
@@ -4526,10 +4739,10 @@ Depends: libiosexec1 (>= 1.3.1), gpg-agent (= 2.5.21), libassuan9, libgcrypt20, 
 Conflicts: gnupg2, gnupg (<< 2.5.21)
 Replaces: gnupg2
 Filename: pool/main/s/scdaemon/scdaemon_2.5.21_appletvos-arm64.deb
-Size: 351236
-MD5sum: e0b59f2263325e28d509f12ca2aa34ff
-SHA1: edacc9fb7ef6026d1432628bb7da67363664c5f5
-SHA256: cf69b6b53976206a9369a488a89c70760c235a2938fd683224a7ed22af851570
+Size: 351222
+MD5sum: e330e35faea23e3f2b736a6db8e15876
+SHA1: c4072d6ae4918e4e90dc7e9e4f4440ea30ada9ca
+SHA256: 73cbd0c9ded5083062031ad65d8217d07b6a73470a4458674dc923e2e1e6990f
 Section: Security
 Priority: standard
 Description: GNU privacy guard - smart card support
@@ -4918,10 +5131,10 @@ Maintainer: Procursus Team <support@procurs.us>
 Installed-Size: 120
 Depends: libiosexec1 (>= 1.3.1)
 Filename: pool/main/x/xxhash/xxhash_0.8.2_appletvos-arm64.deb
-Size: 30046
-MD5sum: 31ed784d3e0dc211fd100e47324434c7
-SHA1: 8a48aa09b3b2be3dd622ea914354dc412cf1bfee
-SHA256: 6be8a5c6e7f764dc60842f8443116adb4f910816c2e4178bc29584af65d6a83c
+Size: 30040
+MD5sum: 5479aed890e7ea13f21e846384f3d2fc
+SHA1: 61dd010c8e0e966fc1c6dc43d59266d69af1dcff
+SHA256: 1c40def6db9ff1598630747f4233c21993830e772e6bcd33206706b3ac158c53
 Section: Security
 Description: Extremely fast hash algorithm
  xxHash is an Extremely fast Hash algorithm, running at RAM speed limits.
@@ -4939,10 +5152,10 @@ Conflicts: xz (<<1:0), lzma (<<3:0)
 Replaces: xz, lzma
 Provides: xz (=1:0), lzma (=3:0)
 Filename: pool/main/x/xz-utils/xz-utils_5.8.5_appletvos-arm64.deb
-Size: 265120
-MD5sum: fb53bfe2e29d46d7188d379c752c42c9
-SHA1: f81eab84bdf9799649bcb519d700ba54f3b78427
-SHA256: 2cf7a05b891deee1dd86bcab85dd69b030cf246a6cdac0a7defafa6ae355e9d6
+Size: 265136
+MD5sum: e58d439c447f388091a8c369de41c093
+SHA1: 9dbd48d5fd295b8eda1abe571b58111de1e5a24f
+SHA256: 19c431d9edceca21a2d96b224fb3203271ecf56b1ef2a77577f2f092c727824f
 Section: Archiving
 Priority: standard
 Homepage: https://tukaani.org/xz/
@@ -4975,10 +5188,10 @@ Depends: libiosexec1 (>= 1.3.1)
 Conflicts: xz (<<1:0), lzma (<<3:0)
 Replaces: xz, lzma
 Filename: pool/main/x/xzdec/xzdec_5.8.5_appletvos-arm64.deb
-Size: 82492
-MD5sum: 44c20126780e49133a92058656f17851
-SHA1: b81bc280ddf549fb434cf4b0972b14aa9ef420e3
-SHA256: dbe21a9a368b91c0848521f0e2b28d44ac126a67aa0446fe743d0bcb965b6c4d
+Size: 82490
+MD5sum: 1754b6df01a7ab68db5a8e5a287199a1
+SHA1: 3b3d382100b7742f04821c5fcec8e718a80dd48c
+SHA256: 39c3c8986bfcad1a783fd9cf2137046baeb1037e9ad4ea37ce38cdbd958b2469
 Section: Archiving
 Priority: optional
 Homepage: https://tukaani.org/xz/
@@ -5043,9 +5256,9 @@ Installed-Size: 700
 Depends: libiosexec1 (>= 1.3.1), libzstd1 (= 1.6.0), liblz4-1, liblzma5 (>= 5.2.5)
 Filename: pool/main/z/zstd/zstd_1.6.0_appletvos-arm64.deb
 Size: 273640
-MD5sum: 767aaf8f0a494e2bb3d5668122ddfea4
-SHA1: 1eaf53032da09f4806f123359c72e3fe84868ed3
-SHA256: 7ebdeaf2fad6fa9cb2b5b2b5b6d2229bbeb00d5207d1eeb42e9405d65854f0d9
+MD5sum: 1bde73afdf1ed2a36a90000313c68cb5
+SHA1: 717b41a3a9d62d26c675f7fa149addc4e83c89eb
+SHA256: 2d1e1ac9d016befe50aaee2fcf6c82e96d7e2ed7bf5b0149bc2fe48186eafcf4
 Section: Archiving
 Priority: standard
 Description: fast lossless compression algorithm -- CLI tool

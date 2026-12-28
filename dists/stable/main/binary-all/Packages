@@ -39,10 +39,10 @@ Architecture: all
 Maintainer: Procursus Team <support@procurs.us>
 Installed-Size: 192
 Filename: pool/main/c/ca-certificates/ca-certificates_20261228_all.deb
-Size: 108280
-MD5sum: abe43411fa5826440e8b2ea432ef8db3
-SHA1: 66e15a6d4a58a01ab51adecdfae8bd510717989a
-SHA256: 69e3df1de4e0fe4896e1a992c3592a7dcc8fc1c6da343f37a467c3545f5f5190
+Size: 108270
+MD5sum: 7cd496c9f2e77edf7c22cda881f95a0b
+SHA1: 43e1e49432e4acaf1c0f4db924f8a3a1c70f473f
+SHA256: 339a381260128145739f5f48c4ac24e842615b204382d7ad0adc19da57f4b734
 Section: Utilities
 Priority: optional
 Multi-Arch: foreign
@@ -76,10 +76,10 @@ Depends: dirmngr (= 2.5.21), gnupg-utils (= 2.5.21), gpg (= 2.5.21), gpg-agent (
 Conflicts: gnupg2
 Replaces: gnupg2
 Filename: pool/main/g/gnupg/gnupg_2.5.21_all.deb
-Size: 1248208
-MD5sum: ac850cbcf5adadcc63ab8246013b07f7
-SHA1: b2f63f73e34da0f6b8d2894a52032042d8103cf3
-SHA256: 2715dc168c9082f244cc0bf4553bcda84454d45b4912a930137c738c1856dbab
+Size: 1248206
+MD5sum: b0644ebc188b5e5d28dd5944fd22fea4
+SHA1: 8bc6326b4aadfb55b70bc8ae4ac173a82a72b772
+SHA256: 6cadf595fbbd32ac8c46e58b3975f002ece12f2ba6686c780a3a1a25e67bdbcd
 Section: Security
 Priority: standard
 Description: GNU privacy guard - a free PGP replacement
@@ -111,10 +111,10 @@ Architecture: all
 Maintainer: Procursus Team <support@procurs.us>
 Installed-Size: 4248
 Filename: pool/main/l/libssl-doc/libssl-doc_4.0.4_all.deb
-Size: 2721892
-MD5sum: db679d7d53e5482d0d2a2997635e9eab
-SHA1: cbe1152757017753e8aff4090884411caa66dfb2
-SHA256: e465a5d0fbe30ef1ae308ab4542485dd401292778f014829ef963abdf480646e
+Size: 2721882
+MD5sum: 531aebc0414947c10d0b0c71e8600792
+SHA1: c2a743382d07923601eaa6f59817981031564f31
+SHA256: 06ebc806bbf13c52241a522d97de413a476d75723a99bc58daf85a31a400c85b
 Section: Documentation
 Description: Secure Sockets Layer toolkit - development documentation
  This package is part of the OpenSSL project's implementation of the SSL
@@ -132,10 +132,10 @@ Depends: libncursesw6 (= 6.6)
 Conflicts: ncurses (<< 6.6)
 Replaces: ncurses (<< 6.6)
 Filename: pool/main/n/ncurses-doc/ncurses-doc_6.6_all.deb
-Size: 577642
-MD5sum: 98b1baab536c3d484d5ac4a31da1b02b
-SHA1: 31bedb3d0ace1aece0260062204d260443f13bc5
-SHA256: 3415dafb9db50cfc46eaa03866d28baf31f014393b058cee0628bcc563409560
+Size: 577638
+MD5sum: 947a561b32295887dda2ac85461218f2
+SHA1: 9031f29e249da8284c85df7df4c189e86feb7c9c
+SHA256: 9c27cc2a9fb38b86eb4f222a4648ccc6a34a470ef1e38f476e03f7d3ff0684b7
 Section: Development
 Priority: optional
 Description: developer's guide and documentation for ncurses
@@ -149,10 +149,10 @@ Depends: libncursesw6 (= 6.6)
 Conflicts: ncurses (<< 6.6)
 Replaces: ncurses (<< 6.6)
 Filename: pool/main/n/ncurses-term/ncurses-term_6.6_all.deb
-Size: 568926
-MD5sum: 3734009eb763b050ece94d7692d875a7
-SHA1: aa931616c86f5706cd127b0f8734f1aaf5d9199f
-SHA256: f541d07710819cc5b9d8bf7adbc07d58074653c4073095377c5b964c6a7d73b3
+Size: 568916
+MD5sum: 74b7c219526546aed5995f5887b6a613
+SHA1: 48bfb17659afd4d1dc598a42563b09a8780a6a9f
+SHA256: 64a4c5858a93a748dd1f64b489e883dda11cdba8b97f985c6cd7ff887fe66df6
 Section: System
 Priority: required
 Description: This package contains terminfo data files to support most types of terminals.
