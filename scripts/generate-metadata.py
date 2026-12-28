@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-Generate APT Release metadata (standard suite + flat layout), verify Packages
-integrity against pool/, and render setup.sh + index.html for tvos-apt.
+Generate multi-suite + flat APT Release metadata, verify Packages integrity
+against pool/, and render setup.sh + index.html for blance714/apt.
 """
 
 from __future__ import annotations
@@ -18,14 +18,11 @@ import sys
 from typing import Dict, List, Tuple
 
 
-ORIGIN = "blance714 tvOS Rootless"
-LABEL = "blance714 tvOS Rootless"
-SUITE = "tvos"
-CODENAME = "tvos"
+ORIGIN = "blance714 Rootless"
+LABEL = "blance714 Rootless"
 VERSION = "1.0"
-ARCHITECTURES = "appletvos-arm64 all"
 COMPONENTS = "main"
-DESCRIPTION = "Rootless APT repository for tvOS (appletvos-arm64, /var/jb)"
+DESCRIPTION = "Rootless APT repository for Apple platforms (tvOS & iOS, /var/jb)"
 
 
 def file_hashes(path: pathlib.Path) -> Tuple[int, Dict[str, str]]:
@@ -38,13 +35,13 @@ def file_hashes(path: pathlib.Path) -> Tuple[int, Dict[str, str]]:
     }
 
 
-def write_component_releases(repo_root: pathlib.Path) -> None:
-    for arch in ("appletvos-arm64", "all"):
-        rel_path = repo_root / "dists" / SUITE / COMPONENTS / f"binary-{arch}" / "Release"
+def write_component_releases(repo_root: pathlib.Path, suite: str, archs: List[str]) -> None:
+    for arch in archs:
+        rel_path = repo_root / "dists" / suite / COMPONENTS / f"binary-{arch}" / "Release"
         rel_path.parent.mkdir(parents=True, exist_ok=True)
         content = (
-            f"Archive: {SUITE}\n"
-            f"Codename: {CODENAME}\n"
+            f"Archive: {suite}\n"
+            f"Codename: {suite}\n"
             f"Component: {COMPONENTS}\n"
             f"Origin: {ORIGIN}\n"
             f"Label: {LABEL}\n"
@@ -58,6 +55,8 @@ def build_release_file(
     rel_files: List[str],
     date_rfc2822: str,
     suite_name: str,
+    codename: str,
+    archs: List[str],
 ) -> str:
     entries: List[Tuple[str, int, Dict[str, str]]] = []
     for rel in rel_files:
@@ -71,9 +70,9 @@ def build_release_file(
         f"Origin: {ORIGIN}",
         f"Label: {LABEL}",
         f"Suite: {suite_name}",
-        f"Codename: {CODENAME}",
+        f"Codename: {codename}",
         f"Version: {VERSION}",
-        f"Architectures: {ARCHITECTURES}",
+        f"Architectures: {' '.join(archs)}",
         f"Components: {COMPONENTS}",
         f"Description: {DESCRIPTION}",
         f"Date: {date_rfc2822}",
@@ -149,40 +148,42 @@ def verify_packages_index(repo_root: pathlib.Path, packages_path: pathlib.Path) 
 def generate_setup_sh(
     repo_root: pathlib.Path,
     default_repo_url: str,
+    primary_suite: str,
     gpg_fingerprint: str,
     keyring_sha256: str,
 ) -> None:
     base_url = default_repo_url.rstrip("/")
     script = f"""#!/var/jb/bin/sh
-# Setup script for blance714 tvOS Rootless APT Repository (appletvos-arm64, /var/jb)
+# Setup script for blance714 Rootless APT Repository (Apple platforms: tvOS & iOS, /var/jb)
 # Usage:
 #   curl -fsSL {base_url}/setup.sh | sudo sh
-#   REPO_URL="https://apt.example.com" curl -fsSL https://apt.example.com/setup.sh | sudo sh
+#   REPO_URL="https://apt.blance714.site" curl -fsSL https://apt.blance714.site/setup.sh | sudo sh
 
 set -eu
 
 REPO_URL="${{1:-${{REPO_URL:-{base_url}}}}}"
 REPO_URL="$(printf '%s' "$REPO_URL" | sed 's:/*$::')"
 PREFIX="${{JB_PREFIX:-/var/jb}}"
+SUITE="${{APT_SUITE:-{primary_suite}}}"
 KEYRING_DIR="${{PREFIX}}/usr/share/keyrings"
-KEYRING_PATH="${{KEYRING_DIR}}/blance-tvos-archive-keyring.gpg"
+KEYRING_PATH="${{KEYRING_DIR}}/blance-archive-keyring.gpg"
 SOURCES_DIR="${{PREFIX}}/etc/apt/sources.list.d"
-SOURCES_PATH="${{SOURCES_DIR}}/blance-tvos.sources"
+SOURCES_PATH="${{SOURCES_DIR}}/blance.sources"
 EXPECTED_KEYRING_SHA256="{keyring_sha256}"
 KEY_FINGERPRINT="{gpg_fingerprint}"
 
 log() {{
-  printf '[tvos-apt] %s\\n' "$*"
+  printf '[blance-apt] %s\\n' "$*"
 }}
 
 die() {{
-  printf '[tvos-apt] ERROR: %s\\n' "$*" >&2
+  printf '[blance-apt] ERROR: %s\\n' "$*" >&2
   exit 1
 }}
 
 if [ "$(id -u)" -ne 0 ]; then
   if command -v sudo >/dev/null 2>&1; then
-    exec sudo REPO_URL="$REPO_URL" JB_PREFIX="$PREFIX" sh "$0" "$@"
+    exec sudo REPO_URL="$REPO_URL" JB_PREFIX="$PREFIX" APT_SUITE="$SUITE" sh "$0" "$@"
   fi
   die "Please run as root (e.g. pipe into 'sudo sh')."
 fi
@@ -193,10 +194,10 @@ fi
 
 mkdir -p "$KEYRING_DIR" "$SOURCES_DIR"
 
-TMP_KEY="$(mktemp "${{TMPDIR:-/tmp}}/blance-tvos-keyring.XXXXXX")"
+TMP_KEY="$(mktemp "${{TMPDIR:-/tmp}}/blance-archive-keyring.XXXXXX")"
 trap 'rm -f "$TMP_KEY"' EXIT
 
-KEY_URL="${{REPO_URL}}/blance-tvos-archive-keyring.gpg"
+KEY_URL="${{REPO_URL}}/blance-archive-keyring.gpg"
 log "Downloading archive keyring from ${{KEY_URL}} ..."
 
 if command -v curl >/dev/null 2>&1; then
@@ -234,7 +235,7 @@ log "Installed keyring to ${{KEYRING_PATH}}"
 cat > "$SOURCES_PATH" <<EOF
 Types: deb
 URIs: ${{REPO_URL}}/
-Suites: {SUITE}
+Suites: ${{SUITE}}
 Components: {COMPONENTS}
 Signed-By: ${{KEYRING_PATH}}
 EOF
@@ -251,7 +252,7 @@ fi
 if [ -n "$APT_GET" ]; then
   log "Running ${{APT_GET}} update ..."
   "$APT_GET" update
-  log "Done! Optionally run: apt-get install -y blance-tvos-keyring"
+  log "Done! Optionally run: apt-get install -y blance-archive-keyring"
 else
   log "apt-get not found; keyring and sources file installed successfully."
 fi
@@ -273,10 +274,13 @@ def generate_index_html(
     repo_root: pathlib.Path,
     packages: List[Dict[str, str]],
     default_repo_url: str,
+    suites: List[str],
+    archs: List[str],
     gpg_fingerprint: str,
     date_utc: str,
 ) -> None:
     base_url = default_repo_url.rstrip("/")
+    primary_suite = suites[0]
 
     pkg_records = []
     arch_counts: Dict[str, int] = {}
@@ -318,7 +322,21 @@ def generate_index_html(
         f'          <option value="{html.escape(s)}">{html.escape(s)}</option>'
         for s in sections_sorted
     )
-    arch_summary = " · ".join(f"{k}: {v}" for k, v in sorted(arch_counts.items()))
+    arch_options_list = sorted(
+        set(archs) | set(arch_counts.keys()),
+        key=lambda a: (a == "all", a),
+    )
+    arch_options = "\n".join(
+        f'          <option value="{html.escape(a)}">{html.escape(a)} ({arch_counts.get(a, 0)})</option>'
+        for a in arch_options_list
+    )
+    arch_summary = " · ".join(f"{k}: {v}" for k, v in sorted(arch_counts.items(), key=lambda kv: (kv[0] == "all", kv[0])))
+    arch_badge_text = " · ".join(archs)
+    suites_display = " / ".join(suites) + " + flat"
+    suite_links = "\n".join(
+        f'        <a class="key-pill" href="dists/{html.escape(s)}/InRelease">dists/{html.escape(s)}/InRelease</a>'
+        for s in suites
+    )
     fpr_spaced = " ".join(gpg_fingerprint[i : i + 4] for i in range(0, len(gpg_fingerprint), 4))
 
     page = f"""<!DOCTYPE html>
@@ -326,7 +344,7 @@ def generate_index_html(
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>blance714 tvOS Rootless APT Repository</title>
+  <title>blance714 Rootless APT Repository</title>
   <style>
     :root {{
       --bg: #0b0f17;
@@ -406,7 +424,7 @@ def generate_index_html(
       margin: 0;
       color: var(--muted);
       font-size: 15px;
-      max-width: 760px;
+      max-width: 780px;
     }}
     .stats-grid {{
       display: grid;
@@ -614,15 +632,16 @@ def generate_index_html(
   <div class="wrap">
     <header>
       <div class="badges">
-        <span class="badge">tvOS Rootless</span>
-        <span class="badge green">appletvos-arm64 &amp; all</span>
+        <span class="badge">Apple Rootless (tvOS &amp; iOS)</span>
+        <span class="badge green">{html.escape(arch_badge_text)}</span>
         <span class="badge purple">Prefix: /var/jb</span>
         <span class="badge">GPG Signed (Ed25519)</span>
       </div>
-      <h1>blance714 tvOS Rootless APT Repository</h1>
+      <h1>blance714 Rootless APT Repository</h1>
       <p class="subtitle">
-        Static, dual-layout APT repository (standard <code>dists/tvos/main</code> suite &amp; flat root <code>./</code>)
-        built for rootless tvOS (<code>appletvos-arm64</code>, <code>/var/jb</code>) with Procursus packages.
+        Unified static APT repository for rootless Apple platforms (tvOS &amp; iOS, <code>/var/jb</code>),
+        supporting standard suites (<code>dists/stable</code>, <code>dists/tvos</code>) and flat root <code>./</code>
+        for CLI <code>apt</code>, Sileo, and Zebra.
       </p>
     </header>
 
@@ -635,12 +654,12 @@ def generate_index_html(
       <div class="stat">
         <div class="stat-label">Total Archive Size</div>
         <div class="stat-val">{format_size(total_bytes)}</div>
-        <div class="stat-sub">Suite: {SUITE} / {COMPONENTS}</div>
+        <div class="stat-sub">Suites: {html.escape(suites_display)}</div>
       </div>
       <div class="stat">
         <div class="stat-label">Last Updated (UTC)</div>
         <div class="stat-val" style="font-size:15px;padding-top:4px">{html.escape(date_utc)}</div>
-        <div class="stat-sub">Dual Suite + Flat Signed</div>
+        <div class="stat-sub">SHA256 + SHA512 Signed</div>
       </div>
       <div class="stat">
         <div class="stat-label">GPG Signing Key</div>
@@ -654,36 +673,36 @@ def generate_index_html(
       <div class="setup-grid">
         <div>
           <div class="snippet-label">
-            <span>1. One-Line Setup (Rootless tvOS)</span>
+            <span>1. One-Line CLI Setup (Rootless /var/jb)</span>
             <button class="copy-btn" data-copy="cmd-oneliner">Copy</button>
           </div>
           <pre id="cmd-oneliner">curl -fsSL {html.escape(base_url)}/setup.sh | sudo sh</pre>
 
           <div class="snippet-label" style="margin-top:14px">
-            <span>Flat Repo Fallback (single-line sources.list)</span>
+            <span>Sileo / Zebra / Flat APT Repo</span>
             <button class="copy-btn" data-copy="cmd-flat">Copy</button>
           </div>
-          <pre id="cmd-flat">deb [signed-by=/var/jb/usr/share/keyrings/blance-tvos-archive-keyring.gpg] {html.escape(base_url)}/ ./</pre>
+          <pre id="cmd-flat">deb [signed-by=/var/jb/usr/share/keyrings/blance-archive-keyring.gpg] {html.escape(base_url)}/ ./</pre>
         </div>
 
         <div>
           <div class="snippet-label">
-            <span>2. Manual DEB822 (/var/jb/etc/apt/sources.list.d/blance-tvos.sources)</span>
+            <span>2. Manual DEB822 (/var/jb/etc/apt/sources.list.d/blance.sources)</span>
             <button class="copy-btn" data-copy="cmd-deb822">Copy</button>
           </div>
           <pre id="cmd-deb822">Types: deb
 URIs: {html.escape(base_url)}/
-Suites: {SUITE}
+Suites: {html.escape(primary_suite)}
 Components: {COMPONENTS}
-Signed-By: /var/jb/usr/share/keyrings/blance-tvos-archive-keyring.gpg</pre>
+Signed-By: /var/jb/usr/share/keyrings/blance-archive-keyring.gpg</pre>
         </div>
       </div>
 
       <div class="key-links">
-        <a class="key-pill" href="blance-tvos-archive-keyring.gpg">blance-tvos-archive-keyring.gpg</a>
-        <a class="key-pill" href="blance-tvos-archive-keyring.asc">blance-tvos-archive-keyring.asc</a>
+        <a class="key-pill" href="blance-archive-keyring.gpg">blance-archive-keyring.gpg</a>
+        <a class="key-pill" href="blance-archive-keyring.asc">blance-archive-keyring.asc</a>
         <a class="key-pill" href="setup.sh">setup.sh</a>
-        <a class="key-pill" href="dists/{SUITE}/InRelease">dists/{SUITE}/InRelease</a>
+{suite_links}
         <a class="key-pill" href="InRelease">InRelease (flat)</a>
       </div>
     </section>
@@ -698,8 +717,7 @@ Signed-By: /var/jb/usr/share/keyrings/blance-tvos-archive-keyring.gpg</pre>
         <input id="search" type="search" placeholder="Search package name, version, section, or description..." autocomplete="off">
         <select id="arch-filter">
           <option value="">All Architectures</option>
-          <option value="appletvos-arm64">appletvos-arm64</option>
-          <option value="all">all</option>
+{arch_options}
         </select>
         <select id="section-filter">
           <option value="">All Sections</option>
@@ -725,14 +743,14 @@ Signed-By: /var/jb/usr/share/keyrings/blance-tvos-archive-keyring.gpg</pre>
     </section>
 
     <footer>
-      Hosted on GitHub Pages · Repository: <a href="https://github.com/blance714/tvos-apt">blance714/tvos-apt</a>
+      Served via Cloudflare Pages · Source: <a href="https://github.com/blance714/apt">blance714/apt</a>
     </footer>
   </div>
 
   <script>
     const PACKAGES = {pkg_json};
 
-    // Automatically adapt displayed repo URLs when accessed via a custom domain (e.g. Cloudflare)
+    // Automatically adapt displayed repo URLs when accessed via preview/mirror domains
     (function adaptRepoUrl() {{
       if (window.location.protocol === "http:" || window.location.protocol === "https:") {{
         const path = window.location.pathname.replace(/\\/index\\.html$/, "").replace(/\\/+$/, "");
@@ -740,13 +758,13 @@ Signed-By: /var/jb/usr/share/keyrings/blance-tvos-archive-keyring.gpg</pre>
         document.getElementById("cmd-oneliner").textContent =
           `curl -fsSL ${{liveBase}}/setup.sh | sudo sh`;
         document.getElementById("cmd-flat").textContent =
-          `deb [signed-by=/var/jb/usr/share/keyrings/blance-tvos-archive-keyring.gpg] ${{liveBase}}/ ./`;
+          `deb [signed-by=/var/jb/usr/share/keyrings/blance-archive-keyring.gpg] ${{liveBase}}/ ./`;
         document.getElementById("cmd-deb822").textContent =
 `Types: deb
 URIs: ${{liveBase}}/
-Suites: {SUITE}
+Suites: {primary_suite}
 Components: {COMPONENTS}
-Signed-By: /var/jb/usr/share/keyrings/blance-tvos-archive-keyring.gpg`;
+Signed-By: /var/jb/usr/share/keyrings/blance-archive-keyring.gpg`;
       }}
     }})();
 
@@ -830,61 +848,68 @@ def main() -> int:
     parser.add_argument("--repo-root", required=True, type=pathlib.Path)
     parser.add_argument("--repo-url", required=True)
     parser.add_argument("--gpg-fingerprint", required=True)
+    parser.add_argument("--suites", default="stable,tvos")
+    parser.add_argument("--archs", default="appletvos-arm64,all")
     args = parser.parse_args()
 
     repo_root: pathlib.Path = args.repo_root.resolve()
+    suites = [s.strip() for s in args.suites.split(",") if s.strip()]
+    archs = [a.strip() for a in args.archs.split(",") if a.strip()]
+
     now_utc = datetime.datetime.now(datetime.timezone.utc)
     date_rfc2822 = email.utils.format_datetime(now_utc, usegmt=False)
     date_human = now_utc.strftime("%Y-%m-%d %H:%M:%S UTC")
 
-    # 1. Verify all three Packages indices against actual pool/ files
-    suite_arm64_pkgs = verify_packages_index(
-        repo_root, repo_root / "dists" / SUITE / COMPONENTS / "binary-appletvos-arm64" / "Packages"
-    )
-    suite_all_pkgs = verify_packages_index(
-        repo_root, repo_root / "dists" / SUITE / COMPONENTS / "binary-all" / "Packages"
-    )
+    # 1. Verify flat Packages and every suite/arch Packages index against pool/
     flat_pkgs = verify_packages_index(repo_root, repo_root / "Packages")
+    suite_counts: Dict[str, Dict[str, int]] = {}
+    for suite in suites:
+        suite_counts[suite] = {}
+        for arch in archs:
+            pkg_index = repo_root / "dists" / suite / COMPONENTS / f"binary-{arch}" / "Packages"
+            stanzas = verify_packages_index(repo_root, pkg_index)
+            suite_counts[suite][arch] = len(stanzas)
 
-    # 2. Write component Release files
-    write_component_releases(repo_root)
+    # 2. Write component Release + suite Release for each suite
+    for suite in suites:
+        write_component_releases(repo_root, suite, archs)
+        suite_rel_files: List[str] = []
+        for arch in archs:
+            suite_rel_files.extend(
+                [
+                    f"{COMPONENTS}/binary-{arch}/Packages",
+                    f"{COMPONENTS}/binary-{arch}/Packages.gz",
+                    f"{COMPONENTS}/binary-{arch}/Packages.xz",
+                    f"{COMPONENTS}/binary-{arch}/Packages.zst",
+                    f"{COMPONENTS}/binary-{arch}/Release",
+                ]
+            )
+        suite_release = build_release_file(
+            repo_root / "dists" / suite, suite_rel_files, date_rfc2822, suite, suite, archs
+        )
+        (repo_root / "dists" / suite / "Release").write_text(suite_release, encoding="utf-8")
 
-    # 3. Write standard suite dists/tvos/Release
-    suite_rel_files = [
-        f"{COMPONENTS}/binary-appletvos-arm64/Packages",
-        f"{COMPONENTS}/binary-appletvos-arm64/Packages.gz",
-        f"{COMPONENTS}/binary-appletvos-arm64/Packages.xz",
-        f"{COMPONENTS}/binary-appletvos-arm64/Packages.zst",
-        f"{COMPONENTS}/binary-appletvos-arm64/Release",
-        f"{COMPONENTS}/binary-all/Packages",
-        f"{COMPONENTS}/binary-all/Packages.gz",
-        f"{COMPONENTS}/binary-all/Packages.xz",
-        f"{COMPONENTS}/binary-all/Packages.zst",
-        f"{COMPONENTS}/binary-all/Release",
-    ]
-    suite_release = build_release_file(
-        repo_root / "dists" / SUITE, suite_rel_files, date_rfc2822, SUITE
-    )
-    (repo_root / "dists" / SUITE / "Release").write_text(suite_release, encoding="utf-8")
-
-    # 4. Write flat root ./Release
+    # 3. Write flat root ./Release (Sileo / Zebra / flat APT clients)
     flat_rel_files = ["Packages", "Packages.gz", "Packages.xz", "Packages.zst"]
-    flat_release = build_release_file(repo_root, flat_rel_files, date_rfc2822, "stable")
+    flat_release = build_release_file(
+        repo_root, flat_rel_files, date_rfc2822, "stable", "stable", archs
+    )
     (repo_root / "Release").write_text(flat_release, encoding="utf-8")
 
-    # 5. Generate setup.sh & index.html
-    keyring_path = repo_root / "blance-tvos-archive-keyring.gpg"
+    # 4. Generate setup.sh & index.html
+    keyring_path = repo_root / "blance-archive-keyring.gpg"
     if not keyring_path.is_file():
         raise FileNotFoundError(f"Missing public keyring: {keyring_path}")
     keyring_sha256 = hashlib.sha256(keyring_path.read_bytes()).hexdigest()
 
-    generate_setup_sh(repo_root, args.repo_url, args.gpg_fingerprint, keyring_sha256)
-    generate_index_html(repo_root, flat_pkgs, args.repo_url, args.gpg_fingerprint, date_human)
+    generate_setup_sh(repo_root, args.repo_url, suites[0], args.gpg_fingerprint, keyring_sha256)
+    generate_index_html(repo_root, flat_pkgs, args.repo_url, suites, archs, args.gpg_fingerprint, date_human)
 
-    print(
-        f"[metadata] Verified & generated metadata: "
-        f"flat={len(flat_pkgs)}, suite-arm64+all={len(suite_arm64_pkgs)}, suite-all={len(suite_all_pkgs)}"
+    summary = ", ".join(
+        f"{s}=(" + "/".join(f"{a}:{suite_counts[s][a]}" for a in archs) + ")"
+        for s in suites
     )
+    print(f"[metadata] Verified & generated metadata: flat={len(flat_pkgs)}, {summary}")
     return 0
 
 

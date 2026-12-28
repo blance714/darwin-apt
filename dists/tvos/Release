@@ -1,53 +1,53 @@
-Origin: blance714 tvOS Rootless
-Label: blance714 tvOS Rootless
+Origin: blance714 Rootless
+Label: blance714 Rootless
 Suite: tvos
 Codename: tvos
 Version: 1.0
 Architectures: appletvos-arm64 all
 Components: main
-Description: Rootless APT repository for tvOS (appletvos-arm64, /var/jb)
-Date: Mon, 28 Dec 2026 09:49:13 +0000
+Description: Rootless APT repository for Apple platforms (tvOS & iOS, /var/jb)
+Date: Mon, 28 Dec 2026 09:55:04 +0000
 MD5Sum:
- 285f537a7ceee5468d33a76fb55e4960           145195 main/binary-appletvos-arm64/Packages
- cd89c12e2adb330781ee029ebb106c5e            39544 main/binary-appletvos-arm64/Packages.gz
- 207029bc1b107972c6ccca451d096dd1            33016 main/binary-appletvos-arm64/Packages.xz
- a658cba4664836e72d305a5cf6ebbe32            33901 main/binary-appletvos-arm64/Packages.zst
- d67a3d6edcc744ff3144bb890837329d              138 main/binary-appletvos-arm64/Release
- 645c0cde07c05d798b41090982f2a171             5461 main/binary-all/Packages
- f4a10d10a5f65f5d26072dfc64984dbd             2377 main/binary-all/Packages.gz
- 36d17c7c41117a2f6cd2ac14e5366db5             2420 main/binary-all/Packages.xz
- 9953f657d0c7519f69dcf5b6d870a5ee             2360 main/binary-all/Packages.zst
- 09e16750681e671afe91a20d9dbc24fb              126 main/binary-all/Release
+ 48e5e204a250f22153e0248fd195041e           145893 main/binary-appletvos-arm64/Packages
+ 5cb29610e24f52ff188ca63dcbbfe851            39705 main/binary-appletvos-arm64/Packages.gz
+ 386c49cf9e55e1ceddea263ff59dbb7d            33136 main/binary-appletvos-arm64/Packages.xz
+ 4a7e548adbb8797779a499e696b0aada            34061 main/binary-appletvos-arm64/Packages.zst
+ a21a01d48a00fe772e535d21ada5665e              128 main/binary-appletvos-arm64/Release
+ f92418ba84f1e5800668c0f99a920298             6159 main/binary-all/Packages
+ 3bd512021f11cbc2f10c37df096aa261             2545 main/binary-all/Packages.gz
+ ddfcb8b6b3711135ebfabeb78c6d27d5             2588 main/binary-all/Packages.xz
+ f32867b44c1f608264769070addaaffc             2518 main/binary-all/Packages.zst
+ 7d8793c63a3b6d38bbe39de644a23fea              116 main/binary-all/Release
 SHA1:
- 8c37dc125beb9c31420b81f2b497e0b16a8255f9           145195 main/binary-appletvos-arm64/Packages
- 6e13b4518f0aa92df6a7dceae993c2025cc3b442            39544 main/binary-appletvos-arm64/Packages.gz
- 7fc2a5e135d6e535d147056ee02da6adc6229bea            33016 main/binary-appletvos-arm64/Packages.xz
- 51bf9dca6aa797d2c936463954cb1c5ca66523c0            33901 main/binary-appletvos-arm64/Packages.zst
- d932897e7746f6953dbdac22be7c5213d62386fe              138 main/binary-appletvos-arm64/Release
- 23f20ca83c36d48b2b398a236824d4cf949363be             5461 main/binary-all/Packages
- a1f49d2305489ae7cb30917e5bcd16ad20b14ce5             2377 main/binary-all/Packages.gz
- 000a0d560597c96b9766eedf2a7ad7d4b249c163             2420 main/binary-all/Packages.xz
- ef76159a7e3b4dc14c73f2f747e9bec716efed67             2360 main/binary-all/Packages.zst
- dd864f5348a23f218dcaacdc9373a5a415d10062              126 main/binary-all/Release
+ 8a42bafc77b29980747ad6e0431346fd80fd6fe6           145893 main/binary-appletvos-arm64/Packages
+ c22c02c755b787277cc20df610b6fd6e33f7fb4c            39705 main/binary-appletvos-arm64/Packages.gz
+ 6ab1e260bc20f4173e98fabb8fdaeaaa6b987624            33136 main/binary-appletvos-arm64/Packages.xz
+ 563f1915abdac9b42e2146795804a3e84ede5b2e            34061 main/binary-appletvos-arm64/Packages.zst
+ 0b64c067e5a039a6c992408a28402b1451abb516              128 main/binary-appletvos-arm64/Release
+ 70262312863f6e913b4376ce8c17ae9f0ee2b65c             6159 main/binary-all/Packages
+ 2d3469c3a43c1892a30bf9438f81f9325534e251             2545 main/binary-all/Packages.gz
+ 76f5a56e45a4c07e0980b3ebbe6893e9591e6583             2588 main/binary-all/Packages.xz
+ 6ed8d62187f79ee8f32d00e4b6b2ba50d3fe2236             2518 main/binary-all/Packages.zst
+ a1de1d96080957423c28e667a70f0c94bd26406b              116 main/binary-all/Release
 SHA256:
- 732e63cfc889d1bcb2e4e2d158041344a53277a4931c42adb791d5996807ef13           145195 main/binary-appletvos-arm64/Packages
- 578bc9bc382691dafef82f80614e6987542451d916e666ccc1242236b633b3a3            39544 main/binary-appletvos-arm64/Packages.gz
- 808e96f356f0fca1837c410c71cfbe12904678a00d07abe4e281e8a9a3e67966            33016 main/binary-appletvos-arm64/Packages.xz
- 517910c999cf19f07e3a52d75c7640e75e444a209234f62b69984b858c48613d            33901 main/binary-appletvos-arm64/Packages.zst
- a8c23b810c0be8c1c79b2cba1cfb59ad70e4fa4220f4bdac143d9a378b181952              138 main/binary-appletvos-arm64/Release
- 78e004eb5d6c022986bd7810cd9eee2c48d3112d5f4cf7320c797c0906972474             5461 main/binary-all/Packages
- 5fddcadfccaea852fbcf27a326fbb2fc82aa92dc1951e0623241c3bd83f7247d             2377 main/binary-all/Packages.gz
- cbbd2ff94174f45e1b928a03cb7b9d8bd0754fb2cc075eeeb435b0a617334313             2420 main/binary-all/Packages.xz
- ebef38769d4ccde32d945e1f31964fe897359328d946ee7dbc2892aca1829082             2360 main/binary-all/Packages.zst
- e9213c18d2d8d01f66c0c8766803ab6ca8c19418954834e064720a958cfa44ee              126 main/binary-all/Release
+ 4a7eb11a5a9822700c76dbf55fa7b84ad9fd92382f3e5af030bb0772339e9dea           145893 main/binary-appletvos-arm64/Packages
+ 5e5376c377443f6ec2afb4a4201d1429e7a2815207cf67f0a30960cbacc620bb            39705 main/binary-appletvos-arm64/Packages.gz
+ 4808f19b29f65be7067f72c738b2adaa959c7ee7cfe538dcc061954167a3c2d6            33136 main/binary-appletvos-arm64/Packages.xz
+ c468461a2d8ca1fd337acdd03fa419910168d448274982a53b10969c4910e569            34061 main/binary-appletvos-arm64/Packages.zst
+ 7782cd1331875fa37ce3df56eee79fd1af5ab520d5d9e6dd5f189f6a063efdf5              128 main/binary-appletvos-arm64/Release
+ a30038c7129c9116735d4c667a07fa0b6b121b3a8f37dba47005a176f2aba1c0             6159 main/binary-all/Packages
+ 625735a28316e6e236e8d3fc2ed386649b9ccb615807ba79b959ea0db6716919             2545 main/binary-all/Packages.gz
+ 9940d708fa8e78fac88cc68124f8b3b1ac8fd71d1964e720bfbd858d5fa96946             2588 main/binary-all/Packages.xz
+ 100e4dacd6c21d7a2d9d24a620578e0b051ec4a11c08aa741db920a9af5f9da6             2518 main/binary-all/Packages.zst
+ 849cfd3d1f465a91ab19ee93cd3450aeddc7bc534f6b101eded7c830fac87cf6              116 main/binary-all/Release
 SHA512:
- ecd58e28b5694b919bf0ac3dc040a324fb89228af70e2d0fc26a55d1ecd0a33b250f9e6864d232818d4325859ad09580a661b30d4dad7290edcba47bccc3efd9           145195 main/binary-appletvos-arm64/Packages
- dd0dbe611433f58a691ee620edd332aa91cd2bb67cbf3e99d440f591453f760524ce14124100fd6a5db83aaae6385fa61407b81de2c9b7779d90e85db864c160            39544 main/binary-appletvos-arm64/Packages.gz
- 0771fcda3d46877a281180ed6e34f42b826cf23914f6de8505a88406e71a722942e7c1cfe252a627be33d7e8e8495bff73888c67673301f7a8f0333e8e9146c8            33016 main/binary-appletvos-arm64/Packages.xz
- 8c88fb0d4cc73c219c464471762a91c5cae6a25319711f2e34cf8f562c93db72049f27a14721dcd7f4be01cf76f534f928249840c11baa82b96cc2cd5dc5fe92            33901 main/binary-appletvos-arm64/Packages.zst
- ee548b0d8dd43831f66e65c953541b145cda487a809fde13055b9ccddc4f17721f54f768f36bcd31a699a707a14345cc839c222d1cb894d7ebe782c0676f44f2              138 main/binary-appletvos-arm64/Release
- 961a2c8342720f5f6bbb9196aa6db02009c14b113fa5770c9c30f096d65339abaf8c31367506affff1a834848f5cb1a641beea144c7b9df5e120616ad65c41ea             5461 main/binary-all/Packages
- 4ab42e3b6b656ebe6b0b255c036a646f834911a3cc929fd23f89cb553a54698991e692905f3651b92679e17ab9250ec5e45a1ccfb002a53b2af5f9f60e09fb41             2377 main/binary-all/Packages.gz
- 5f6e93aa588c802e3195cf6a4fb8b7fe4a9e1d35304fc58a103190ec4ad1e60ff48a3d1bfb85ad721fdafb23124e697d94d3ec2fed3a55dbc4373c757aa40727             2420 main/binary-all/Packages.xz
- 1a1a1e232c346b8157b3ad563400882102d6bdaaec80b76146c791541979f92c5ff55993084971c6cc15bd54a7b581daaa4305f7fd5773966d822f1d9dad2847             2360 main/binary-all/Packages.zst
- b13cbae67ba92187b3d3966ca17661ca1613ebd0d9f608a78fcf3e3a05365f55a0c7ec211dc9b1db190a48ac27522e1bf8acd0430be10b7e2f371849b8d735ee              126 main/binary-all/Release
+ 8d305ecd29f583a3f98fd47d24f41c43dd955b35a5d208161be8a4ecd543919b098774de229216663dc82d0188536c8de2653406c58849f67b0f21853b5bad0d           145893 main/binary-appletvos-arm64/Packages
+ 9fdaa650200807c239ab48aaed6fe1d242ca8beb3e0b47f85913ae076a736c664357cf14dbe4715751b59fe3aa63011f7af2ba9e2bfddfcbaa16ca3403b4e32c            39705 main/binary-appletvos-arm64/Packages.gz
+ 77473fee38fb3ecc8a05cb13362020007213d11b347c56d1cc694adc883e5b1649e9f707449a0ce47081093febada1fcc08d0228b72b58b788117fdb97840dc0            33136 main/binary-appletvos-arm64/Packages.xz
+ cb9f3ebc8fa2da9e40eee7e9a24a682de7bfd70f660eebcf714380f75976f7fe9cc7b0a3eb1623bc655852173c50ae4fbc391a70f6f68dd016713bca7048fb77            34061 main/binary-appletvos-arm64/Packages.zst
+ 089bebac72465e3b77a7bc161f70a09bfcb581040ec3feed958e7a233ea70f69d69927775c8e4120bd5ce069d43199934c1b1749471d347a5fc6e820e89a7dcb              128 main/binary-appletvos-arm64/Release
+ becd84a09073dbb495d9ae7d2369cb47dc841ff5fea5aba9ebf99c2e9c4fb22f7ffe871788fecfff46e2a80398fe4b9710547dfdd68a8cee95a2266ab832e616             6159 main/binary-all/Packages
+ 70a7e238901cef33f25b0febdc7f1cff9881823224557fab5de69d1e1c30b021681e006911da6c8343c24fee13e45405bda1a00019c6c4a89df57ff7f9ac63e1             2545 main/binary-all/Packages.gz
+ 5a4c0a1a6389b02393dd3feea2a922bd726f08dc9e32f17cf2348305bca8375bfc3f7a074dadc8f24d279f1e69410dc6fb7f263985ce399b667e686663fd36ea             2588 main/binary-all/Packages.xz
+ 5d5e8f1185ea1c41b1f7bea6bad7fd126eb4a0f8e44bf71112491e1d134eeb8b1ef0dc0f41e3711d709df30a0bc66f672637f634d11143cbc84987b745fdc3fe             2518 main/binary-all/Packages.zst
+ 65f9ae76ea07f1d23d879935c2867ffbb933375ab58785b4a735c8bb3783a90073531c4140e731ef7d16573adae15f9084b395f58452711d2ab16ee50eb6ece1              116 main/binary-all/Release

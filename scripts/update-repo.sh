@@ -1,23 +1,41 @@
 #!/usr/bin/env bash
-# Idempotent, fast APT repository builder & signer for blance714/tvos-apt
+# Idempotent, multi-Apple-platform APT repository builder & signer for blance714/apt
 # Usage:
-#   ./scripts/update-repo.sh [SOURCE_DEB_DIR]
+#   ./scripts/update-repo.sh [SOURCE_DEB_DIR ...]
+#
+# When invoked without arguments, automatically scans all Procursus rootless
+# build_dist directories:
+#   /Users/iris/.t3/scratch/2026-12-28-8ec40009/Procursus/build_dist/*-rootless/*
 #
 # Environment overrides:
-#   GPG_KEY_ID   GPG fingerprint/key ID (defaults to blance714 tvOS key)
-#   REPO_URL     Default base URL embedded in setup.sh / index.html
-#   PRUNE        Set PRUNE=1 to rebuild pool/main cleanly from SOURCE_DEB_DIR + extra-debs
+#   GPG_KEY_ID   GPG fingerprint/key ID (defaults to blance714 Ed25519 key)
+#   REPO_URL     Default base URL embedded in setup.sh / index.html (default: https://apt.blance714.site)
+#   PRUNE        Set PRUNE=1 to rebuild pool/main cleanly from source dirs + extra-debs
 
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 
-DEFAULT_SOURCE_DIR="/Users/iris/.t3/scratch/2026-12-28-8ec40009/Procursus/build_dist/appletvos-arm64-rootless/5000"
-SOURCE_DIR="${1:-$DEFAULT_SOURCE_DIR}"
-REPO_URL="${REPO_URL:-https://blance714.github.io/tvos-apt}"
+DEFAULT_BUILD_DIST_BASE="/Users/iris/.t3/scratch/2026-12-28-8ec40009/Procursus/build_dist"
+REPO_URL="${REPO_URL:-https://apt.blance714.site}"
 GPG_KEY_ID="${GPG_KEY_ID:-00F979ACC7D8836AE8F95AF6FE2C306C0A40D9B8}"
 PRUNE="${PRUNE:-0}"
+SUITES=("stable" "tvos")
+
+# Collect source directories
+SOURCE_DIRS=()
+if [ "$#" -gt 0 ]; then
+  SOURCE_DIRS=("$@")
+else
+  shopt -s nullglob
+  for d in "$DEFAULT_BUILD_DIST_BASE"/*-rootless/*; do
+    if [ -d "$d" ]; then
+      SOURCE_DIRS+=("$d")
+    fi
+  done
+  shopt -u nullglob
+fi
 
 # Prefer Homebrew tools
 export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
@@ -45,15 +63,22 @@ if ! "$GPG" --list-secret-keys "$GPG_KEY_ID" >/dev/null 2>&1; then
   exit 1
 fi
 
-# Refresh public keyring exports if missing
-if [ ! -f "$REPO_ROOT/blance-tvos-archive-keyring.gpg" ] || [ ! -f "$REPO_ROOT/blance-tvos-archive-keyring.asc" ]; then
-  "$GPG" --batch --yes --export "$GPG_KEY_ID" > "$REPO_ROOT/blance-tvos-archive-keyring.gpg"
-  "$GPG" --batch --yes --armor --export "$GPG_KEY_ID" > "$REPO_ROOT/blance-tvos-archive-keyring.asc"
-fi
+# Refresh public keyring exports (neutral + legacy tvos names) if missing
+for base in "blance-archive-keyring" "blance-tvos-archive-keyring"; do
+  if [ ! -f "$REPO_ROOT/${base}.gpg" ]; then
+    "$GPG" --batch --yes --export "$GPG_KEY_ID" > "$REPO_ROOT/${base}.gpg"
+  fi
+  if [ ! -f "$REPO_ROOT/${base}.asc" ]; then
+    "$GPG" --batch --yes --armor --export "$GPG_KEY_ID" > "$REPO_ROOT/${base}.asc"
+  fi
+done
 
-# Ensure keyring .deb is built and up to date
-KEYRING_DEB="$REPO_ROOT/extra-debs/blance-tvos-keyring_1.0.0_all.deb"
-if [ ! -f "$KEYRING_DEB" ] || [ "$REPO_ROOT/blance-tvos-archive-keyring.gpg" -nt "$KEYRING_DEB" ]; then
+# Ensure keyring .deb packages are built and up to date
+KEYRING_DEB_MAIN="$REPO_ROOT/extra-debs/blance-archive-keyring_1.0.0_all.deb"
+KEYRING_DEB_LEGACY="$REPO_ROOT/extra-debs/blance-tvos-keyring_1.0.0_all.deb"
+if [ ! -f "$KEYRING_DEB_MAIN" ] || [ ! -f "$KEYRING_DEB_LEGACY" ] \
+   || [ "$REPO_ROOT/blance-archive-keyring.gpg" -nt "$KEYRING_DEB_MAIN" ] \
+   || [ "$SCRIPT_DIR/build-keyring-deb.sh" -nt "$KEYRING_DEB_MAIN" ]; then
   "$SCRIPT_DIR/build-keyring-deb.sh"
 fi
 
@@ -63,8 +88,8 @@ if [ "$PRUNE" = "1" ]; then
 fi
 mkdir -p "$REPO_ROOT/pool/main"
 
-# Sync valid .deb files from SOURCE_DIR and extra-debs/ into pool/main/<first-letter>/<pkg>/
-"$PYTHON3" - "$SOURCE_DIR" "$REPO_ROOT/extra-debs" "$REPO_ROOT/pool/main" "$DPKG_DEB" <<'PYEOF'
+# Sync valid .deb files from all SOURCE_DIRS and extra-debs/ into pool/main/<first-letter>/<pkg>/
+"$PYTHON3" - "$REPO_ROOT/pool/main" "$DPKG_DEB" "$REPO_ROOT/extra-debs" "${SOURCE_DIRS[@]}" <<'PYEOF'
 import hashlib
 import os
 import pathlib
@@ -72,10 +97,10 @@ import shutil
 import subprocess
 import sys
 
-source_dir = pathlib.Path(sys.argv[1])
-extra_dir = pathlib.Path(sys.argv[2])
-pool_main = pathlib.Path(sys.argv[3])
-dpkg_deb = sys.argv[4]
+pool_main = pathlib.Path(sys.argv[1])
+dpkg_deb = sys.argv[2]
+extra_dir = pathlib.Path(sys.argv[3])
+source_dirs = [pathlib.Path(p) for p in sys.argv[4:]]
 
 def sha256_file(p: pathlib.Path) -> str:
     h = hashlib.sha256()
@@ -90,10 +115,9 @@ def sync_dir(root: pathlib.Path, label: str):
     skipped = 0
     if not root.exists():
         print(f"[sync:{label}] Directory not found (skipping): {root}", file=sys.stderr)
-        return copied, unchanged, skipped
+        return
 
     for dirpath, dirnames, filenames in os.walk(root):
-        # Skip temporary build work directories
         dirnames[:] = sorted(d for d in dirnames if d != "work" and not d.startswith("."))
         for fname in sorted(filenames):
             if not fname.endswith(".deb"):
@@ -102,7 +126,6 @@ def sync_dir(root: pathlib.Path, label: str):
             if not src.is_file() or src.stat().st_size == 0:
                 skipped += 1
                 continue
-            # Validate .deb integrity & read Package name
             try:
                 out = subprocess.check_output(
                     [dpkg_deb, "-f", str(src), "Package", "Architecture", "Version"],
@@ -136,24 +159,45 @@ def sync_dir(root: pathlib.Path, label: str):
                 copied += 1
 
     print(f"[sync:{label}] copied={copied}, unchanged={unchanged}, skipped={skipped}")
-    return copied, unchanged, skipped
 
-sync_dir(source_dir, "source")
+if not source_dirs:
+    print("[sync:source] No source directories specified or discovered; keeping existing pool/main.")
+else:
+    for sd in source_dirs:
+        label = "/".join(sd.parts[-2:]) if len(sd.parts) >= 2 else str(sd)
+        sync_dir(sd, label)
+
 sync_dir(extra_dir, "extra-debs")
 PYEOF
 
-# Prepare suite directories
-SUITE_ARM64_DIR="dists/tvos/main/binary-appletvos-arm64"
-SUITE_ALL_DIR="dists/tvos/main/binary-all"
-mkdir -p "$SUITE_ARM64_DIR" "$SUITE_ALL_DIR"
+# Dynamically detect architectures present in pool/main (always include appletvos-arm64 and all)
+DETECTED_ARCHS_STR="$("$PYTHON3" - "$REPO_ROOT/pool/main" "$DPKG_DEB" <<'PYEOF'
+import os, pathlib, subprocess, sys
 
-# Generate Packages indices (both standard suite and flat root)
-# Note: --arch appletvos-arm64 implicitly includes Architecture: all packages,
-# while --arch all --no-implicit-arch includes only Architecture: all packages.
-echo "[index] Scanning pool/main with dpkg-scanpackages ..."
-"$DPKG_SCANPACKAGES" -m --arch appletvos-arm64 pool/main 2>/dev/null > "$SUITE_ARM64_DIR/Packages"
-"$DPKG_SCANPACKAGES" -m --arch all --no-implicit-arch pool/main 2>/dev/null > "$SUITE_ALL_DIR/Packages"
-"$DPKG_SCANPACKAGES" -m pool/main 2>/dev/null > "Packages"
+pool_main = pathlib.Path(sys.argv[1])
+dpkg_deb = sys.argv[2]
+archs = {"appletvos-arm64", "all"}
+
+for dirpath, _, filenames in os.walk(pool_main):
+    for fname in filenames:
+        if not fname.endswith(".deb"):
+            continue
+        p = os.path.join(dirpath, fname)
+        try:
+            a = subprocess.check_output([dpkg_deb, "-f", p, "Architecture"], stderr=subprocess.DEVNULL, text=True).strip()
+            if a:
+                archs.add(a)
+        except subprocess.CalledProcessError:
+            pass
+
+non_all = sorted(a for a in archs if a != "all")
+ordered = non_all + ["all"]
+print(" ".join(ordered))
+PYEOF
+)"
+
+read -r -a DETECTED_ARCHS <<< "$DETECTED_ARCHS_STR"
+echo "[arch] Detected architectures: ${DETECTED_ARCHS[*]}"
 
 compress_packages() {
   local target="$1"
@@ -162,18 +206,46 @@ compress_packages() {
   "$ZSTD" -19 -q -f -k "$target" -o "${target}.zst"
 }
 
-echo "[compress] Compressing Packages indices (.gz, .xz, .zst) ..."
-compress_packages "$SUITE_ARM64_DIR/Packages"
-compress_packages "$SUITE_ALL_DIR/Packages"
+# Generate Packages indices once per architecture into primary suite (stable),
+# then mirror compressed/uncompressed Packages into secondary suites (tvos)
+PRIMARY_SUITE="${SUITES[0]}"
+echo "[index] Scanning pool/main with dpkg-scanpackages ..."
+for arch in "${DETECTED_ARCHS[@]}"; do
+  out_dir="dists/${PRIMARY_SUITE}/main/binary-${arch}"
+  mkdir -p "$out_dir"
+  if [ "$arch" = "all" ]; then
+    "$DPKG_SCANPACKAGES" -m --arch all --no-implicit-arch pool/main 2>/dev/null > "${out_dir}/Packages"
+  else
+    "$DPKG_SCANPACKAGES" -m --arch "$arch" pool/main 2>/dev/null > "${out_dir}/Packages"
+  fi
+  compress_packages "${out_dir}/Packages"
+done
+
+for suite in "${SUITES[@]:1}"; do
+  for arch in "${DETECTED_ARCHS[@]}"; do
+    src_dir="dists/${PRIMARY_SUITE}/main/binary-${arch}"
+    dst_dir="dists/${suite}/main/binary-${arch}"
+    mkdir -p "$dst_dir"
+    cp "${src_dir}/Packages" "${src_dir}/Packages.gz" "${src_dir}/Packages.xz" "${src_dir}/Packages.zst" "${dst_dir}/"
+  done
+done
+
+# Generate flat root Packages index (Sileo / Zebra / flat APT clients)
+"$DPKG_SCANPACKAGES" -m pool/main 2>/dev/null > "Packages"
 compress_packages "Packages"
 
 # Generate Release files, verify Packages integrity, and render setup.sh + index.html
+SUITES_CSV="$(IFS=,; echo "${SUITES[*]}")"
+ARCHS_CSV="$(IFS=,; echo "${DETECTED_ARCHS[*]}")"
+
 "$PYTHON3" "$SCRIPT_DIR/generate-metadata.py" \
   --repo-root "$REPO_ROOT" \
   --repo-url "$REPO_URL" \
-  --gpg-fingerprint "$GPG_KEY_ID"
+  --gpg-fingerprint "$GPG_KEY_ID" \
+  --suites "$SUITES_CSV" \
+  --archs "$ARCHS_CSV"
 
-# Sign both Release files (clearsigned InRelease + detached Release.gpg)
+# Sign all suite Release files and flat root ./Release (clearsigned InRelease + detached Release.gpg)
 sign_release() {
   local dir="$1"
   local rel="${dir}/Release"
@@ -185,19 +257,22 @@ sign_release() {
   "$GPG" --batch --yes --digest-algo SHA512 --default-key "$GPG_KEY_ID" -abs -o "$relgpg" "$rel"
 }
 
-echo "[sign] Signing dists/tvos/Release and flat ./Release with $GPG_KEY_ID ..."
-sign_release "dists/tvos"
+echo "[sign] Signing suites (${SUITES[*]}) and flat ./Release with $GPG_KEY_ID ..."
+for suite in "${SUITES[@]}"; do
+  sign_release "dists/${suite}"
+done
 sign_release "."
 
 # Verify all signatures using both gpgv (with exported public keyring) and gpg --verify
 echo "[verify] Verifying GPG signatures ..."
-"$GPGV" --keyring "$REPO_ROOT/blance-tvos-archive-keyring.gpg" "dists/tvos/InRelease" >/dev/null 2>&1
-"$GPGV" --keyring "$REPO_ROOT/blance-tvos-archive-keyring.gpg" "dists/tvos/Release.gpg" "dists/tvos/Release" >/dev/null 2>&1
-"$GPGV" --keyring "$REPO_ROOT/blance-tvos-archive-keyring.gpg" "InRelease" >/dev/null 2>&1
-"$GPGV" --keyring "$REPO_ROOT/blance-tvos-archive-keyring.gpg" "Release.gpg" "Release" >/dev/null 2>&1
-
-"$GPG" --verify "dists/tvos/InRelease" >/dev/null 2>&1
+for suite in "${SUITES[@]}"; do
+  "$GPGV" --keyring "$REPO_ROOT/blance-archive-keyring.gpg" "dists/${suite}/InRelease" >/dev/null 2>&1
+  "$GPGV" --keyring "$REPO_ROOT/blance-archive-keyring.gpg" "dists/${suite}/Release.gpg" "dists/${suite}/Release" >/dev/null 2>&1
+  "$GPG" --verify "dists/${suite}/InRelease" >/dev/null 2>&1
+done
+"$GPGV" --keyring "$REPO_ROOT/blance-archive-keyring.gpg" "InRelease" >/dev/null 2>&1
+"$GPGV" --keyring "$REPO_ROOT/blance-archive-keyring.gpg" "Release.gpg" "Release" >/dev/null 2>&1
 "$GPG" --verify "InRelease" >/dev/null 2>&1
 
 DEB_COUNT="$(find pool/main -type f -name '*.deb' | wc -l | tr -d ' ')"
-echo "[done] Repository updated and verified! Total .deb files in pool/main: ${DEB_COUNT}"
+echo "[done] Repository updated and verified! Total .deb files in pool/main: ${DEB_COUNT} | Suites: ${SUITES[*]} | Archs: ${DETECTED_ARCHS[*]}"

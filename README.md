@@ -1,52 +1,65 @@
-# blance714 tvOS Rootless APT Repository
+# blance714 Rootless APT Repository
 
-Static, GPG-signed APT repository for **rootless tvOS (`appletvos-arm64`, `/var/jb`)**, hosted on GitHub Pages and ready for a custom Cloudflare domain.
+Unified, static, GPG-signed APT repository for **rootless Apple platforms (tvOS & iOS, `/var/jb`)**, deployed on **Cloudflare Pages** at **`https://apt.blance714.site`**.
 
-- **Live Repo URL**: `https://blance714.github.io/tvos-apt/`
-- **Architectures**: `appletvos-arm64`, `all`
+- **Live Repo URL**: `https://apt.blance714.site/`
+- **Supported Architectures**: Dynamically indexed (`appletvos-arm64`, `all`, and automatically `iphoneos-arm64` / `iphoneos-arm64e` / `appletvos-arm64e` as packages are added)
 - **Rootless Prefix**: `/var/jb`
 - **Layouts Supported**:
-  - Standard Debian/APT Suite: `dists/tvos/main/binary-appletvos-arm64` + `dists/tvos/main/binary-all`
-  - Flat Repository (single URL `./`): `./Packages{,.gz,.xz,.zst}`, `./Release`, `./InRelease`, `./Release.gpg`
+  - Primary Standard Suite: `dists/stable/main/binary-<arch>` (`Suites: stable`)
+  - tvOS Suite Alias: `dists/tvos/main/binary-<arch>` (`Suites: tvos`)
+  - Flat Root Repository: `./Packages{,.gz,.xz,.zst}`, `./Release`, `./InRelease`, `./Release.gpg` (Sileo / Zebra compatible via `https://apt.blance714.site`)
 - **GPG Signing Key (Ed25519)**: `00F979ACC7D8836AE8F95AF6FE2C306C0A40D9B8`
 
-## Quick Setup on tvOS (Rootless `/var/jb`)
+## Quick Setup (Rootless `/var/jb`)
 
 ```sh
-curl -fsSL https://blance714.github.io/tvos-apt/setup.sh | sudo sh
+curl -fsSL https://apt.blance714.site/setup.sh | sudo sh
 ```
 
-Or manually install the keyring and add `/var/jb/etc/apt/sources.list.d/blance-tvos.sources`:
+Or manually install `blance-archive-keyring.gpg` to `/var/jb/usr/share/keyrings/blance-archive-keyring.gpg` and write `/var/jb/etc/apt/sources.list.d/blance.sources`:
 
 ```deb822
 Types: deb
-URIs: https://blance714.github.io/tvos-apt/
-Suites: tvos
+URIs: https://apt.blance714.site/
+Suites: stable
 Components: main
-Signed-By: /var/jb/usr/share/keyrings/blance-tvos-archive-keyring.gpg
+Signed-By: /var/jb/usr/share/keyrings/blance-archive-keyring.gpg
 ```
 
-Then optionally install the APT-managed keyring package:
+On iOS in **Sileo / Zebra**, add the URL directly: `https://apt.blance714.site`
+
+Optionally install the APT-managed keyring package:
 
 ```sh
-apt-get update && apt-get install -y blance-tvos-keyring
+apt-get update && apt-get install -y blance-archive-keyring
 ```
 
 ## Maintainer Workflow
 
-To ingest newly built `.deb` files, regenerate indices (`Packages{,.gz,.xz,.zst}`, `Release`, `InRelease`, `Release.gpg`), verify hashes & GPG signatures, and rebuild `index.html` + `setup.sh`:
+To ingest all newly built `.deb`s across `Procursus/build_dist/*-rootless/*`, regenerate all suite + flat indices, verify hashes & GPG signatures, and rebuild `index.html` + `setup.sh`:
 
 ```bash
-./scripts/update-repo.sh /Users/iris/.t3/scratch/2026-12-28-8ec40009/Procursus/build_dist/appletvos-arm64-rootless/5000
+./scripts/update-repo.sh
 ```
 
-Then commit and push to `main`:
+Or pass one or more explicit source directories:
+
+```bash
+./scripts/update-repo.sh /path/to/appletvos-arm64-rootless/5000 /path/to/iphoneos-arm64-rootless/1900
+```
+
+Then commit and push to `main` (Cloudflare Pages auto-deploys on push):
 
 ```bash
 git add -A && git commit -m "Update APT packages" && git push
 ```
 
-### Binding a Custom Domain (Cloudflare)
+## Cloudflare Pages Deployment Settings
 
-1. Add a `CNAME` file at the repo root containing your custom hostname (e.g., `apt.example.com`) and point Cloudflare DNS CNAME to `blance714.github.io`.
-2. Re-run `REPO_URL="https://apt.example.com" ./scripts/update-repo.sh` to update the default URL inside `setup.sh` (the web UI in `index.html` also auto-detects `window.location.origin` automatically).
+- **Git Repository**: `blance714/apt`
+- **Production branch**: `main`
+- **Framework preset**: `None`
+- **Build command**: *(leave empty)*
+- **Build output directory**: `/` (or `.`)
+- **Custom domain**: `apt.blance714.site`

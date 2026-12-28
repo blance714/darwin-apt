@@ -1,29 +1,29 @@
-Origin: blance714 tvOS Rootless
-Label: blance714 tvOS Rootless
+Origin: blance714 Rootless
+Label: blance714 Rootless
 Suite: stable
-Codename: tvos
+Codename: stable
 Version: 1.0
 Architectures: appletvos-arm64 all
 Components: main
-Description: Rootless APT repository for tvOS (appletvos-arm64, /var/jb)
-Date: Mon, 28 Dec 2026 09:49:13 +0000
+Description: Rootless APT repository for Apple platforms (tvOS & iOS, /var/jb)
+Date: Mon, 28 Dec 2026 09:55:04 +0000
 MD5Sum:
- 285f537a7ceee5468d33a76fb55e4960           145195 Packages
- cd89c12e2adb330781ee029ebb106c5e            39544 Packages.gz
- 207029bc1b107972c6ccca451d096dd1            33016 Packages.xz
- a658cba4664836e72d305a5cf6ebbe32            33901 Packages.zst
+ 48e5e204a250f22153e0248fd195041e           145893 Packages
+ 5cb29610e24f52ff188ca63dcbbfe851            39705 Packages.gz
+ 386c49cf9e55e1ceddea263ff59dbb7d            33136 Packages.xz
+ 4a7e548adbb8797779a499e696b0aada            34061 Packages.zst
 SHA1:
- 8c37dc125beb9c31420b81f2b497e0b16a8255f9           145195 Packages
- 6e13b4518f0aa92df6a7dceae993c2025cc3b442            39544 Packages.gz
- 7fc2a5e135d6e535d147056ee02da6adc6229bea            33016 Packages.xz
- 51bf9dca6aa797d2c936463954cb1c5ca66523c0            33901 Packages.zst
+ 8a42bafc77b29980747ad6e0431346fd80fd6fe6           145893 Packages
+ c22c02c755b787277cc20df610b6fd6e33f7fb4c            39705 Packages.gz
+ 6ab1e260bc20f4173e98fabb8fdaeaaa6b987624            33136 Packages.xz
+ 563f1915abdac9b42e2146795804a3e84ede5b2e            34061 Packages.zst
 SHA256:
- 732e63cfc889d1bcb2e4e2d158041344a53277a4931c42adb791d5996807ef13           145195 Packages
- 578bc9bc382691dafef82f80614e6987542451d916e666ccc1242236b633b3a3            39544 Packages.gz
- 808e96f356f0fca1837c410c71cfbe12904678a00d07abe4e281e8a9a3e67966            33016 Packages.xz
- 517910c999cf19f07e3a52d75c7640e75e444a209234f62b69984b858c48613d            33901 Packages.zst
+ 4a7eb11a5a9822700c76dbf55fa7b84ad9fd92382f3e5af030bb0772339e9dea           145893 Packages
+ 5e5376c377443f6ec2afb4a4201d1429e7a2815207cf67f0a30960cbacc620bb            39705 Packages.gz
+ 4808f19b29f65be7067f72c738b2adaa959c7ee7cfe538dcc061954167a3c2d6            33136 Packages.xz
+ c468461a2d8ca1fd337acdd03fa419910168d448274982a53b10969c4910e569            34061 Packages.zst
 SHA512:
- ecd58e28b5694b919bf0ac3dc040a324fb89228af70e2d0fc26a55d1ecd0a33b250f9e6864d232818d4325859ad09580a661b30d4dad7290edcba47bccc3efd9           145195 Packages
- dd0dbe611433f58a691ee620edd332aa91cd2bb67cbf3e99d440f591453f760524ce14124100fd6a5db83aaae6385fa61407b81de2c9b7779d90e85db864c160            39544 Packages.gz
- 0771fcda3d46877a281180ed6e34f42b826cf23914f6de8505a88406e71a722942e7c1cfe252a627be33d7e8e8495bff73888c67673301f7a8f0333e8e9146c8            33016 Packages.xz
- 8c88fb0d4cc73c219c464471762a91c5cae6a25319711f2e34cf8f562c93db72049f27a14721dcd7f4be01cf76f534f928249840c11baa82b96cc2cd5dc5fe92            33901 Packages.zst
+ 8d305ecd29f583a3f98fd47d24f41c43dd955b35a5d208161be8a4ecd543919b098774de229216663dc82d0188536c8de2653406c58849f67b0f21853b5bad0d           145893 Packages
+ 9fdaa650200807c239ab48aaed6fe1d242ca8beb3e0b47f85913ae076a736c664357cf14dbe4715751b59fe3aa63011f7af2ba9e2bfddfcbaa16ca3403b4e32c            39705 Packages.gz
+ 77473fee38fb3ecc8a05cb13362020007213d11b347c56d1cc694adc883e5b1649e9f707449a0ce47081093febada1fcc08d0228b72b58b788117fdb97840dc0            33136 Packages.xz
+ cb9f3ebc8fa2da9e40eee7e9a24a682de7bfd70f660eebcf714380f75976f7fe9cc7b0a3eb1623bc655852173c50ae4fbc391a70f6f68dd016713bca7048fb77            34061 Packages.zst

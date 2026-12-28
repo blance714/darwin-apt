@@ -1,0 +1,3687 @@
+Package: autopoint
+Version: 1.0
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 704
+Depends: liblzma5 (>= 5.2.5)
+Filename: pool/main/a/autopoint/autopoint_1.0_appletvos-arm64.deb
+Size: 668412
+MD5sum: b5a50ec678712410edf331786b28fe69
+SHA1: 5135ba570f4a96245f3a7355a085c75c43ac10f8
+SHA256: 8c86c591f7472f78c1764f7426578bcdbd6888297cda8a8133e63a4167c19855
+Section: Development
+Priority: optional
+Homepage: http://www.gnu.org/software/gettext/
+Description: autopoint program from GNU gettext
+
+Package: blance-archive-keyring
+Version: 1.0.0
+Architecture: all
+Maintainer: blance714 <16617466+blance714@users.noreply.github.com>
+Installed-Size: 4
+Filename: pool/main/b/blance-archive-keyring/blance-archive-keyring_1.0.0_all.deb
+Size: 1214
+MD5sum: 808f8effcd75b1f36552a556e5624e93
+SHA1: 7f04c936ef6dcbf476f749fb263189ee4b171da5
+SHA256: 824f44eccc111fd182d5f94bcdb88e39844dae6659175595144186b767dd4fc6
+Section: Keyrings
+Priority: important
+Homepage: https://apt.blance714.site/
+Description: GnuPG archive key of the blance714 Rootless APT repository
+ The blance714 Rootless APT repository for Apple platforms (tvOS & iOS, /var/jb)
+ digitally signs its Release files. This package installs the archive keyring to
+ /var/jb/usr/share/keyrings/blance-archive-keyring.gpg for APT verification.
+
+Package: blance-tvos-keyring
+Version: 1.0.0
+Architecture: all
+Maintainer: blance714 <16617466+blance714@users.noreply.github.com>
+Installed-Size: 4
+Filename: pool/main/b/blance-tvos-keyring/blance-tvos-keyring_1.0.0_all.deb
+Size: 1190
+MD5sum: 765ed0725f0fd9e7ed9fe6b80eae7a61
+SHA1: 4c0ad2cf4145ef28bf0860fc8e810b01a9f05800
+SHA256: 7afcf24d5cec3beafb94aee75d54b9babb46725f5e4300412397c7c2e697f743
+Section: Keyrings
+Priority: important
+Homepage: https://apt.blance714.site/
+Description: GnuPG archive key of the blance714 tvOS Rootless APT repository (legacy name)
+ Backwards-compatible keyring package installing the blance714 archive key to
+ /var/jb/usr/share/keyrings/blance-tvos-archive-keyring.gpg for rootless tvOS.
+
+Package: brotli
+Version: 1.2.1
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 96
+Depends: libiosexec1 (>= 1.3.1), libbrotli1 (= 1.2.1)
+Filename: pool/main/b/brotli/brotli_1.2.1_appletvos-arm64.deb
+Size: 18432
+MD5sum: 5842bbfbc86e15108af6b85fd9f4602d
+SHA1: 6b20cd0f812b19f3c9417ac187ed22fd3dd1b17a
+SHA256: 793198a951125e860934e6c42809f87bb2196fc513feb96d7133de9603a32ebb
+Section: Utilities
+Priority: optional
+Homepage: https://www.brotli.org/
+Description: Command line utility for the Brotli compression format
+
+Package: ca-certificates
+Version: 20261228
+Architecture: all
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 192
+Filename: pool/main/c/ca-certificates/ca-certificates_20261228_all.deb
+Size: 108270
+MD5sum: 7cd496c9f2e77edf7c22cda881f95a0b
+SHA1: 43e1e49432e4acaf1c0f4db924f8a3a1c70f473f
+SHA256: 339a381260128145739f5f48c4ac24e842615b204382d7ad0adc19da57f4b734
+Section: Utilities
+Priority: optional
+Multi-Arch: foreign
+Description: Common CA certificates
+ Contains the certificate authorities shipped with Mozilla's browser to allow SSL-based applications to check for the authenticity of SSL connections.
+ .
+ Please note that Procursus can neither confirm nor deny whether the certificate authorities whose certificates are included in this package have in any way been audited for trustworthiness or RFC 3647 compliance. Full responsibility to assess them belongs to the local system administrator.
+
+Package: curl
+Version: 8.24.0
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 408
+Depends: libiosexec1 (>= 1.3.1), libcurl4 (= 8.24.0), libc-ares2, libnghttp3-9, libnghttp2-14, libngtcp2-16, libngtcp2-crypto-ossl0, libidn2-0, librtmp1, libgmp10, libgnutls30, libhogweed7, libnettle9, libssh2-1, libssl4, libzstd1, libbrotli1, libpsl5
+Filename: pool/main/c/curl/curl_8.24.0_appletvos-arm64.deb
+Size: 253728
+MD5sum: 632d1800bab4b7f34d7af4ee3870bcd3
+SHA1: 8ff04693092a3a0531fda236df4ea1e380ebc4b5
+SHA256: 010b801dc7683a53c6da6adf21dbe34621c50b53c1d302bf77cf6fe3713f39d8
+Section: Networking
+Priority: standard
+Homepage: http://curl.haxx.se/
+Description: command line tool for transferring data with URL syntax
+ curl is a command line tool for transferring data with URL syntax, supporting DICT, FILE, FTP, FTPS, GOPHER, HTTP, HTTPS, IMAP, IMAPS, LDAP, LDAPS, POP3, POP3S, RTMP, RTSP, SCP, SFTP, SMTP, SMTPS, TELNET and TFTP.
+ .
+ curl supports SSL certificates, HTTP POST, HTTP PUT, FTP uploading, HTTP form based upload, proxies, cookies, user+password authentication (Basic, Digest, NTLM, Negotiate, kerberos...), file transfer resume, proxy tunneling and a busload of other useful tricks.
+
+Package: dirmngr
+Version: 2.5.21
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 652
+Depends: libiosexec1 (>= 1.3.1), gpgconf (= 2.5.21), libassuan9, libgcrypt20, libgnutls30, libgpg-error0, libksba8, libnpth0, libintl8
+Conflicts: gnupg2, gnupg (<< 2.5.21)
+Replaces: gnupg2
+Filename: pool/main/d/dirmngr/dirmngr_2.5.21_appletvos-arm64.deb
+Size: 286426
+MD5sum: 7ca35ddf63fafb89c437855ebca6473a
+SHA1: 2fb0299319077c0f4f09b619edd42ffbde3d73df
+SHA256: 8d72c07748160a6454306df577690de485b37ffbae4fd1a903836610bf2df933
+Section: Security
+Priority: standard
+Description: GNU privacy guard - network certificate management service
+ dirmngr is a server for managing and downloading OpenPGP and X.509
+ certificates, as well as updates and status signals related to those
+ certificates.  For OpenPGP, this means pulling from the public
+ HKP/HKPS keyservers, or from LDAP servers.  For X.509 this includes
+ Certificate Revocation Lists (CRLs) and Online Certificate Status
+ Protocol updates (OCSP).  It is capable of using Tor for network
+ access.
+ .
+ dirmngr is used for network access by gpg, gpgsm, and dirmngr-client,
+ among other tools.  Unless this package is installed, the parts of
+ the GnuPG suite that try to interact with the network will fail.
+
+Package: fastfetch
+Version: 2.73.1
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 1764
+Depends: libiosexec1 (>= 1.3.1)
+Filename: pool/main/f/fastfetch/fastfetch_2.73.1_appletvos-arm64.deb
+Size: 585088
+MD5sum: c4ef85800fd64acf8ffd64da78699341
+SHA1: 9dc6b13e41227059cd1a6c16e787ca671f5d6328
+SHA256: 162eb1a594bcad829686d3f81759143a370bd63aa29558e7f4fd699615ce2bac
+Section: Utilities
+Priority: optional
+Homepage: https://github.com/fastfetch-cli/fastfetch
+Description: An actively maintained, feature-rich and performance oriented, neofetch like system information tool
+ Fastfetch is a neofetch-like tool for fetching system information and
+ displaying it in a pretty way. It is written mainly in C, with performance
+ and customizability in mind.
+
+Package: file
+Version: 5.48
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 124
+Depends: libiosexec1 (>= 1.3.1), libmagic1 (= 5.48), liblzma5 (>= 5.2.5)
+Filename: pool/main/f/file/file_5.48_appletvos-arm64.deb
+Size: 24776
+MD5sum: f3b0d2f1e93e49b26e22f3ad2bc21f03
+SHA1: 2859e87c5054114e6cf4801b7a9ac925567c6251
+SHA256: 58c340a86318fe629bacd4e1671e917482c1d76bedafb80083ae83e176c5c079
+Section: Utilities
+Priority: important
+Description: Recognize the type of data in a file using "magic" numbers
+ The file command is "a file type guesser", a command-line tool that
+ tells you in words what kind of data a file contains.
+ .
+ This package contains the file program itself.
+
+Package: gettext
+Version: 1.0
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 16356
+Depends: libiosexec1 (>= 1.3.1), libncursesw6, gettext-base, libintl8, libtextstyle0v5, libunistring5
+Filename: pool/main/g/gettext/gettext_1.0_appletvos-arm64.deb
+Size: 1953170
+MD5sum: 238791f6c765d0b7775164bb08c6adbe
+SHA1: 911aa8748e100deef78fcde4670d7d8f104f83df
+SHA256: b99829add09004a56c02fddfcb04386b10bb22bf9f6060031dfddca54f2a792e
+Section: System
+Priority: optional
+Homepage: http://www.gnu.org/software/gettext/
+Description: internationalization helper for strings
+
+Package: gettext-base
+Version: 1.0
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 464
+Depends: libiosexec1 (>= 1.3.1), libintl8
+Conflicts: gettext (<< 1.0)
+Replaces: gettext (<< 1.0)
+Filename: pool/main/g/gettext-base/gettext-base_1.0_appletvos-arm64.deb
+Size: 87464
+MD5sum: 2b5d0d2ed9160a1a12e77a1816431f56
+SHA1: 1f8aa43e733a7124e88ac814567ac23bc386f0cd
+SHA256: 4f42cdd25a6d721f8293dabf4bf149c031ac3f45fc5ef76ecbfa8527fa5365f7
+Section: System
+Priority: optional
+Homepage: http://www.gnu.org/software/gettext/
+Description: GNU Internationalization utilities for the base system
+
+Package: gettext-localizations
+Version: 2020.10.07
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 22856
+Depends: libintl8 (>= 0.20.0)
+Conflicts: com.linusyang.localeutf8
+Replaces: com.linusyang.localeutf8
+Provides: com.linusyang.localeutf8 (= 99.9)
+Filename: pool/main/g/gettext-localizations/gettext-localizations_2020.10.07_appletvos-arm64.deb
+Size: 2060948
+MD5sum: 858336b8c86d47cd85e08bcf9caa55c8
+SHA1: 6ca890ae87d7a84e57d5ed20abd9f2a182a2368d
+SHA256: 54fd27d9c17633c1f9650790036be3d5c11bd0486db41c6c3314018074cafbad
+Section: Localizations
+Priority: important
+Description: Locale files necessary for command line tool translation.
+
+Package: gnupg
+Version: 2.5.21
+Architecture: all
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 5536
+Depends: dirmngr (= 2.5.21), gnupg-utils (= 2.5.21), gpg (= 2.5.21), gpg-agent (= 2.5.21), gpg-wks-client (= 2.5.21), gpg-wks-server (= 2.5.21), gpgconf(= 2.5.21), gpgsm (= 2.5.21), gpgv (= 2.5.21), scdaemon (= 2.5.21), pinentry
+Conflicts: gnupg2
+Replaces: gnupg2
+Filename: pool/main/g/gnupg/gnupg_2.5.21_all.deb
+Size: 1248206
+MD5sum: b0644ebc188b5e5d28dd5944fd22fea4
+SHA1: 8bc6326b4aadfb55b70bc8ae4ac173a82a72b772
+SHA256: 6cadf595fbbd32ac8c46e58b3975f002ece12f2ba6686c780a3a1a25e67bdbcd
+Section: Security
+Priority: standard
+Description: GNU privacy guard - a free PGP replacement
+ GnuPG is GNU's tool for secure communication and data storage.
+ It can be used to encrypt data and to create digital signatures.
+ It includes an advanced key management facility and is compliant
+ with the proposed OpenPGP Internet standard as described in RFC4880.
+ .
+ This package contains the full suite of GnuPG tools for cryptographic
+ communications and data storage.
+
+Package: gnupg-utils
+Version: 2.5.21
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 1044
+Depends: libiosexec1 (>= 1.3.1), libassuan9, libgcrypt20, libgpg-error0, libksba8, libnpth0, libintl8
+Conflicts: gnupg2, gnupg (<< 2.5.21)
+Replaces: gnupg2
+Filename: pool/main/g/gnupg-utils/gnupg-utils_2.5.21_appletvos-arm64.deb
+Size: 240440
+MD5sum: b15672a00f23ad24b307713902b885b9
+SHA1: 1b307d34385d775557c4df3e3081c512587924cd
+SHA256: 1556f4eb951c629ae668b3d428cabece29e18e89e78d03f8d572e80dcfb4abcd
+Section: Security
+Priority: standard
+Description: GNU privacy guard - utility programs
+ GnuPG is GNU's tool for secure communication and data storage.
+ .
+ This package contains several useful utilities for manipulating
+ OpenPGP data and other related cryptographic elements.  It includes:
+ .
+  * addgnupghome -- create .gnupg home directories
+  * applygnupgdefaults -- run gpgconf --apply-defaults for all users
+  * gpgparsemail -- parse an e-mail message into annotated format
+  * gpgsplit -- split a sequence of OpenPGP packets into files
+  * gpgtar -- encrypt or sign files in an archive
+  * kbxutil -- list, export, import Keybox data
+  * watchgnupg -- watch socket-based logs
+
+Package: gnutls-bin
+Version: 3.8.14
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 1392
+Depends: libiosexec1 (>= 1.3.1), libgnutls30 (>= 3.8.14), libintl8 (>= 0.20.0), libgmp10, libidn2-0, libunistring5, libnettle9, libhogweed7, libp11-kit0, libtasn1-6, libzstd1, libbrotli1
+Conflicts: gnutls (<< 1:0)
+Filename: pool/main/g/gnutls-bin/gnutls-bin_3.8.14_appletvos-arm64.deb
+Size: 333582
+MD5sum: 34e87c058ed50ec4eee3474b1cf54615
+SHA1: b821ffebc661b1457703bcce6bb3efd9ed83524a
+SHA256: b8793a65a5d140b664d49d0ecb72cf06ae32a11025ab83e6855f7e55aa4e2e7a
+Section: Utilities
+Priority: optional
+Description: GNU TLS library - commandline utilities
+ GnuTLS is a portable library which implements the Transport Layer
+ Security (TLS 1.0, 1.1, 1.2, 1.3) and Datagram
+ Transport Layer Security (DTLS 1.0, 1.2) protocols.
+ .
+ GnuTLS features support for:
+  - certificate path validation, as well as DANE and trust on first use.
+  - the Online Certificate Status Protocol (OCSP).
+  - public key methods, including RSA and Elliptic curves, as well as password
+    and key authentication methods such as SRP and PSK protocols.
+  - all the strong encryption algorithms, including AES and Camellia.
+  - CPU-assisted cryptography with VIA padlock and AES-NI instruction sets.
+  - HSMs and cryptographic tokens, via PKCS #11.
+ .
+ This package contains a commandline interface to the GNU TLS library, which
+ can be used to set up secure connections from e.g. shell scripts, debugging
+ connection issues or managing certificates.
+ .
+ Useful utilities include:
+  - TLS termination: gnutls-cli, gnutls-serv
+  - key and certificate management: certtool, ocsptool, p11tool
+  - credential management: srptool, psktool
+
+Package: gpg
+Version: 2.5.21
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 1184
+Depends: libiosexec1 (>= 1.3.1), libassuan9, libgcrypt20 (>= 1.10.3), libgpg-error0, libreadline8, libintl8, libsqlite3-1 (>= 3.14.0)
+Conflicts: gnupg2, gnupg (<< 2.5.21)
+Replaces: gnupg2
+Filename: pool/main/g/gpg/gpg_2.5.21_appletvos-arm64.deb
+Size: 638724
+MD5sum: 79899c738f7b5a213345f7a29f1c2d3b
+SHA1: ffe156225ab1aa22e3bf915b3ed53377b042433f
+SHA256: 90e7813fb16011a0faeaa7e955a9fd3cbe179741129253e4386f55450d393db1
+Section: Security
+Priority: standard
+Description: GNU Privacy Guard -- minimalist public key operations
+ GnuPG is GNU's tool for secure communication and data storage.
+ It can be used to encrypt data and to create digital signatures.
+ It includes an advanced key management facility and is compliant
+ with the proposed OpenPGP Internet standard as described in RFC4880.
+ .
+ This package contains /usr/bin/gpg itself, and is useful on its own
+ only for public key operations (encryption, signature verification,
+ listing OpenPGP certificates, etc).  If you want full capabilities
+ (including secret key operations, network access, etc), please
+ install the "gnupg" package, which pulls in the full suite of tools.
+
+Package: gpg-agent
+Version: 2.5.21
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 872
+Depends: libiosexec1 (>= 1.3.1), gpgconf (= 2.5.21), gpg (= 2.5.21), dirmngr (= 2.5.21), libassuan9, libgcrypt20 (>= 1.10.3), libgpg-error0, libintl8
+Conflicts: gnupg2, gnupg (<< 2.5.21)
+Replaces: gnupg2
+Filename: pool/main/g/gpg-agent/gpg-agent_2.5.21_appletvos-arm64.deb
+Size: 299670
+MD5sum: 58acba0caa44a5ceb3b97965a112a6cb
+SHA1: c1aa1a1d7eb9bde6be71a20d2687dc7e5b82eba5
+SHA256: a8335dcdcc0657056acd6733442e2ed61397b3801b58feb35eae2d68087d2ba0
+Section: Security
+Priority: standard
+Description: GNU privacy guard - cryptographic agent
+ GnuPG is GNU's tool for secure communication and data storage.
+ It can be used to encrypt data and to create digital signatures.
+ It includes an advanced key management facility and is compliant
+ with the proposed OpenPGP Internet standard as described in RFC4880.
+ .
+ This package contains the agent program gpg-agent which handles all
+ secret key material for OpenPGP and S/MIME use.  The agent also
+ provides a passphrase cache, which is used by pre-2.1 versions of
+ GnuPG for OpenPGP operations.  Without this package, trying to do
+ secret-key operations with any part of the modern GnuPG suite will
+ fail.
+
+Package: gpg-wks-client
+Version: 2.5.21
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 328
+Depends: libiosexec1 (>= 1.3.1), gpgconf (= 2.5.21), gpg (= 2.5.21), dirmngr (= 2.5.21), libassuan9, libgcrypt20 (>= 1.10.3), libgpg-error0, libintl8
+Conflicts: gnupg2, gnupg (<< 2.5.21)
+Replaces: gnupg2
+Filename: pool/main/g/gpg-wks-client/gpg-wks-client_2.5.21_appletvos-arm64.deb
+Size: 160736
+MD5sum: 663976d9686f0317d2332ee918c4f573
+SHA1: e82eccd6e1bf30a9cbdd42ac48a4e0c77d219a3a
+SHA256: 032ff6c0f7611abedc8c1a196ceec82a51a9fa9bc2b7de5b262d1293173f21a5
+Section: Security
+Priority: standard
+Description: GNU privacy guard - Web Key Service client
+ GnuPG is GNU's tool for secure communication and data storage.
+ It can be used to encrypt data and to create digital signatures.
+ It includes an advanced key management facility and is compliant
+ with the proposed OpenPGP Internet standard as described in RFC4880.
+ .
+ This package provides the GnuPG client for the Web Key Service
+ protocol.
+ .
+ A Web Key Service is a service that allows users to upload keys per
+ mail to be verified over https as described in
+ https://tools.ietf.org/html/draft-koch-openpgp-webkey-service
+ .
+ For more information see: https://wiki.gnupg.org/WKS
+
+Package: gpg-wks-server
+Version: 2.5.21
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 304
+Depends: libiosexec1 (>= 1.3.1), gpgconf (= 2.5.21), gpg (= 2.5.21), libgcrypt20 (>= 1.10.3), libgpg-error0, libintl8
+Conflicts: gnupg2, gnupg (<< 2.5.21)
+Replaces: gnupg2
+Filename: pool/main/g/gpg-wks-server/gpg-wks-server_2.5.21_appletvos-arm64.deb
+Size: 153880
+MD5sum: c930db1e80f5087c06a3cb2da9e14d1f
+SHA1: bbcc36c4493512a45c3386ab238594a8c9e88df6
+SHA256: e95475c06db606ffc2d6d933f26d345fede4dbce9cd31de5885596a305039631
+Section: Security
+Priority: standard
+Description: GNU privacy guard - Web Key Service server
+ GnuPG is GNU's tool for secure communication and data storage.
+ It can be used to encrypt data and to create digital signatures.
+ It includes an advanced key management facility and is compliant
+ with the proposed OpenPGP Internet standard as described in RFC4880.
+ .
+ This package provides the GnuPG server for the Web Key Service
+ protocol.
+ .
+ A Web Key Service is a service that allows users to upload keys per
+ mail to be verified over https as described in
+ https://tools.ietf.org/html/draft-koch-openpgp-webkey-service
+ .
+ For more information see: https://wiki.gnupg.org/WKS
+
+Package: gpgconf
+Version: 2.5.21
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 456
+Depends: libiosexec1 (>= 1.3.1), libassuan9, libgcrypt20 (>= 1.10.3), libgpg-error0, libreadline8, libintl8
+Conflicts: gnupg2, gnupg (<< 2.5.21)
+Replaces: gnupg2
+Filename: pool/main/g/gpgconf/gpgconf_2.5.21_appletvos-arm64.deb
+Size: 185734
+MD5sum: d6ee5eb268d6b239f8a29d632eafedbf
+SHA1: 9d06662430620c4e299f98f368f82717158e839c
+SHA256: 453babb73a5fe54f79ba8be40c19063e822d1e7715c3713cccbb7408c91b4940
+Section: Security
+Priority: standard
+Description: GNU privacy guard - core configuration utilities
+ GnuPG is GNU's tool for secure communication and data storage.
+ .
+ This package contains core utilities used by different tools in the
+ suite offered by GnuPG.  It can be used to programmatically edit
+ config files for tools in the GnuPG suite, to launch or terminate
+ per-user daemons (if installed), etc.
+
+Package: gpgrt-tools
+Version: 1.61
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 1004
+Depends: libiosexec1 (>= 1.3.1), libgpg-error0 (= 1.61)
+Conflicts: libgpg-error (<< 1.61)
+Filename: pool/main/g/gpgrt-tools/gpgrt-tools_1.61_appletvos-arm64.deb
+Size: 221926
+MD5sum: 73729d3d3c9942c405ebe53ef5e16cd4
+SHA1: 9aaa1fa834155c1950716c7472ccf9629021d75b
+SHA256: 485fbc19284b0c6e78c30950655ac18f69979bccb13a8f4a3764287e9b028d03
+Section: Utilities
+Priority: optional
+Multi-Arch: foreign
+Description: gpgrt (also known as libgpg-error) defines common error values, messages, and common runtime functionality for all GnuPG components. This package contains yat2m, a Texinfo to nroff/troff converter useful for building manpages, and gpg-error, a binary for deciphering GnuPG/libgcrypt error codes.
+
+Package: gpgsm
+Version: 2.5.21
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 624
+Depends: libiosexec1 (>= 1.3.1), gpgconf (= 2.5.21), libassuan9, libgcrypt20 (>= 1.10.3), libgpg-error0, libksba8, libreadline8, libintl8
+Conflicts: gnupg2, gnupg (<< 2.5.21)
+Replaces: gnupg2
+Filename: pool/main/g/gpgsm/gpgsm_2.5.21_appletvos-arm64.deb
+Size: 324380
+MD5sum: b5e4c1eeff2e5b346dcfd4d3cda7ee40
+SHA1: 181925a5b6f4518771b98af2ad96536e7b06fc0e
+SHA256: 48f5d237e7d975798110d69892e10f39d583278d57d812fb22a446501b2e028f
+Section: Security
+Priority: standard
+Description: GNU privacy guard - S/MIME version
+ GnuPG is GNU's tool for secure communication and data storage.
+ It can be used to encrypt data and to create digital signatures.
+ It includes an advanced key management facility and is compliant
+ with the proposed OpenPGP Internet standard as described in RFC4880.
+ .
+ This package contains the gpgsm program. gpgsm is a tool to provide
+ digital encryption and signing services on X.509 certificates and the
+ CMS protocol. gpgsm includes complete certificate management.
+
+Package: gpgv
+Version: 2.5.21
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 484
+Depends: libiosexec1 (>= 1.3.1), libassuan9, libgcrypt20 (>= 1.10.3), libgpg-error0, libintl8, libnpth0
+Conflicts: gnupg2, gnupg (<< 2.5.21)
+Replaces: gnupg2
+Filename: pool/main/g/gpgv/gpgv_2.5.21_appletvos-arm64.deb
+Size: 246852
+MD5sum: 0a928c03e2fbd6a24e3dc5628a10ec3d
+SHA1: 9918c6f7f456457817c9b6449af361bf69e62c81
+SHA256: 0354c5ccef237b6c9c0a7109cc3e655f28fb804e36c1edd580991e2783ff3093
+Section: Security
+Priority: standard
+Description: GNU privacy guard - signature verification tool
+ GnuPG is GNU's tool for secure communication and data storage.
+ .
+ gpgv is actually a stripped-down version of gpg which is only able
+ to check signatures. It is somewhat smaller than the fully-blown gpg
+ and uses a different (and simpler) way to check that the public keys
+ used to make the signature are valid. There are no configuration
+ files and only a few options are implemented.
+
+Package: htop
+Version: 3.3.0
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 316
+Depends: libiosexec1 (>= 1.3.1), libncursesw6 (>= 6.0)
+Filename: pool/main/h/htop/htop_3.3.0_appletvos-arm64.deb
+Size: 114480
+MD5sum: 8d2c552936b910ea9c534196e590cb45
+SHA1: a5b1415dbcd58bb85550ef153bbfca190cabad00
+SHA256: 031d8cbb3c3f97ef4cc1c6ede8ed48bb4dd6ed47315580cce7c6b36f66b581c3
+Section: Administration
+Priority: important
+Description: interactive processes viewer
+ Htop is an ncursed-based process viewer similar to top, but it allows one to scroll the list vertically and horizontally to see all processes and their full command lines.
+ .
+ Tasks related to processes (killing, renicing) can be done without entering their PIDs.
+
+Package: icu-devtools
+Version: 79.1
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 1856
+Depends: libiosexec1 (>= 1.3.1), libicu79
+Filename: pool/main/i/icu-devtools/icu-devtools_79.1_appletvos-arm64.deb
+Size: 218286
+MD5sum: 209c3ec8e2a182b268497f1a73034930
+SHA1: 2cf3dde7751271141afdbd33977123a537b85097
+SHA256: 3bae992a70dbb29efabea3f8637c12d83b71201766cd9795ca3340d0ff9a7804
+Section: Development
+Priority: standard
+Description: Development utilities for International Components for Unicode
+ ICU is a C++ and C library that provides robust and full-featured
+ Unicode and locale support. This package contains programs used to
+ manipulate data files found in the ICU sources and is a dependency of
+ libicu-dev.  End users would generally not need to install this package.
+
+Package: idn2
+Version: 2.3.8
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 152
+Depends: libiosexec1 (>= 1.3.1), libidn2-0 (= 2.3.8)
+Conflicts: libidn2 (<< 2.3.8)
+Replaces: libidn2 (<< 2.3.8)
+Filename: pool/main/i/idn2/idn2_2.3.8_appletvos-arm64.deb
+Size: 39336
+MD5sum: a432707a343a83cef71cf56047897075
+SHA1: 0060a3db2156653286a934febbc4a0203fdd4291
+SHA256: b58ef7127a4649338e246fe8d3b02a4c6a4df2a09e9a0f208274f2d3f081044d
+Section: Utilities
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://www.gnu.org/software/libidn/#libidn2
+Description: Internationalized domain names (IDNA2008/TR46) command line tool
+
+Package: jq
+Version: 1.6
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 760
+Depends: libiosexec1 (>= 1.3.1), libjq1 (= 1.6), libonig5
+Filename: pool/main/j/jq/jq_1.6_appletvos-arm64.deb
+Size: 287212
+MD5sum: e86a3982d9bfe7609b91b5c389533a99
+SHA1: 754904512cf96b29ce7d7de462ba59f4047611ee
+SHA256: f54b659e937c159e01b8fd7510bcee32b4cf201d0f7c43855ab2382fe26dd8a3
+Section: Utilities
+Priority: optional
+Homepage: https://stedolan.github.io/jq/
+Description: a lightweight and flexible command-line JSON processor
+
+Package: keyboxd
+Version: 2.5.21
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 340
+Depends: libiosexec1 (>= 1.3.1), libsqlite3-1 (>= 3.14.0), libnpth0 (>= 1.7), libgcrypt20, libassuan9 (>= 2.5.1), libgpg-error0 (>= 1.46)
+Conflicts: gnupg2, gnupg (<< 2.5.21)
+Replaces: gnupg2
+Filename: pool/main/k/keyboxd/keyboxd_2.5.21_appletvos-arm64.deb
+Size: 167978
+MD5sum: 522a01e3f1201db0a78d92fc9410bf5a
+SHA1: aefa7231503bfc4312adea822eab1641e485b669
+SHA256: 6f899bc29444d42126e253c161ae990259f6fddfc67c413e8990a2bfbed03cce
+Section: Security
+Priority: standard
+Description: GNU Privacy Guard -- public key material service
+
+Package: lemon
+Version: 3.55.0
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 188
+Depends: libiosexec1 (>= 1.3.1)
+Filename: pool/main/l/lemon/lemon_3.55.0_appletvos-arm64.deb
+Size: 53030
+MD5sum: 69afcd808b9f59d3cfe507f247444b06
+SHA1: 79f6cc0624a99eeda1a557554585cabcb8d68be8
+SHA256: 36e4256fb7cad3aa499042e89518a8f1f5e4cadddb24db298bb9622d00e77af3
+Section: Development
+Priority: standard
+Homepage: https://www.sqlite.org/
+Description: LALR(1) Parser Generator for C or C++
+
+Package: libassuan-dev
+Version: 3.0.2
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 104
+Depends: libassuan9 (= 3.0.2), libgpg-error-dev
+Filename: pool/main/l/libassuan-dev/libassuan-dev_3.0.2_appletvos-arm64.deb
+Size: 33918
+MD5sum: a8a3e42cffd9b2708a5787d3d5572260
+SHA1: 53a7e6f2c54c0b0b5dc218bde7409a7f74a60244
+SHA256: ac1082bc458c260551dfcb39267d6af7425d98d10341513a395ef8dc3da21cc2
+Section: Development
+Priority: optional
+Description: IPC library for the GnuPG components -- header files
+ Libassuan is a small library implementing the so-called "Assuan
+ protocol". This protocol is used for IPC between most newer GnuPG
+ components. Both server and client side functions are provided.
+ .
+ This package contains header files and static libraries for libassuan.
+
+Package: libassuan9
+Version: 3.0.2
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 172
+Depends: libiosexec1 (>= 1.3.1), libgpg-error0
+Filename: pool/main/l/libassuan9/libassuan9_3.0.2_appletvos-arm64.deb
+Size: 54632
+MD5sum: c9bf64a1bf1ec082ec87f8614fb1fd97
+SHA1: f04f047c19ac582357a69749eb6313c8176258a4
+SHA256: 74deb7af8eb03741d685bdc9338ea6a034c5fc2e216573d492a1a89b6f682223
+Section: Libraries
+Priority: optional
+Description: IPC library for the GnuPG components
+ Libassuan is a small library implementing the so-called "Assuan
+ protocol". This protocol is used for IPC between most newer GnuPG
+ components. Both server and client side functions are provided.
+
+Package: libbrotli-dev
+Version: 1.2.1
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 1504
+Depends: libbrotli1 (= 1.2.1)
+Filename: pool/main/l/libbrotli-dev/libbrotli-dev_1.2.1_appletvos-arm64.deb
+Size: 856484
+MD5sum: 97942e64a139c2bb9d36fccccaaf2e0e
+SHA1: 9ddb7389f9ce691a6bbbb39dfa1d14b9bccba399
+SHA256: ad852d177ff45993670c80ff7e934394431bc42b3ec79909ad7461f196274dba
+Section: Development
+Priority: optional
+Homepage: https://www.brotli.org/
+Description: Development files for the Brotli compression format
+
+Package: libbrotli1
+Version: 1.2.1
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 972
+Depends: libiosexec1 (>= 1.3.1)
+Filename: pool/main/l/libbrotli1/libbrotli1_1.2.1_appletvos-arm64.deb
+Size: 415200
+MD5sum: e26dfd82ea5c8ad69656a0b32f04671d
+SHA1: 321a3529b08a59af821501dc7702ffa7af942ddd
+SHA256: ef5883684033b2ec1372133be5f710a982d781ff25649cdd3e550213198e6478
+Section: Development
+Priority: optional
+Homepage: https://www.brotli.org/
+Description: Shared libraries for the Brotli compression format
+
+Package: libc-ares-dev
+Version: 1.34.9
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 1568
+Depends: libc-ares2 (= 1.34.9)
+Filename: pool/main/l/libc-ares-dev/libc-ares-dev_1.34.9_appletvos-arm64.deb
+Size: 434226
+MD5sum: 89e8dd4626e76a474e886374e821a7e1
+SHA1: c123ff58fb075cb38740779ffcddee73f48b7c15
+SHA256: 78dbc8bfd39d127280c314119e4f51d271e9af0520b16eed36c48e70ae548523
+Section: Development
+Priority: optional
+Homepage: https://c-ares.haxx.se/
+Description: Development files for the c-ares asynchronous name resolver library.
+
+Package: libc-ares2
+Version: 1.34.9
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 224
+Depends: libiosexec1 (>= 1.3.1)
+Filename: pool/main/l/libc-ares2/libc-ares2_1.34.9_appletvos-arm64.deb
+Size: 86774
+MD5sum: 2d0c9571e0f46978409870db1a59a498
+SHA1: 9a3753ff1044eb25456f0634886c3b8db279d19f
+SHA256: 42fcf5d5a38282d3ce2486eb0dae06b00a9f28b5dd578547b8ed5220e5ced7b8
+Section: Development
+Priority: optional
+Homepage: https://c-ares.haxx.se/
+Description: Shared libraries for the c-ares asynchronous name resolver library.
+
+Package: libcurl4
+Version: 8.24.0
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 884
+Depends: libiosexec1 (>= 1.3.1), libc-ares2, libnghttp3-9, libnghttp2-14, libngtcp2-16, libngtcp2-crypto-ossl0, libidn2-0, librtmp1, libgmp10, libgnutls30, libhogweed7, libnettle9, libssh2-1, libssl4, libzstd1, libbrotli1, libpsl5
+Conflicts: curl (<< 8.24.0)
+Replaces: curl (<< 8.24.0)
+Filename: pool/main/l/libcurl4/libcurl4_8.24.0_appletvos-arm64.deb
+Size: 414724
+MD5sum: e22b8aff14486a58986eccc0bde537ad
+SHA1: 4a51702891584a6172f5b3692564a1b0393d5b4b
+SHA256: 50f449ff1d8adc84f811db2d9fd57b7ec7fa8cf822a8af7320c00a49bdd2b330
+Section: Libraries
+Priority: standard
+Homepage: http://curl.haxx.se/
+Description: easy-to-use client-side URL transfer library (OpenSSL flavour)
+ libcurl is an easy-to-use client-side URL transfer library, supporting DICT, FILE, FTP, FTPS, GOPHER, HTTP, HTTPS, IMAP, IMAPS, LDAP, LDAPS, POP3, POP3S, RTMP, RTSP, SCP, SFTP, SMTP, SMTPS, TELNET and TFTP.
+ .
+ libcurl supports SSL certificates, HTTP POST, HTTP PUT, FTP uploading, HTTP form based upload, proxies, cookies, user+password authentication (Basic, Digest, NTLM, Negotiate, Kerberos), file transfer resume, http proxy tunneling and more!
+ .
+ libcurl is free, thread-safe, IPv6 compatible, feature rich, well supported, fast, thoroughly documented and is already used by many known, big and successful companies and numerous applications.
+ .
+ SSL support is provided by OpenSSL
+
+Package: libcurl4-openssl-dev
+Version: 8.24.0
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 5572
+Depends: libcurl4 (= 8.24.0), libidn2-dev, libssl-dev, libssh2-dev, libnghttp2-dev, librtmp-dev
+Conflicts: curl (<< 8.24.0)
+Replaces: curl (<< 8.24.0)
+Provides: libcurl-dev (= 8.24.0)
+Filename: pool/main/l/libcurl4-openssl-dev/libcurl4-openssl-dev_8.24.0_appletvos-arm64.deb
+Size: 2323260
+MD5sum: bd276cd9600ee27d8c294dde2d15a59a
+SHA1: 0714cda78942e31c3a9c8854d5a1634eb7215515
+SHA256: ce31539dae1977e655976f3d34d3b4705ba39646a416e79681527e45bcf6da3d
+Section: Development
+Priority: standard
+Homepage: http://curl.haxx.se/
+Description: development files and documentation for libcurl (OpenSSL flavour)
+ libcurl is an easy-to-use client-side URL transfer library, supporting DICT, FILE, FTP, FTPS, GOPHER, HTTP, HTTPS, IMAP, IMAPS, LDAP, LDAPS, POP3, POP3S, RTMP, RTSP, SCP, SFTP, SMTP, SMTPS, TELNET and TFTP.
+ .
+ libcurl supports SSL certificates, HTTP POST, HTTP PUT, FTP uploading, HTTP form based upload, proxies, cookies, user+password authentication (Basic, Digest, NTLM, Negotiate, Kerberos), file transfer resume, http proxy tunneling and more!
+ .
+ libcurl is free, thread-safe, IPv6 compatible, feature rich, well supported, fast, thoroughly documented and is already used by many known, big and successful companies and numerous applications.
+ .
+ This package provides the development files (ie. includes, static library, manual pages) that allow one to build software which uses libcurl.
+ .
+ SSL support is provided by OpenSSL.
+
+Package: libevent-2.1-7
+Version: 2.1.13
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 356
+Depends: libiosexec1 (>= 1.3.1), libevent-core-2.1-7 (= 2.1.13)
+Filename: pool/main/l/libevent-2.1-7/libevent-2.1-7_2.1.13_appletvos-arm64.deb
+Size: 138966
+MD5sum: 333e11fc73ead5a3ec3e6ec1e6422139
+SHA1: 9aa52c2db98bdcc5f22c86743e66002252ff22e8
+SHA256: d0bec8aace412a66529333dc2e66f9080235f158f79685b69b2ec5a3baa09137
+Section: Libraries
+Description: Asynchronous event notification library
+ Libevent is an asynchronous event notification library that provides a
+ mechanism to execute a callback function when a specific event occurs
+ on a file descriptor or after a timeout has been reached.
+ .
+ It is meant to replace the asynchronous event loop found in
+ event driven network servers. Currently, libevent supports /dev/poll,
+ kqueue(2), event ports, select(2), poll(2) and epoll(4).
+ .
+ For backward compatibility and to transition to "libevent_core only"
+ or "libevent_core + libevent_extra", the libevent source package builds
+ the libevent library that includes everything in libevent_core and
+ libevent_extra.
+
+Package: libevent-core-2.1-7
+Version: 2.1.13
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 228
+Depends: libiosexec1 (>= 1.3.1)
+Filename: pool/main/l/libevent-core-2.1-7/libevent-core-2.1-7_2.1.13_appletvos-arm64.deb
+Size: 79054
+MD5sum: 7b7de2aa41edb4a3784a19389d1ada64
+SHA1: 6148c1604ef620ef62361575b219cd6767d33619
+SHA256: daa8096c8b497b116a826ac5d698907d035d5840eebed5ecf25899866ac110f7
+Section: Libraries
+Description: Asynchronous event notification library (core)
+ Libevent is an asynchronous event notification library that provides a
+ mechanism to execute a callback function when a specific event occurs
+ on a file descriptor or after a timeout has been reached.
+ .
+ It is meant to replace the asynchronous event loop found in
+ event driven network servers. Currently, libevent supports /dev/poll,
+ kqueue(2), event ports, select(2), poll(2) and epoll(4).
+ .
+ The libevent_core library includes event loops, timers, buffer code,
+ and various small compatibility functions.
+ .
+ If you're writing software that only uses libevent's event loop, you
+ should link against only the libevent_core library.
+
+Package: libevent-dev
+Version: 2.1.13
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 1652
+Depends: libevent-2.1-7, libevent-core-2.1-7, libevent-extra-2.1-7, libevent-pthreads-2.1-7, libevent-openssl-2.1-7
+Filename: pool/main/l/libevent-dev/libevent-dev_2.1.13_appletvos-arm64.deb
+Size: 402746
+MD5sum: 2cb31c4430b3ca5ab90a0ffd292e5dae
+SHA1: 07658b258c25dd1bf2a98e0805bdad7215af5891
+SHA256: fead99741cb68ec28d52f1be56f07f5366908b4f9b19e8ea974fe61d29ea59b9
+Section: Development
+Description: Asynchronous event notification library (development files)
+ Libevent is an asynchronous event notification library that provides a
+ mechanism to execute a callback function when a specific event occurs
+ on a file descriptor or after a timeout has been reached.
+ .
+ This package includes development files for compiling against libevent.
+
+Package: libevent-extra-2.1-7
+Version: 2.1.13
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 176
+Depends: libiosexec1 (>= 1.3.1), libevent-core-2.1-7
+Filename: pool/main/l/libevent-extra-2.1-7/libevent-extra-2.1-7_2.1.13_appletvos-arm64.deb
+Size: 57174
+MD5sum: c4d2ed2d252f1740128dd045219a1fa6
+SHA1: ba53b04a448b9906fe008224b90b71780cab7312
+SHA256: 56db5b305b636fcf4c3fdce97796e30f2bcc84ae3c2252bf6484fe29505bf4e6
+Section: Libraries
+Description: Asynchronous event notification library (extra)
+ Libevent is an asynchronous event notification library that provides a
+ mechanism to execute a callback function when a specific event occurs
+ on a file descriptor or after a timeout has been reached.
+ .
+ It is meant to replace the asynchronous event loop found in
+ event driven network servers. Currently, libevent supports /dev/poll,
+ kqueue(2), event ports, select(2), poll(2) and epoll(4).
+ .
+ The libevent_extra library includes code for HTTP, DNS, RPC, and so
+ on.
+ .
+ If you're writing software that uses libevent's protocol support, you
+ need to link libevent_core and libevent_extra as well.
+
+Package: libevent-openssl-2.1-7
+Version: 2.1.13
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 64
+Depends: libiosexec1 (>= 1.3.1), libevent-core-2.1-7, libssl4
+Filename: pool/main/l/libevent-openssl-2.1-7/libevent-openssl-2.1-7_2.1.13_appletvos-arm64.deb
+Size: 11916
+MD5sum: f11326361d123052c92d7df37910b0c3
+SHA1: 023f490c8bdb28f67c90b8691b1552fa2b939b14
+SHA256: 9cfeabd7acae185d234075d2b141eeeb284b1d20268bcd3d00f41fc87d321bd2
+Section: Libraries
+Description: Asynchronous event notification library (openssl)
+ Libevent is an asynchronous event notification library that provides a
+ mechanism to execute a callback function when a specific event occurs
+ on a file descriptor or after a timeout has been reached.
+ .
+ It is meant to replace the asynchronous event loop found in
+ event driven network servers. Currently, libevent supports /dev/poll,
+ kqueue(2), event ports, select(2), poll(2) and epoll(4).
+ .
+ There is now a bufferevent type that supports SSL/TLS using the
+ OpenSSL library.  The code for this is build in a separate
+ library, libevent_openssl, so that your programs don't need to
+ link against OpenSSL unless they actually want SSL support.
+
+Package: libevent-pthreads-2.1-7
+Version: 2.1.13
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 60
+Depends: libiosexec1 (>= 1.3.1), libevent-core-2.1-7
+Filename: pool/main/l/libevent-pthreads-2.1-7/libevent-pthreads-2.1-7_2.1.13_appletvos-arm64.deb
+Size: 5392
+MD5sum: 9dd8b0a5c4e66c5b982b949e0cfc05ec
+SHA1: 145ff0ef561ca405b346b2844972ee55e1a8ffc9
+SHA256: 54f7ce99d862db9c857f10f1bfb56a4ea61e6ef7082465d64aac4ca4424a740b
+Section: Libraries
+Description: Asynchronous event notification library (pthreads)
+ Libevent is an asynchronous event notification library that provides a
+ mechanism to execute a callback function when a specific event occurs
+ on a file descriptor or after a timeout has been reached.
+ .
+ It is meant to replace the asynchronous event loop found in
+ event driven network servers. Currently, libevent supports /dev/poll,
+ kqueue(2), event ports, select(2), poll(2) and epoll(4).
+ .
+ If you want threading support and you're using pthreads, you'll need
+ to link against the libevent_pthreads library in addition to
+ libevent_core.
+
+Package: libffi-dev
+Version: 3.7.1
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 132
+Depends: libffi8 (= 3.7.1)
+Filename: pool/main/l/libffi-dev/libffi-dev_3.7.1_appletvos-arm64.deb
+Size: 35378
+MD5sum: 362a0230086098aa5b7565fe93ad438e
+SHA1: 0327ba5974bc0e7ade0a68aca261e6a08accbdf4
+SHA256: 53dd1e8c8c7e0371c766c7b06a5a178d43a7909f707483c8ff69570e765cf925
+Section: Development
+Priority: optional
+Multi-Arch: foreign
+Description: Foreign Function Interface library (development files)
+ This package contains the headers and static library files necessary for
+ building programs which use libffi.
+ .
+ A foreign function interface is the popular name for the interface that
+ allows code written in one language to call code written in another
+ language.
+
+Package: libffi8
+Version: 3.7.1
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 124
+Depends: libiosexec1 (>= 1.3.1)
+Filename: pool/main/l/libffi8/libffi8_3.7.1_appletvos-arm64.deb
+Size: 9876
+MD5sum: 72c8f9d66e8815d0525b47db0765ddbe
+SHA1: d6a0796006e3b14d39e30d88c8bdc1930719a6e5
+SHA256: 884844ea0864e90c629a2cd78669e7a59e045d580236e539a6146f45fb1976e2
+Section: Libraries
+Priority: optional
+Multi-Arch: foreign
+Description: Foreign Function Interface library runtime
+ A foreign function interface is the popular name for the interface that
+ allows code written in one language to call code written in another
+ language.
+
+Package: libgcrypt20
+Version: 1.12.2
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 1008
+Depends: libiosexec1 (>= 1.3.1), libgpg-error0 (>= 1.37)
+Conflicts: gcrypt (<<1:0), libgcrypt (<<1:0)
+Replaces: gcrypt, libgcrypt
+Provides: gcrypt (=1.12.2), libgcrypt (=1.12.2)
+Filename: pool/main/l/libgcrypt20/libgcrypt20_1.12.2_appletvos-arm64.deb
+Size: 514430
+MD5sum: 0f752b41d2e07aebdfeafcf38716df4b
+SHA1: 1c54247fdd8375eb21472d4dae8ea651a7a0f07b
+SHA256: 4777d4723434d07b7a159b4d09ccc0d55b4f324eae2e8bf6ef4ad4da28aada6c
+Section: Libraries
+Priority: optional
+Multi-Arch: foreign
+Description: LGPL cryptographic algorithm library (Libraries)
+
+Package: libgcrypt20-dev
+Version: 1.12.2
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 2796
+Depends: libiosexec1 (>= 1.3.1), libgpg-error-dev (>= 1.37), libgcrypt20 (= 1.12.2)
+Filename: pool/main/l/libgcrypt20-dev/libgcrypt20-dev_1.12.2_appletvos-arm64.deb
+Size: 1285572
+MD5sum: c832a2611ea633e9a954e5a751e1ce97
+SHA1: ea452e0515e23e0ad4cb5a60eb218156f567adc2
+SHA256: 71990676eda1bd783ac4d4ab02b19df25ebf777fc310e95c88802f49f04a7d4f
+Section: Development
+Priority: optional
+Multi-Arch: foreign
+Description: LGPL cryptographic algorithm library (Development files)
+
+Package: libgettextpo-dev
+Version: 1.0
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 1480
+Depends: libgettextpo0 (= 1.0)
+Filename: pool/main/l/libgettextpo-dev/libgettextpo-dev_1.0_appletvos-arm64.deb
+Size: 561860
+MD5sum: 4f801e4e232b8af8e0e1841a0956221f
+SHA1: 76191c3151ac6db2f7523d9e11af55cebf49535b
+SHA256: 5c8dbd6d05c01adca3903a45b1f801e8b88b66c0cfcda5bb51f71a2406fdf283
+Section: Development
+Homepage: http://www.gnu.org/software/gettext/
+Description: process PO files - static libraries and headers
+
+Package: libgettextpo0
+Version: 1.0
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 376
+Depends: libiosexec1 (>= 1.3.1), libunistring5, libintl8
+Filename: pool/main/l/libgettextpo0/libgettextpo0_1.0_appletvos-arm64.deb
+Size: 168278
+MD5sum: 84836193cbb1b3fb59f81fb20d41c9d1
+SHA1: 761fa993fbeefcb469677ac718f82fa21e7ef482
+SHA256: f9e8839c33d7e8e77f6b9a4418f9ab33bf8a3a04b2614188db7173b528c4e862
+Section: Libraries
+Homepage: http://www.gnu.org/software/gettext/
+Description: process PO files - shared library
+
+Package: libgmp-dev
+Version: 6.3.0
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 2724
+Depends: libgmp10 (= 6.3.0), libgmpxx4ldbl (= 6.3.0)
+Filename: pool/main/l/libgmp-dev/libgmp-dev_6.3.0_appletvos-arm64.deb
+Size: 730108
+MD5sum: 5fa5b67cf500db7591d75592aefdcb99
+SHA1: 195d23fd32bbf55c4e0fcab5585d130ec8752243
+SHA256: c2cba597d613729f8cec15b7aa78c3c4e42c893d8be0f6dc3036b969fd0970d6
+Section: Development
+Priority: optional
+Homepage: https://gmplib.org/
+Description: Multiprecision arithmetic library developers tools
+ This development package provides the header files and the symbolic
+ links to allow compilation and linking of programs that use the libraries
+ provided in the libgmp10 package.
+ .
+ Both C and C++ bindings are present in this package.  Package
+ libstdc++-dev is required to use the C++ bindings.
+ .
+ The MPFR library (multiple-precision floating-point) used to be
+ included, but has since been moved to package libmpfr-dev.
+
+Package: libgmp10
+Version: 6.3.0
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 576
+Depends: libiosexec1 (>= 1.3.1)
+Filename: pool/main/l/libgmp10/libgmp10_6.3.0_appletvos-arm64.deb
+Size: 293752
+MD5sum: 1db6b4c80aded13f2cc6081083859c46
+SHA1: efec5da125df3bbaab413ac8e908ce168dd2d03e
+SHA256: 1f51082caefcaee5ec3a329922ed11ecbf55a93f2bcaf2977b2f61b74787ba61
+Section: Libraries
+Priority: optional
+Homepage: https://gmplib.org/
+Description: Multiprecision arithmetic library
+ GNU MP is a programmer's library for arbitrary precision
+ arithmetic (ie, a bignum package).  It can operate on signed
+ integer, rational, and floating point numeric types.
+ .
+ It has a rich set of functions, and the functions have a regular
+ interface.
+
+Package: libgmpxx4ldbl
+Version: 6.3.0
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 144
+Depends: libiosexec1 (>= 1.3.1), libgmp10 (= 6.3.0)
+Filename: pool/main/l/libgmpxx4ldbl/libgmpxx4ldbl_6.3.0_appletvos-arm64.deb
+Size: 38832
+MD5sum: 12381b4ec55545d42be68bddd7e42e51
+SHA1: b9e3af49317cf9ee87a5403f7474a1e4ab473052
+SHA256: 662eefd6c81b8559fec33e16f54a58d4a8bf5d59c8464655aa9d4a4676c0f1f7
+Section: Libraries
+Priority: optional
+Homepage: https://gmplib.org/
+Description: Multiprecision arithmetic library (C++ bindings)
+ GNU MP is a programmer's library for arbitrary precision
+ arithmetic (ie, a bignum package).  It can operate on signed
+ integer, rational, and floating point numeric types.
+
+Package: libgnutls30
+Version: 3.8.14
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 2016
+Depends: libiosexec1 (>= 1.3.1), libintl8 (>= 0.20.0), libgmp10, libidn2-0, libunistring5, libnettle9, libhogweed7, libp11-kit0, libtasn1-6, libzstd1, libbrotli1
+Conflicts: gnutls (<< 1:0)
+Replaces: gnutls (<< 1:0)
+Provides: gnutls (= 1:0)
+Filename: pool/main/l/libgnutls30/libgnutls30_3.8.14_appletvos-arm64.deb
+Size: 943802
+MD5sum: a19a98214b9143c4f5e0ff2921901715
+SHA1: d678a200f1cc35c0450c18a651f5d30e0f6fd741
+SHA256: 2fa82d0e15a2182fc786db85efbec6cb3e6f07b8c46b1e5be7ad69fc5b2fa4ba
+Section: Libraries
+Priority: optional
+Homepage: http://www.gnu.org/software/gnutls/
+Description: GNU TLS library - main runtime library
+ GnuTLS is a portable library which implements the Transport Layer
+ Security (TLS 1.0, 1.1, 1.2, 1.3) and Datagram
+ Transport Layer Security (DTLS 1.0, 1.2) protocols.
+ .
+ GnuTLS features support for:
+  - certificate path validation, as well as DANE and trust on first use.
+  - the Online Certificate Status Protocol (OCSP).
+  - public key methods, including RSA and Elliptic curves, as well as password
+    and key authentication methods such as SRP and PSK protocols.
+  - all the strong encryption algorithms, including AES and Camellia.
+  - CPU-assisted cryptography with VIA padlock and AES-NI instruction sets.
+  - HSMs and cryptographic tokens, via PKCS #11.
+ .
+ This package contains the main runtime library.
+
+Package: libgnutls30-dev
+Version: 3.8.14
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 568
+Depends: libgnutls30 (>= 3.8.14), libgnutlsxx30 (>= 3.8.14), libp11-kit-dev, libtasn1-6-dev, nettle-dev, libidn2-dev
+Conflicts: gnutls (<< 1:0)
+Filename: pool/main/l/libgnutls30-dev/libgnutls30-dev_3.8.14_appletvos-arm64.deb
+Size: 206052
+MD5sum: 0108a090416c628c26235d653ca9614e
+SHA1: fcbc25b2107523f897a2ba01bbb7551c7b452a2d
+SHA256: 91a1bc03c9b2d0a2f2ff080888dadf201145ba4689c06221d113a57376daaa7e
+Section: Libraries
+Priority: optional
+Homepage: http://www.gnu.org/software/gnutls/
+Description: GNU TLS library - development files
+ GnuTLS is a portable library which implements the Transport Layer
+ Security (TLS 1.0, 1.1, 1.2, 1.3) and Datagram
+ Transport Layer Security (DTLS 1.0, 1.2) protocols.
+ .
+ GnuTLS features support for:
+  - certificate path validation, as well as DANE and trust on first use.
+  - the Online Certificate Status Protocol (OCSP).
+  - public key methods, including RSA and Elliptic curves, as well as password
+    and key authentication methods such as SRP and PSK protocols.
+  - all the strong encryption algorithms, including AES and Camellia.
+  - CPU-assisted cryptography with VIA padlock and AES-NI instruction sets.
+  - HSMs and cryptographic tokens, via PKCS #11.
+ .
+ This package contains the GnuTLS development files.
+
+Package: libgnutlsxx30
+Version: 3.8.14
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 240
+Depends: libiosexec1 (>= 1.3.1), libintl8 (>= 0.20.0), libgmp10, libidn2-0, libunistring5, libnettle9, libhogweed7, libp11-kit0, libtasn1-6, libgnutls30 (= 3.8.14), libzstd1, libbrotli1
+Conflicts: gnutls (<< 1:0)
+Filename: pool/main/l/libgnutlsxx30/libgnutlsxx30_3.8.14_appletvos-arm64.deb
+Size: 142862
+MD5sum: 08056db94928c46b4ac92d1ffcd6a335
+SHA1: bf612c7927fe4771aa9abf17dec823848a37e950
+SHA256: 7522026490d667199b89842fca4d8c81c9c6a1865231b3e940791abe8d140130
+Section: Libraries
+Priority: optional
+Homepage: http://www.gnu.org/software/gnutls/
+Description: GNU TLS library - C++ runtime library
+ GnuTLS is a portable library which implements the Transport Layer
+ Security (TLS 1.0, 1.1, 1.2, 1.3) and Datagram
+ Transport Layer Security (DTLS 1.0, 1.2) protocols.
+ .
+ GnuTLS features support for:
+  - certificate path validation, as well as DANE and trust on first use.
+  - the Online Certificate Status Protocol (OCSP).
+  - public key methods, including RSA and Elliptic curves, as well as password
+    and key authentication methods such as SRP and PSK protocols.
+  - all the strong encryption algorithms, including AES and Camellia.
+  - CPU-assisted cryptography with VIA padlock and AES-NI instruction sets.
+  - HSMs and cryptographic tokens, via PKCS #11.
+ .
+ This package contains the C++ runtime libraries.
+
+Package: libgpg-error-dev
+Version: 1.61
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 588
+Filename: pool/main/l/libgpg-error-dev/libgpg-error-dev_1.61_appletvos-arm64.deb
+Size: 228294
+MD5sum: 37628a37806b81d40fcfaed585e6fb9e
+SHA1: 3faea2ee244cb687ef7a0e55e8afedb91a183467
+SHA256: 28f5c4976129bd94e7e61d863e6cb6252549aca869b72eda4e55f433fb362d60
+Section: Development
+Priority: optional
+Description: GnuPG development runtime library (developer tools)
+ Library that defines common error values, messages, and common
+ runtime functionality for all GnuPG components.  Among these are GPG,
+ GPGSM, GPGME, GPG-Agent, libgcrypt, pinentry, SmartCard Daemon and
+ possibly more in the future.
+ .
+ It will likely be renamed "gpgrt" in the future.
+ .
+ This package contains the headers and other files needed to compile
+ against this library.
+
+Package: libgpg-error0
+Version: 1.61
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 236
+Depends: libiosexec1 (>= 1.3.1), libintl8
+Filename: pool/main/l/libgpg-error0/libgpg-error0_1.61_appletvos-arm64.deb
+Size: 94832
+MD5sum: afd3a56726da52d7ae23c260e2b79cdd
+SHA1: 7948c5cea311cade19f9e989af17acb807d35b23
+SHA256: 4fd6b94d2fa99d9dccd35a790ceea57ec69e26b4c394e644d6a95511c7ac508f
+Section: Libraries
+Priority: optional
+Description: GnuPG development runtime library
+ Library that defines common error values, messages, and common
+ runtime functionality for all GnuPG components.  Among these are GPG,
+ GPGSM, GPGME, GPG-Agent, libgcrypt, pinentry, SmartCard Daemon and
+ possibly more in the future.
+ .
+ It will likely be renamed "gpgrt" in the future.
+
+Package: libgpgme-dev
+Version: 2.3.1
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 652
+Depends: libiosexec1 (>= 1.3.1), libassuan-dev, libgpg-error0, libgpg-error-dev, libgpgme45 (= 2.3.1)
+Filename: pool/main/l/libgpgme-dev/libgpgme-dev_2.3.1_appletvos-arm64.deb
+Size: 147702
+MD5sum: aeac6b3c52fbbd12c0b41c17b154730c
+SHA1: e64f50df7d99b6bfb1be0f77a15b74d8322d6f54
+SHA256: d81491ece267ed99735279d36022dec26467d9f82bdf86075575fb544c004a79
+Section: Development
+Description: GPGME is a wrapper library which provides a C API to access some of the GnuPG functions, such as encrypt, decrypt, sign, verify, etc. (Development files)
+
+Package: libgpgme45
+Version: 2.3.1
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 392
+Depends: libiosexec1 (>= 1.3.1), gnupg (>= 2.1.21), libassuan9 (>= 2.4.2), libgpg-error0 (>= 1.50)
+Filename: pool/main/l/libgpgme45/libgpgme45_2.3.1_appletvos-arm64.deb
+Size: 169328
+MD5sum: 1061eff825cbe5fc8cd047ae2a46375d
+SHA1: 397294c6e4bfbb639216ddcaf8346adfb12a6c0f
+SHA256: 8a0bc217716cad3d9a41dfeb2b727fc7c3bfb1d93fa51c7d556c6f1dc8f8da1a
+Section: Libraries
+Description: GPGME is a wrapper library which provides a C API to access some of the GnuPG functions, such as encrypt, decrypt, sign, verify, etc. (Libraries)
+
+Package: libhogweed7
+Version: 4.0
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 320
+Depends: libiosexec1 (>= 1.3.1), libgmp10, libnettle9 (= 4.0)
+Filename: pool/main/l/libhogweed7/libhogweed7_4.0_appletvos-arm64.deb
+Size: 216416
+MD5sum: ca8ad5ab7dc01928f5c0c8fdbb6d3144
+SHA1: 6d04445290557f383b5ed97625866ea0105a408f
+SHA256: 5d95d8a7064b345daf6e0fd4837946c1bc8f3c449e8d321b6ba0d4158e9c5cb1
+Section: Libraries
+Priority: optional
+Homepage: http://www.lysator.liu.se/~nisse/nettle/
+Description: low level cryptographic library (public-key cryptos)
+
+Package: libhsts-dev
+Version: 0.1.0
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 88
+Depends: libiosexec1 (>= 1.3.1), libhsts0 (= 0.1.0)
+Filename: pool/main/l/libhsts-dev/libhsts-dev_0.1.0_appletvos-arm64.deb
+Size: 15128
+MD5sum: 5a0c2b189ddbaf8ee94dc1b495259283
+SHA1: f024a95f705b6fdd7b1eef925a458c7dd9fd4950
+SHA256: 6b6b4fc238db5198eeb2590ce60cfc5eabaeb20416def755d4ae4e4af45e6a36
+Section: Development
+Priority: optional
+Homepage: https://gitlab.com/rockdaboot/libhsts/
+Description: C library to access the HSTS preload list
+ C library to access the HSTS preload list. The HSTS preload
+ list is a list of domains that support HTTPS. The list is compiled
+ by Google and is utilised by Chrome, Firefox and others.
+ .
+ This package contains the development files.
+
+Package: libhsts0
+Version: 0.1.0
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 64
+Depends: libiosexec1 (>= 1.3.1)
+Recommends: hstspreload
+Filename: pool/main/l/libhsts0/libhsts0_0.1.0_appletvos-arm64.deb
+Size: 5186
+MD5sum: cd2874cf42bfac224f27c89d531be3b1
+SHA1: 16225c2cd7465963a3fe38c7895ffe1c81094530
+SHA256: de471b7fed20f487b77921f57fdfeee3163ac6bd97ad27fa37f85c5ed488c979
+Section: Libraries
+Priority: optional
+Homepage: https://gitlab.com/rockdaboot/libhsts/
+Description: C library to access the HSTS preload list
+ C library to access the HSTS preload list. The HSTS preload
+ list is a list of domains that support HTTPS. The list is compiled
+ by Google and is utilised by Chrome, Firefox and others.
+ .
+ This package contains the shared library files.
+
+Package: libicu-dev
+Version: 79.1
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 104
+Depends: libicu79 (= 79.1), icu-devtools (>= 79.1)
+Filename: pool/main/l/libicu-dev/libicu-dev_79.1_appletvos-arm64.deb
+Size: 17058
+MD5sum: ea8fa55bb598465ce20f66db30a53053
+SHA1: 1e3a6c7cc0ea5e09c2219a962bae7acece47283b
+SHA256: 26206d82e2e650d33f73abc01eef71de769ecc8a7d66c389540250d051a7f620
+Section: Development
+Priority: standard
+Description: Development files for International Components for Unicode
+ ICU is a C++ and C library that provides robust and full-featured
+ Unicode and locale support.  This package contains the development
+ files for ICU.
+
+Package: libicu79
+Version: 79.1
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 37808
+Depends: libiosexec1 (>= 1.3.1)
+Filename: pool/main/l/libicu79/libicu79_79.1_appletvos-arm64.deb
+Size: 13921288
+MD5sum: 32bb61ff7697359e36c732a606f54451
+SHA1: e345f795c85158e4bf3e490c49b2ee48530de3b5
+SHA256: 5440d93a5402dfa366fdf7ab9ba1f8788ce42d0c321f6aa2dad0fb3c12ca774d
+Section: Libraries
+Priority: standard
+Description: International Components for Unicode
+ ICU is a C++ and C library that provides robust and full-featured
+ Unicode and locale support.  This package contains the runtime
+ libraries for ICU.
+
+Package: libidn2-0
+Version: 2.3.8
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 404
+Depends: libiosexec1 (>= 1.3.1), libintl8, libunistring5
+Conflicts: libidn2 (<< 2.3.8)
+Replaces: libidn2 (<< 2.3.8)
+Provides: libidn2 (= 2.3.8)
+Filename: pool/main/l/libidn2-0/libidn2-0_2.3.8_appletvos-arm64.deb
+Size: 126012
+MD5sum: f9fba312f92028ebd5d724771caab181
+SHA1: 446284dc3bda7ba80d5600282a9b81bdfffc8f84
+SHA256: 70f950389fe87303ff17b6434fefa41874a3347b28513f83e3d8b1e3cb400fb5
+Section: Libraries
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://www.gnu.org/software/libidn/#libidn2
+Description: Internationalized domain names (IDNA2008/TR46) library
+
+Package: libidn2-dev
+Version: 2.3.8
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 524
+Depends: libidn2-0 (= 2.3.8)
+Conflicts: libidn2 (<< 2.3.8)
+Replaces: libidn2 (<< 2.3.8)
+Filename: pool/main/l/libidn2-dev/libidn2-dev_2.3.8_appletvos-arm64.deb
+Size: 223290
+MD5sum: 819bf15edabdeb43d3f601e3be8d2a49
+SHA1: d555226bdac717e9dea6b5688cee4cd9f13a5eb5
+SHA256: 1bf62785faa7c8eb6c24307710fa8012849a70478b98f29e6a73b0a8ec55aa7a
+Section: Development
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://www.gnu.org/software/libidn/#libidn2
+Description: Internationalized domain names (IDNA2008/TR46) development files
+
+Package: libintl-dev
+Version: 1.0
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 676
+Depends: libintl8 (= 1.0)
+Conflicts: gettext (<< 1.0)
+Replaces: gettext (<< 1.0)
+Filename: pool/main/l/libintl-dev/libintl-dev_1.0_appletvos-arm64.deb
+Size: 232868
+MD5sum: e9a53bc16201700d20d21403e9362026
+SHA1: 4c335e4168071413dee7203e2713ae8f63f15f8b
+SHA256: 0f4a61ccb450e5c5d5836d8c92b5388ae0343f58ea14b1b5413749b4aaa1627c
+Section: Development
+Homepage: http://www.gnu.org/software/gettext/
+Description: internationalization helper for strings - development files
+
+Package: libintl8
+Version: 1.0
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 240
+Depends: libiosexec1 (>= 1.3.1)
+Filename: pool/main/l/libintl8/libintl8_1.0_appletvos-arm64.deb
+Size: 76698
+MD5sum: 298c80650599db220e6f88485d288c07
+SHA1: 88c7f08685c660505bec96a967abaee66f5627df
+SHA256: e9ba98a82d0d267b8ee091cdc137e1cc07c933cd47d03ea6aa8ab5b7c888a5bc
+Section: System
+Homepage: http://www.gnu.org/software/gettext/
+Description: internationalization helper for strings
+Essental: yes
+
+Package: libiosexec-dev
+Version: 1.3.1
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 84
+Depends: libiosexec1 (= 1.3.1)
+Filename: pool/main/l/libiosexec-dev/libiosexec-dev_1.3.1_appletvos-arm64.deb
+Size: 30810
+MD5sum: 5e90d3eca0bf1f00ae67cb8cb8606b84
+SHA1: 92d5baa67ccbea280076086bdf156d603a29dcc6
+SHA256: a32a70b2cbe4b0924433fa3159fd928d7a79c62afac4eb2baa047430d9a6048f
+Section: Development
+Priority: optional
+Homepage: http://github.com/ProcursusTeam/libiosexec
+Description: development files for libiosexec
+
+Package: libiosexec1
+Version: 1.3.1
+Architecture: appletvos-arm64
+Essential: yes
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 76
+Filename: pool/main/l/libiosexec1/libiosexec1_1.3.1_appletvos-arm64.deb
+Size: 10402
+MD5sum: 9332f90a3a9964d3e32e78cd834508d0
+SHA1: 19983cbd56255104c43826852e23e318f2dce1d7
+SHA256: 860641e5ab23b72ae57b20662f8fb76bd0819dcc153673d518b8c377868bc6ed
+Section: Libraries
+Priority: required
+Homepage: http://github.com/ProcursusTeam/libiosexec
+Description: shim for execve w/ shell script support
+
+Package: libjq-dev
+Version: 1.6
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 584
+Depends: libjq1 (= 1.6)
+Filename: pool/main/l/libjq-dev/libjq-dev_1.6_appletvos-arm64.deb
+Size: 297886
+MD5sum: bfca8f4541c9268aa5ab942d8b8bfaeb
+SHA1: 467d32a789095174a337ed0a0699e256584d2cf0
+SHA256: 6516eea32a3208cf11f89b6e1e70108fa0956c37e6ccdbfbe3fcb6c82de9ce0c
+Section: Development
+Priority: optional
+Homepage: https://stedolan.github.io/jq/
+Description: a lightweight and flexible command-line JSON processor - development files
+
+Package: libjq1
+Version: 1.6
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 296
+Depends: libiosexec1 (>= 1.3.1), libonig5
+Filename: pool/main/l/libjq1/libjq1_1.6_appletvos-arm64.deb
+Size: 113050
+MD5sum: 9389b491a6c30731afbc5628570979bf
+SHA1: 3448d1fa5a1253a08362c15b665cac4cf87fda0a
+SHA256: 3513aead414beb27e8dab318992974596dfa28880516a1c4cb146214659f6adf
+Section: Development
+Priority: optional
+Homepage: https://stedolan.github.io/jq/
+Description: a lightweight and flexible command-line JSON processor - shared library
+
+Package: libksba-dev
+Version: 1.9.2
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 700
+Depends: libksba8 (= 1.9.2), libgpg-error-dev
+Filename: pool/main/l/libksba-dev/libksba-dev_1.9.2_appletvos-arm64.deb
+Size: 345912
+MD5sum: c8ad4fc993b9943571880058942bbc9c
+SHA1: 23bfbb82918fd182ba22deafe31dde0beeae255c
+SHA256: a48dee3a198f6a090f271ea8b7d726ec117e29cda5de1bc4ca5e4a5af59a79cc
+Section: Development
+Priority: optional
+Description: X.509 and CMS support library - development files
+ KSBA (pronounced Kasbah) is a library to make X.509 certificates as
+ well as the CMS easily accessible by other applications.  Both
+ specifications are building blocks of S/MIME and TLS.
+ .
+ KSBA provides these subsystems: ASN.1 Parser, BER Decoder, BER
+ Encoder, Certificate Handling and CMS Handling.
+ .
+ This package contains the development library files.
+
+Package: libksba8
+Version: 1.9.2
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 308
+Depends: libiosexec1 (>= 1.3.1), libgpg-error0
+Filename: pool/main/l/libksba8/libksba8_1.9.2_appletvos-arm64.deb
+Size: 122902
+MD5sum: 81f049972fccc0f6b06158f9cf586986
+SHA1: 84437b5d028b19cc1866ef5c773a07729ef3bbdf
+SHA256: b183f2e675035f1cb8f3c779c1460434fdff8d29a2e26b62ed033c0306424a29
+Section: Libraries
+Priority: optional
+Multi-Arch: foreign
+Description: X.509 and CMS support library
+ KSBA (pronounced Kasbah) is a library to make X.509 certificates as
+ well as the CMS easily accessible by other applications.  Both
+ specifications are building blocks of S/MIME and TLS.
+ .
+ KSBA provides these subsystems: ASN.1 Parser, BER Decoder, BER
+ Encoder, Certificate Handling and CMS Handling.
+ .
+ This package contains the runtime library files.
+
+Package: liblz4-1
+Version: 1.11.1
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 172
+Depends: libiosexec1 (>= 1.3.1)
+Conflicts: lz4 (<< 1.11.1)
+Filename: pool/main/l/liblz4-1/liblz4-1_1.11.1_appletvos-arm64.deb
+Size: 70166
+MD5sum: 8f61d59fae81123789ec1065b29bade7
+SHA1: fe816227c2d311d0290be4e4eb5dcd859f9db6c4
+SHA256: 72314cb874376206eefeb2bb291cecd7a0931673e19175fbb29a86095e0f46af
+Section: Libraries
+Priority: important
+Homepage: http://tukaani.org/lzma/
+Description: Fast LZ compression algorithm library - runtime
+
+Package: liblz4-dev
+Version: 1.11.1
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 404
+Depends: liblz4-1 (= 1.11.1)
+Conflicts: lz4 (<< 1.11.1)
+Filename: pool/main/l/liblz4-dev/liblz4-dev_1.11.1_appletvos-arm64.deb
+Size: 222202
+MD5sum: 875c8183c3544b01c20a71e14da79830
+SHA1: 2008ab136bd17fa609870a8fedcaf690cc62844e
+SHA256: 23c0a1f57ef03ac0c296543dd64adb77fe696a80af3f7907af7c6b82242ea292
+Section: Development
+Homepage: http://tukaani.org/lzma/
+Description: Fast LZ compression algorithm library - development files
+
+Package: liblzma-dev
+Version: 5.8.5
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 668
+Depends: liblzma5 (>= 5.8.5)
+Conflicts: xz (<<1:0), lzma (<<3:0)
+Replaces: xz, lzma
+Filename: pool/main/l/liblzma-dev/liblzma-dev_5.8.5_appletvos-arm64.deb
+Size: 237414
+MD5sum: 87c1ee844c4096bc5e38d854d095edf5
+SHA1: 7232bfb2eaeee4e04a2d7e64c44bd7086a92dc40
+SHA256: fbbcd3e50629dd379526d52e01240ffd5d6ad6a40bed9f48d90a6a95251cdfb8
+Section: Development
+Priority: standard
+Homepage: https://tukaani.org/xz/
+Description: XZ-format compression library - development files
+ XZ is the successor to the Lempel-Ziv/Markov-chain Algorithm
+ compression format, which provides memory-hungry but powerful
+ compression (often better than bzip2) and fast, easy decompression.
+ .
+ The native format of liblzma is XZ; it also supports raw (headerless)
+ streams and the older LZMA format used by lzma. (For 7-Zip's related
+ format, use the p7zip package instead.) This package provides the
+ development library needed to build programs using liblzma.
+
+Package: liblzma5
+Version: 5.8.5
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 248
+Depends: libiosexec1 (>= 1.3.1)
+Conflicts: xz (<<1:0), lzma (<<3:0)
+Replaces: xz, lzma
+Filename: pool/main/l/liblzma5/liblzma5_5.8.5_appletvos-arm64.deb
+Size: 136408
+MD5sum: f2bfeaf58393d4aaa31caf7d81e98d3c
+SHA1: 7f08e216f6c5f754e61cea4f2fce09d8425e6912
+SHA256: 67e46f6a91f8759482df6b10170172fae2491407a4214ac4547d8a0392d5e7f4
+Section: Libraries
+Priority: standard
+Homepage: https://tukaani.org/xz/
+Description: XZ-format compression library
+ XZ is the successor to the Lempel-Ziv/Markov-chain Algorithm
+ compression format, which provides memory-hungry but powerful
+ compression (often better than bzip2) and fast, easy decompression.
+ .
+ The native format of liblzma is XZ; it also supports raw (headerless)
+ streams and the older LZMA format used by lzma. (For 7-Zip's related
+ format, use the p7zip package instead.)
+
+Package: libmagic-dev
+Version: 5.48
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 408
+Depends: libmagic1 (= 5.48), liblzma-dev
+Conflicts: file (<< 5.48)
+Replaces: file (<< 5.48)
+Filename: pool/main/l/libmagic-dev/libmagic-dev_5.48_appletvos-arm64.deb
+Size: 212710
+MD5sum: 600e71ee7f0df73608fa1be80df15ef8
+SHA1: 5f7604d9d0111e0d347132aebd39ec760bb47f22
+SHA256: fbc2df63fbe5afca7420425d2717ea20ed79c8706ce5e9d90ec98b0ad86cb215
+Section: Development
+Priority: important
+Description: Recognize the type of data in a file using "magic" numbers - development
+ This library can be used to classify files according to magic number
+ tests.
+ .
+ This package contains the development files.
+
+Package: libmagic1
+Version: 5.48
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 10740
+Depends: libiosexec1 (>= 1.3.1), liblzma5 (>= 5.2.5)
+Conflicts: file (<< 5.48)
+Replaces: file (<< 5.48)
+Filename: pool/main/l/libmagic1/libmagic1_5.48_appletvos-arm64.deb
+Size: 488160
+MD5sum: 6b0587d49496cdc4df8465316a4d9455
+SHA1: e5259f7d2fec35b035e8c762efe18c7fdfdaf756
+SHA256: 6aac78b920072c53c3fc2f11aaa075926d3de29df5e8028c8d9f2f8f71996e28
+Section: Libraries
+Priority: important
+Description: Recognize the type of data in a file using "magic" numbers - library
+ This library can be used to classify files according to magic number
+ tests. It implements the core functionality of the file command.
+
+Package: libncurses-dev
+Version: 6.6
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 2784
+Depends: libncursesw6 (= 6.6)
+Conflicts: ncurses (<< 6.6)
+Replaces: ncurses (<< 6.6)
+Filename: pool/main/l/libncurses-dev/libncurses-dev_6.6_appletvos-arm64.deb
+Size: 1080426
+MD5sum: 1bdf04dc91a14170116b4090e4efeb77
+SHA1: 70c2aeaf2e3b9ec7769a2a424cb9a7dbfa4094ae
+SHA256: 4a79f17172c1093facaefecd2cd145fff482974f7f2acc5ba661fd934ae56724
+Section: Development
+Priority: optional
+Description: developer's libraries for ncurses
+
+Package: libncursesw6
+Version: 6.6
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 788
+Depends: libiosexec1 (>= 1.3.1), ncurses-term (= 6.6)
+Conflicts: ncurses (<< 6.6)
+Replaces: ncurses (<< 6.6)
+Provides: ncurses (= 6.6)
+Filename: pool/main/l/libncursesw6/libncursesw6_6.6_appletvos-arm64.deb
+Size: 402246
+MD5sum: ae78f6596e191085d4624d4cbadf7fe0
+SHA1: ba1a508f747998f802cc7e687106c922a18e6be1
+SHA256: d49f1bccf60770f43822155582b5bbd94667e7d05e62572774b722fc14195d7d
+Section: Libraries
+Priority: required
+Description: shared libraries for terminal handling (wide character support)
+
+Package: libnettle9
+Version: 4.0
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 368
+Depends: libiosexec1 (>= 1.3.1)
+Filename: pool/main/l/libnettle9/libnettle9_4.0_appletvos-arm64.deb
+Size: 192184
+MD5sum: 217714e84c8161167bdd8a410fe4bf25
+SHA1: d849f9d0c9dec34b8cc5a8805022daf087bb8a12
+SHA256: fdddf841aff871a3cdfa95e5fb5d499d37df645a4fb3c3067cf7f2cea8fa9e6a
+Section: Libraries
+Priority: optional
+Homepage: http://www.lysator.liu.se/~nisse/nettle/
+Description: low level cryptographic library (symmetric and one-way cryptos)
+
+Package: libnghttp2-14
+Version: 1.71.0
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 180
+Depends: libiosexec1 (>= 1.3.1)
+Filename: pool/main/l/libnghttp2-14/libnghttp2-14_1.71.0_appletvos-arm64.deb
+Size: 67212
+MD5sum: 5026978cd9abc45b4b51a9eb91201a93
+SHA1: 591004f41caac2b6ec61be840ed0d0300422e678
+SHA256: 7d7e6f7ff94b69d209b6cc1f4c3efca1b61872585363ef2bbfb7b5f4f170a035
+Section: Libraries
+Priority: standard
+Homepage: https://nghttp2.org/
+Description: library implementing HTTP/2 protocol (shared library)
+ This is an implementation of the Hypertext Transfer Protocol version
+ 2 in C. The framing layer of HTTP/2 is implemented as a reusable C
+ library.
+ .
+ This package installs a shared library.
+
+Package: libnghttp2-dev
+Version: 1.71.0
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 704
+Depends: libnghttp2-14 (= 1.71.0)
+Filename: pool/main/l/libnghttp2-dev/libnghttp2-dev_1.71.0_appletvos-arm64.deb
+Size: 247114
+MD5sum: f99402c0ad07c0a8bd9261ca5fca034c
+SHA1: fab7e3774330e9fb49e52b098729d8c790b5534f
+SHA256: 5e1d3d5ac481877e0785e26f10603e8bf8d66a95c0d26af1dd3cdb2a16464c43
+Section: Development
+Priority: standard
+Homepage: https://nghttp2.org/
+Description: library implementing HTTP/2 protocol (development files)
+ This is an implementation of the Hypertext Transfer Protocol version
+ 2 in C. The framing layer of HTTP/2 is implemented as a reusable C
+ library.
+ .
+ This package installs development files.
+
+Package: libnghttp3-9
+Version: 1.19.0
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 188
+Depends: libiosexec1 (>= 1.3.1)
+Filename: pool/main/l/libnghttp3-9/libnghttp3-9_1.19.0_appletvos-arm64.deb
+Size: 63782
+MD5sum: c6a5be39aad33e93a45f76cf159a35eb
+SHA1: 6031e1b20302cdf6a32666d3c34161d33377ae43
+SHA256: 612fc54c9ebdabf34f04e92e367afe0b844d549eea23edb921eabae33e310473
+Section: Libraries
+Priority: standard
+Homepage: https://nghttp2.org/nghttp3/
+Description: HTTP/3 library with QUIC and QPACK (library)
+ nghttp3 implements HTTP/3 functions in C. For now it supports several
+ HTTP actions like request, response and server push.
+
+Package: libnghttp3-dev
+Version: 1.19.0
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 580
+Depends: libnghttp3-9 (= 1.19.0)
+Filename: pool/main/l/libnghttp3-dev/libnghttp3-dev_1.19.0_appletvos-arm64.deb
+Size: 220120
+MD5sum: daf52432d5c7b67900074dbd039c4dc1
+SHA1: 82969510e63c24ca0c0cc904fce6f9c5429a38f3
+SHA256: b76bca9452f2ea754649527cec0ef6f0058311bfa8e1d50d053936d49884cd43
+Section: Development
+Priority: standard
+Homepage: https://nghttp2.org/nghttp3/
+Description: HTTP/3 library with QUIC and QPACK (development)
+ nghttp3 implements HTTP/3 functions in C. For now it supports several
+ HTTP actions like request, response and server push.
+ .
+ This package contains the development files.
+
+Package: libngtcp2-16
+Version: 1.25.0
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 324
+Depends: libiosexec1 (>= 1.3.1)
+Filename: pool/main/l/libngtcp2-16/libngtcp2-16_1.25.0_appletvos-arm64.deb
+Size: 125512
+MD5sum: acae459365094e9f7c172d00224284ca
+SHA1: dff18d326430ac7ddef9cc474b92d9895f9c0dca
+SHA256: c5f849241dda3295fb78e5163b179ee5e8ad82368ec3b84e26017201d05bc6bf
+Section: Libraries
+Priority: standard
+Homepage: https://nghttp2.org/ngtcp2/
+Description: implementation of QUIC protocol (library)
+ ngtcp2 project is an effort to implement QUIC protocol which is
+ now being discussed in IETF QUICWG for its standardization.
+ .
+ This package contains the shared library.
+
+Package: libngtcp2-crypto-gnutls-dev
+Version: 1.25.0
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 128
+Depends: libngtcp2-16 (= 1.25.0), libngtcp2-crypto-gnutls8 (= 1.25.0), libgnutls30-dev
+Filename: pool/main/l/libngtcp2-crypto-gnutls-dev/libngtcp2-crypto-gnutls-dev_1.25.0_appletvos-arm64.deb
+Size: 40562
+MD5sum: e3e08ddd7ddaae59999131971f2d5441
+SHA1: db37bf2c1b643722013b06fbcff74b97a83ce203
+SHA256: 1d2a9257c407137f2a5e9926e826c1508100985772d119e1ad4019b449443dd4
+Section: Development
+Priority: standard
+Homepage: https://nghttp2.org/ngtcp2/
+Description: implementation of QUIC protocol (development)
+ ngtcp2 project is an effort to implement QUIC protocol which is
+ now being discussed in IETF QUICWG for its standardization.
+ .
+ This package contains the development files for the GnuTLS backend.
+
+Package: libngtcp2-crypto-gnutls8
+Version: 1.25.0
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 76
+Depends: libiosexec1 (>= 1.3.1), libgnutls30 (>= 3.8.14)
+Filename: pool/main/l/libngtcp2-crypto-gnutls8/libngtcp2-crypto-gnutls8_1.25.0_appletvos-arm64.deb
+Size: 14986
+MD5sum: 8b6b2ee769d8a08a1b2acad43781cffe
+SHA1: d100fe590da4c4cd3664459223d62efc80fb3669
+SHA256: b9be13fb473edad67673e15c4a19ae057eab2c82f754aeec7f5b1a3719a78ee4
+Section: Libraries
+Priority: standard
+Homepage: https://nghttp2.org/ngtcp2/
+Description: implementation of QUIC protocol (library)
+ ngtcp2 project is an effort to implement QUIC protocol which is
+ now being discussed in IETF QUICWG for its standardization.
+ .
+ This package contains the shared library for the GnuTLS backend.
+
+Package: libngtcp2-crypto-ossl-dev
+Version: 1.25.0
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 104
+Depends: libngtcp2-crypto-ossl0 (= 1.25.0)
+Filename: pool/main/l/libngtcp2-crypto-ossl-dev/libngtcp2-crypto-ossl-dev_1.25.0_appletvos-arm64.deb
+Size: 39918
+MD5sum: 45686141fc98dfa977a1ff6c37a6b1d0
+SHA1: 0542f4902912bd6c8b426680e1655dc676b944ba
+SHA256: 6eef8056b4befcf3e66d375d59cf67603a1b96d70ad12a54bcd3381b0054ad53
+Section: Development
+Priority: optional
+Homepage: https://github.com/ngtcp2/ngtcp2
+Description: development files for crypto helper library (OpenSSL)
+ ngtcp2 project is an implementation of QUIC protocol,
+ standardized in RFC 9000.
+ .
+ QUIC is a transport protocol that multiplexes stream of
+ data over UDP, providing low-latency, secure and reliable
+ connections.
+ .
+ This package contains the development files.
+ .
+ TLS support is provided by OpenSSL.
+
+Package: libngtcp2-crypto-ossl0
+Version: 1.25.0
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 92
+Depends: libiosexec1 (>= 1.3.1), libngtcp2-16 (>= 1.25.0), libssl4 (>= 4.0.1)
+Filename: pool/main/l/libngtcp2-crypto-ossl0/libngtcp2-crypto-ossl0_1.25.0_appletvos-arm64.deb
+Size: 17268
+MD5sum: 95dc71c6d1057ae077ebefa693994ad2
+SHA1: 33a089203a3293881c66874859672350526222ab
+SHA256: 652e2a7683e3ecf43c7a929261e02d5c471c45e63d2b3fcc3527e2c231ddb04c
+Section: Libraries
+Priority: optional
+Homepage: https://github.com/ngtcp2/ngtcp2
+Description: crypto helper library for with OpenSSL backend
+ ngtcp2 project is an implementation of QUIC protocol,
+ standardized in RFC 9000.
+ .
+ QUIC is a transport protocol that multiplexes stream of
+ data over UDP, providing low-latency, secure and reliable
+ connections.
+ .
+ This package contains the shared library.
+ .
+ TLS support is provided by OpenSSL.
+
+Package: libngtcp2-dev
+Version: 1.25.0
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 1120
+Depends: libngtcp2-16 (= 1.25.0)
+Filename: pool/main/l/libngtcp2-dev/libngtcp2-dev_1.25.0_appletvos-arm64.deb
+Size: 468304
+MD5sum: 39fc6cdfb5279e8012b973b3754f9411
+SHA1: f8407d3518002426e98d640dd824befd12630ae1
+SHA256: 7e33dee6ef4fdef1c8dfa6d97dd122bc2385893943c5e02a2af4dc249b9c9de9
+Section: Development
+Priority: standard
+Homepage: https://nghttp2.org/ngtcp2/
+Description: implementation of QUIC protocol (development)
+ ngtcp2 project is an effort to implement QUIC protocol which is
+ now being discussed in IETF QUICWG for its standardization.
+ .
+ This package contains the development files.
+
+Package: libnpth0
+Version: 1.8
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 84
+Depends: libiosexec1 (>= 1.3.1)
+Conflicts: gnupth, npth (<< 1.8)
+Replaces: npth (<< 1.8)
+Provides: npth (= 1.8)
+Filename: pool/main/l/libnpth0/libnpth0_1.8_appletvos-arm64.deb
+Size: 9196
+MD5sum: fcb0e22c5f56dd8a6a12008d52da4745
+SHA1: 6d2377d778e12b2f54836e91a6c3c077e40c3621
+SHA256: 4a2439d27aa7a01137bcece1cf21e0449e349a054e0260ad113602a2b0f1ed48
+Section: Libraries
+Priority: optional
+Multi-Arch: foreign
+Description: replacement for GNU Pth using system threads
+
+Package: libnpth0-dev
+Version: 1.8
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 68
+Depends: libnpth0 (= 1.8)
+Conflicts: npth (<< 1.8)
+Replaces: npth (<< 1.8)
+Filename: pool/main/l/libnpth0-dev/libnpth0-dev_1.8_appletvos-arm64.deb
+Size: 24368
+MD5sum: c8444836f1d316c46b7ef98d61348a66
+SHA1: 852416c11029b54e18a8def55e2860f227216f21
+SHA256: 46ffcaa81da3993c71d77609a2732408aed104adc409cf04ae5aa1afd3866ff4
+Section: Development
+Priority: optional
+Multi-Arch: foreign
+Description: headers for libnpth0
+
+Package: libonig-dev
+Version: 6.9.6
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 956
+Depends: libonig5 (= 6.9.6)
+Filename: pool/main/l/libonig-dev/libonig-dev_6.9.6_appletvos-arm64.deb
+Size: 460856
+MD5sum: 166cc21608e81f474bab2b6e2bc28d49
+SHA1: 53e9dbc7435773ad171eaaddf7f87ed10b760745
+SHA256: 4d786a05fa57f759bcd90037c6bb0c300564a2171d7c081a8bcb5d0ea306a711
+Section: Development
+Priority: optional
+Description: regular expression library - development files
+
+Package: libonig5
+Version: 6.9.6
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 544
+Depends: libiosexec1 (>= 1.3.1)
+Filename: pool/main/l/libonig5/libonig5_6.9.6_appletvos-arm64.deb
+Size: 171148
+MD5sum: 59c50d34ee4a84faa86ac49269f44d72
+SHA1: d074a7d5e27ed73f67c7dc0727584ac4f362e0f8
+SHA256: dab7b7d685a3e31b1325689f1b861fa3af87b99cc89b052cb8cd05b8866dc61f
+Section: Development
+Priority: optional
+Description: regular expression library
+
+Package: libp11-kit-dev
+Version: 0.26.4
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 760
+Depends: libp11-kit0 (>= 0.26.4), libintl-dev, libffi-dev
+Conflicts: p11-kit (<< 0.26.4)
+Filename: pool/main/l/libp11-kit-dev/libp11-kit-dev_0.26.4_appletvos-arm64.deb
+Size: 107388
+MD5sum: b1fe53540fc8beed5772a202de380957
+SHA1: 40e07b1dee43f792039afd7e4a9ac519b0a69b5f
+SHA256: 563da8a9b4ce742b5b13dd2fa427c34bdf439553d041bee6a9003d8a06c6b3cc
+Section: Development
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://p11-glue.github.io/p11-glue/p11-kit.html
+Description: library for loading and coordinating access to PKCS#11 modules - development
+ The p11-kit library provides a way to load and enumerate Public-Key
+ Cryptography Standard #11 modules, along with a standard configuration
+ setup for installing PKCS#11 modules so that they're discoverable. It
+ also solves problems with coordinating the use of PKCS#11 by different
+ components or libraries living in the same process.
+ .
+ This package contains the documentation and development headers required
+ to build applications using the p11-kit library.
+
+Package: libp11-kit0
+Version: 0.26.4
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 1276
+Depends: libiosexec1 (>= 1.3.1), libintl8, libffi8, ca-certificates
+Conflicts: p11-kit (<< 0.26.4)
+Replaces: p11-kit (<< 0.26.4)
+Filename: pool/main/l/libp11-kit0/libp11-kit0_0.26.4_appletvos-arm64.deb
+Size: 214756
+MD5sum: f108ebbeba8382c1e710b10ac8340bb3
+SHA1: f581c51ac7d28008d424af2cf25ccb3d17f69a9d
+SHA256: 1f302bd146268677ff59e449b187c20b82cbc528f7e3c8bc65b3d6920a988d82
+Section: Libraries
+Priority: standard
+Multi-Arch: foreign
+Homepage: https://p11-glue.github.io/p11-glue/p11-kit.html
+Description: library for loading and coordinating access to PKCS#11 modules - runtime
+ The p11-kit library provides a way to load and enumerate Public-Key
+ Cryptography Standard #11 modules, along with a standard configuration
+ setup for installing PKCS#11 modules so that they're discoverable. It
+ also solves problems with coordinating the use of PKCS#11 by different
+ components or libraries living in the same process.
+ .
+ This package contains the shared library required for applications loading
+ and accessing PKCS#11 modules.
+
+Package: libpcre2-16-0
+Version: 10.47
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 556
+Depends: libiosexec1 (>= 1.3.1)
+Conflicts: pcre2 (<<1:0), libpcre2 (<< 10.47)
+Filename: pool/main/l/libpcre2-16-0/libpcre2-16-0_10.47_appletvos-arm64.deb
+Size: 233712
+MD5sum: a92d0a9875ba677fa0413a4e6386cf85
+SHA1: 37185e5870aad008a255ac625dffbb153929dfb4
+SHA256: 7c7652e6ef87cbf5483425fbd8f5c30777187780625b187c4464456f222ab56a
+Section: Libraries
+Priority: standard
+Multi-Arch: foreign
+Description: New Perl Compatible Regular Expression Library - 16 bit runtime files
+ This is PCRE2, the new implementation of PCRE, a library of functions
+ to support regular expressions whose syntax and semantics are as
+ close as possible to those of the Perl 5 language. New projects
+ should use this library in preference to the older library.
+ .
+ This package contains the 16 bit runtime library.
+
+Package: libpcre2-32-0
+Version: 10.47
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 540
+Depends: libiosexec1 (>= 1.3.1)
+Conflicts: pcre2 (<<1:0), libpcre2 (<< 10.47)
+Filename: pool/main/l/libpcre2-32-0/libpcre2-32-0_10.47_appletvos-arm64.deb
+Size: 223230
+MD5sum: 95c0f6c06a19f39288a48776bf4dd2ce
+SHA1: 08bff7c6387736d5a68314e97d03490d0bdc4e2d
+SHA256: 2a40939d634e2ad82046ec60e523de1cec0d50127683aac78b4eecea0b3d36fe
+Section: Libraries
+Priority: standard
+Multi-Arch: foreign
+Description: New Perl Compatible Regular Expression Library - 32 bit runtime files
+ This is PCRE2, the new implementation of PCRE, a library of functions
+ to support regular expressions whose syntax and semantics are as
+ close as possible to those of the Perl 5 language. New projects
+ should use this library in preference to the older library.
+ .
+ This package contains the 32 bit runtime library.
+
+Package: libpcre2-8-0
+Version: 10.47
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 588
+Depends: libiosexec1 (>= 1.3.1)
+Conflicts: pcre2 (<< 1:0), libpcre2 (<< 1:0)
+Replaces: pcre2, libpcre2
+Provides: pcre2 (= 1:0), libpcre2 (= 10.47)
+Filename: pool/main/l/libpcre2-8-0/libpcre2-8-0_10.47_appletvos-arm64.deb
+Size: 247362
+MD5sum: 93e8e6d5115bfff2c957f8315bc686a3
+SHA1: 991bb8f70e13c04565a7165b285ed3d5d39dadbe
+SHA256: d068d46a2658bcbbb1166a2a84455c40d457c8a1930360555b7464eebb3b9330
+Section: Libraries
+Priority: standard
+Multi-Arch: foreign
+Description: New Perl Compatible Regular Expression Library- 8 bit runtime files
+ This is PCRE2, the new implementation of PCRE, a library of functions
+ to support regular expressions whose syntax and semantics are as
+ close as possible to those of the Perl 5 language. New projects
+ should use this library in preference to the older library.
+ .
+ This package contains the 8 bit runtime library.
+
+Package: libpcre2-dev
+Version: 10.47
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 3404
+Conflicts: pcre2 (<<1:0), libpcre2 (<< 10.47)
+Filename: pool/main/l/libpcre2-dev/libpcre2-dev_10.47_appletvos-arm64.deb
+Size: 1964868
+MD5sum: 6a9d97750402b7d67b173c2ec44b4d4c
+SHA1: 83c79eff772054e672c01042ef730dd0a60d40cf
+SHA256: 56df8e80ee31cd81f0f4b8c91eb8d96f0d95e42b6c33765444a15fd202009152
+Section: Development
+Priority: standard
+Multi-Arch: foreign
+Description: New Perl Compatible Regular Expression Library - development files
+ This is PCRE2, the new implementation of PCRE, a library of functions
+ to support regular expressions whose syntax and semantics are as
+ close as possible to those of the Perl 5 language. New projects
+ should use this library in preference to the older library.
+ .
+ This package contains the development files, including headers,
+ static libraries, and documentation.
+
+Package: libpcre2-posix3
+Version: 10.47
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 100
+Depends: libiosexec1 (>= 1.3.1), libpcre2-8-0 (>= 10.47)
+Conflicts: pcre2 (<< 1:0), libpcre2 (<< 10.47)
+Filename: pool/main/l/libpcre2-posix3/libpcre2-posix3_10.47_appletvos-arm64.deb
+Size: 28568
+MD5sum: e1b9cfd5e8472aa7a6d9f49ccb045800
+SHA1: 43c363987b4d15160e9115ec5ec66a53b1797878
+SHA256: 75471226ba9fe04f78fea8f57f5498f6526b9fd8b31a6341e5587ae4aef9e157
+Section: Libraries
+Priority: standard
+Multi-Arch: foreign
+Description: New Perl Compatible Regular Expression Library - posix-compatible runtime files
+ This is PCRE2, the new implementation of PCRE, a library of functions
+ to support regular expressions whose syntax and semantics are as
+ close as possible to those of the Perl 5 language. New projects
+ should use this library in preference to the older library.
+ .
+ This package contains the runtime library for the posix-compatible API.
+
+Package: libpopt-dev
+Version: 1.18
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 148
+Depends: libpopt0
+Filename: pool/main/l/libpopt-dev/libpopt-dev_1.18_appletvos-arm64.deb
+Size: 74970
+MD5sum: fccc86828fca3d726558a2ac27c4ce30
+SHA1: 068534899bcb718d1c76b33cd119402f436bf503
+SHA256: 5cf0a8bfc98372ffd5e667c3b3b13de1cac4a3e9e15c6f2641937eb9a78c63f6
+Section: Development
+Description: lib for parsing cmdline parameters - development files
+ Popt was heavily influenced by the getopt() and getopt_long() functions,
+ but it allows more powerful argument expansion. It can parse arbitrary
+ argv[] style arrays and automatically set variables based on command
+ line arguments. It also allows command line arguments to be aliased via
+ configuration files and includes utility functions for parsing arbitrary
+ strings into argv[] arrays using shell-like rules.
+ .
+ This package contains the popt static library and header file.
+
+Package: libpopt0
+Version: 1.18
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 224
+Depends: libiosexec1 (>= 1.3.1)
+Filename: pool/main/l/libpopt0/libpopt0_1.18_appletvos-arm64.deb
+Size: 40816
+MD5sum: a46b607872b181b9d5abc02e0ba32432
+SHA1: 577d23872d65187ee6318e013eda545b2ae1350a
+SHA256: e9a16b926fd270518e7c75b2245fc0245b4947636ca27ad54c6150013d4dad99
+Section: Libraries
+Description: lib for parsing cmdline parameters
+ Popt was heavily influenced by the getopt() and getopt_long() functions,
+ but it allows more powerful argument expansion. It can parse arbitrary
+ argv[] style arrays and automatically set variables based on command
+ line arguments. It also allows command line arguments to be aliased via
+ configuration files and includes utility functions for parsing arbitrary
+ strings into argv[] arrays using shell-like rules.
+ .
+ This package contains the runtime library.
+
+Package: libpsl-dev
+Version: 0.23.3
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 112
+Depends: libpsl5 (= 0.23.3)
+Filename: pool/main/l/libpsl-dev/libpsl-dev_0.23.3_appletvos-arm64.deb
+Size: 80914
+MD5sum: 5f454ed402f71e089863cd23d2dee913
+SHA1: e91102c787bc1bc224eee0cc2854701e5f2151f8
+SHA256: c169e1c3bc336450261de4507013b2ad40cf116bb8dc004bfa9fc1254e9a3b6c
+Section: Development
+Priority: optional
+Homepage: https://rockdaboot.github.io/libpsl
+Description: Headers and development files for the C Public Suffix Library
+ libpsl allows checking domains against the Public Suffix List.
+ It can be used to avoid privacy-leaking 'super-cookies',
+ 'super domain' certificates, for domain highlighting purposes
+ sorting domain lists by site and more.
+ .
+ Please see https://publicsuffix.org for more detailed information.
+ .
+ This package contains the headers and development files.
+
+Package: libpsl5
+Version: 0.23.3
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 116
+Depends: libiosexec1 (>= 1.3.1), libidn2-0, libunistring5
+Filename: pool/main/l/libpsl5/libpsl5_0.23.3_appletvos-arm64.deb
+Size: 66060
+MD5sum: 7c67f6fe377424b4916cab0eafe95c9b
+SHA1: fd184449f6dc165144f341886a4a6b68742fa469
+SHA256: dc846cb463974cbd07d427703c7500f06485170ef16bd5945b4aef2dbac14ca5
+Section: Libraries
+Priority: optional
+Homepage: https://rockdaboot.github.io/libpsl
+Description: C library for the Public Suffix List
+ libpsl allows checking domains against the Public Suffix List.
+ It can be used to avoid privacy-leaking 'super-cookies',
+ 'super domain' certificates, for domain highlighting purposes
+ sorting domain lists by site and more.
+ .
+ Please see https://publicsuffix.org for more detailed information.
+ .
+ This package contains runtime libraries.
+
+Package: libreadline-dev
+Version: 8.3.0-1
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 772
+Depends: libreadline8 (= 8.3.0-1), libncursesw6
+Conflicts: readline (<< 8.3.0-1)
+Replaces: readline (<< 8.3.0-1)
+Filename: pool/main/l/libreadline-dev/libreadline-dev_8.3.0-1_appletvos-arm64.deb
+Size: 343878
+MD5sum: 315aa1ff50b7e50b81c8def8c56a5b7f
+SHA1: 0ecc0b00b9577eb2ca33acae746e8bb91ccde8bb
+SHA256: 3108ab7e86c7b7fe619f71fda7acbf0fd19797e5f99401a4c10e1e75796753da
+Section: Development
+Priority: optional
+Description: GNU readline and history libraries, development files
+
+Package: libreadline8
+Version: 8.3.0-1
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 436
+Depends: libiosexec1 (>= 1.3.1), libncursesw6
+Conflicts: readline (<< 8.3.0-1)
+Replaces: readline (<< 8.3.0-1)
+Provides: readline (= 8.3.0-1)
+Filename: pool/main/l/libreadline8/libreadline8_8.3.0-1_appletvos-arm64.deb
+Size: 161824
+MD5sum: 69f33f74f64ee028637cbe761272635b
+SHA1: 7b8f714f29d505d8f70e2c67d21f75f218428e9d
+SHA256: e8b5eae28add21634fb8b553dca5392628a4a6a12e11ecbaa542f4cbc2b9259a
+Section: Libraries
+Priority: required
+Description: GNU readline and history libraries, run-time libraries
+
+Package: librtmp-dev
+Version: 2.6-1
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 280
+Depends: libgnutls30-dev, nettle-dev, libgmp-dev, librtmp1 (= 2.6-1)
+Filename: pool/main/l/librtmp-dev/librtmp-dev_2.6-1_appletvos-arm64.deb
+Size: 154434
+MD5sum: 8dbede73d8cd9e391dbaf3965bb61b69
+SHA1: adcb93a1be28186e595505bba49a77de9d5efdae
+SHA256: a4403b1586ca5dd35fd5de070d067fd3353f092bf69f8c812971d5e954c137b9
+Section: Development
+Priority: standard
+Description: toolkit for RTMP streams (development files)
+ A small dumper for media content streamed over the RTMP protocol (like BBC's
+ iPlayer high quality streams). Supplying an RTMP URL will result in a dumped
+ flv file, which can be played/transcoded with standard tools.
+ .
+ This package contains the development libraries, header files needed by
+ programs that want to compile with librtmp.
+
+Package: librtmp1
+Version: 2.6-1
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 200
+Depends: libiosexec1 (>= 1.3.1), libgnutls30, libhogweed7, libnettle9, libgmp10
+Filename: pool/main/l/librtmp1/librtmp1_2.6-1_appletvos-arm64.deb
+Size: 75126
+MD5sum: 19b22a0d03dfd56fe25ea74cfb7bf071
+SHA1: 23c4344fdaf482d6cc6498290b9c418e1106a208
+SHA256: 61431a636b1c67e5b868198ba7a5a2d7d86e488f9474b9a9f14b4c9fb428f967
+Section: Libraries
+Priority: standard
+Description: toolkit for RTMP streams (shared library)
+ A small dumper for media content streamed over the RTMP protocol (like BBC's
+ iPlayer high quality streams). Supplying an RTMP URL will result in a dumped
+ flv file, which can be played/transcoded with standard tools.
+ .
+ This package contains the shared libraries, header files needed by
+ programs that want to use librtmp.
+
+Package: libsodium-dev
+Version: 1.0.18
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 1040
+Depends: libsodium23 (= 1.0.18)
+Filename: pool/main/l/libsodium-dev/libsodium-dev_1.0.18_appletvos-arm64.deb
+Size: 260122
+MD5sum: 2a8c4ef4269ae16e333f71620aaa5855
+SHA1: 4a1e23a087fe0bc1ca35cc2d664c3ae58dc69c1c
+SHA256: 1b9c4a3959f00ffc2a2a4b7aaaa83982bdb8b784d7b79c3874301b3f44c174e4
+Section: Development
+Homepage: https://doc.libsodium.org/
+Description: Network communication, cryptography and signaturing library - headers
+ NaCl (pronounced "salt") is a new easy-to-use high-speed software library for
+ network communication, encryption, decryption, signatures, etc.
+ .
+ NaCl's goal is to provide all of the core operations needed to build
+ higher-level cryptographic tools.
+ .
+ Sodium is a portable, cross-compilable, installable, packageable fork of NaCl,
+ with a compatible API.
+ .
+ This package provides development headers needed for applications that use
+ libsodium.
+
+Package: libsodium23
+Version: 1.0.18
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 256
+Depends: libiosexec1 (>= 1.3.1)
+Filename: pool/main/l/libsodium23/libsodium23_1.0.18_appletvos-arm64.deb
+Size: 108822
+MD5sum: 186617f69ccca89d20516e49cfbdec1e
+SHA1: 77b4fde8d39a1d0e58379008356476f3e38be202
+SHA256: 363cb85cc1ed0b4c268705f3c22980f011d939e0fe55290a60a9a7b20ab3d1ed
+Section: Libraries
+Homepage: https://doc.libsodium.org/
+Description: Network communication, cryptography and signaturing library
+ NaCl (pronounced "salt") is a new easy-to-use high-speed software library for
+ network communication, encryption, decryption, signatures, etc.
+ .
+ NaCl's goal is to provide all of the core operations needed to build
+ higher-level cryptographic tools.
+ .
+ Sodium is a portable, cross-compilable, installable, packageable fork of NaCl,
+ with a compatible API.
+
+Package: libsqlite3-1
+Version: 3.55.0
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 1176
+Depends: libiosexec1 (>= 1.3.1)
+Filename: pool/main/l/libsqlite3-1/libsqlite3-1_3.55.0_appletvos-arm64.deb
+Size: 666436
+MD5sum: c6ef9605ccd0c827b16c4057f9996e68
+SHA1: 8f4032587052590ef91a81ae143f5f146d6009c6
+SHA256: d6e7c85d49d12d9513f386469413cc267277869a3b0b43122cd07466cbb92448
+Section: Libraries
+Priority: standard
+Homepage: https://www.sqlite.org/
+Description: SQLite 3 shared library
+
+Package: libsqlite3-dev
+Version: 3.55.0
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 3220
+Depends: libsqlite3-1 (= 3.55.0)
+Filename: pool/main/l/libsqlite3-dev/libsqlite3-dev_3.55.0_appletvos-arm64.deb
+Size: 1914784
+MD5sum: ff5add449f79b96ad8c5935547384f54
+SHA1: 86735776612ce7c35a7af160c59f4d030d9c2bec
+SHA256: f968218f4590cb7cd889f29d398b3dec8988d949b3509869b494c15c02326b86
+Section: Development
+Priority: standard
+Homepage: https://www.sqlite.org/
+Description: SQLite 3 development files
+
+Package: libssh2-1
+Version: 1.11.0
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 364
+Depends: libiosexec1 (>= 1.3.1), libssl4
+Conflicts: libssh2 (<< 1.11.0)
+Replaces: libssh2 (<< 1.11.0)
+Provides: libssh2 (= 1.11.0)
+Filename: pool/main/l/libssh2-1/libssh2-1_1.11.0_appletvos-arm64.deb
+Size: 191664
+MD5sum: 650b2a944685c53a6ab72a9f35cbfef0
+SHA1: 3db0df4a03405439f20a5e0ed5b55a06e0d23369
+SHA256: 5a8c17c0065f4748f35c8b3964fe5fd561bfd9a7bf687781a0cc9d1266a92c91
+Section: Libraries
+Priority: optional
+Homepage: https://www.libssh2.org/
+Description: SSH2 client-side library
+
+Package: libssh2-dev
+Version: 1.11.0
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 1536
+Depends: libssh2-1 (>= 1.11.0)
+Conflicts: libssh2 (<< 1.11.0)
+Filename: pool/main/l/libssh2-dev/libssh2-dev_1.11.0_appletvos-arm64.deb
+Size: 551316
+MD5sum: 368ba8ef14191e269e8b853c049ee845
+SHA1: 3541ab978ec12f2dd8f858e5af119b3f186ef063
+SHA256: 08e35a1c32e63569e9dea38a5a3b53572805d79c8a718ed08e048a110069aad8
+Section: Development
+Priority: optional
+Homepage: https://www.libssh2.org/
+Description: SSH2 client-side library (development headers)
+
+Package: libssl-dev
+Version: 4.0.4
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 17960
+Depends: libssl4 (= 4.0.4)
+Filename: pool/main/l/libssl-dev/libssl-dev_4.0.4_appletvos-arm64.deb
+Size: 7215700
+MD5sum: 4a9f083fb7ce7a25fd4c7c145c79334f
+SHA1: 20496b1c607bfc8a3e5e47b9201a7d2d1f923fd7
+SHA256: 98860dfccabadf555a9d7f5fc6c9b54fe6b66b10fc4fe2901cdfc5b35a8909f2
+Section: Development
+Priority: standard
+Description: Secure Sockets Layer toolkit - development files
+ This package is part of the OpenSSL project's implementation of the SSL
+ and TLS cryptographic protocols for secure communication over the
+ Internet.
+ .
+ It contains development libraries, header files, and manpages for libssl
+ and libcrypto.
+
+Package: libssl-doc
+Version: 4.0.4
+Architecture: all
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 4248
+Filename: pool/main/l/libssl-doc/libssl-doc_4.0.4_all.deb
+Size: 2721882
+MD5sum: 531aebc0414947c10d0b0c71e8600792
+SHA1: c2a743382d07923601eaa6f59817981031564f31
+SHA256: 06ebc806bbf13c52241a522d97de413a476d75723a99bc58daf85a31a400c85b
+Section: Documentation
+Description: Secure Sockets Layer toolkit - development documentation
+ This package is part of the OpenSSL project's implementation of the SSL
+ and TLS cryptographic protocols for secure communication over the
+ Internet.
+ .
+ It contains manpages and demo files for libssl and libcrypto.
+
+Package: libssl4
+Version: 4.0.4
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 5600
+Depends: libiosexec1 (>= 1.3.1), ca-certificates
+Filename: pool/main/l/libssl4/libssl4_4.0.4_appletvos-arm64.deb
+Size: 2698366
+MD5sum: dd9dd8de02cdafdd81e0351b3900b640
+SHA1: 4a724540929f9af7de213b775b85506259c40e38
+SHA256: e779ee733b40c1196398da588f24f5272895d46d1166e5a8027313a9e6887c16
+Section: Libraries
+Priority: standard
+Description: Secure Sockets Layer toolkit - shared libraries
+ This package is part of the OpenSSL project's implementation of the SSL
+ and TLS cryptographic protocols for secure communication over the
+ Internet.
+ .
+ It provides the libssl and libcrypto shared libraries.
+
+Package: libtasn1-6
+Version: 4.21.0
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 164
+Depends: libiosexec1 (>= 1.3.1)
+Conflicts: libtasn1 (<< 1:0)
+Replaces: libtasn1 (<< 1:0)
+Provides: libtasn1 (= 4.21.0)
+Filename: pool/main/l/libtasn1-6/libtasn1-6_4.21.0_appletvos-arm64.deb
+Size: 58052
+MD5sum: 8413f0de99621545de80993ce3cb6082
+SHA1: cb78d702443bc0d3d1355ba24285bb7422ab0d2c
+SHA256: 4320cbcf9d74115e6fe9c9d7b27b538ae141f89bb74f9c0bb4324cc293e4f4a4
+Section: Libraries
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://www.gnu.org/software/libtasn1
+Description: Manage ASN.1 structures (runtime)
+ Manage ASN1 (Abstract Syntax Notation One) structures.
+ The main features of this library are:
+   * on-line ASN1 structure management that doesn't require any C code
+     file generation.
+   * off-line ASN1 structure management with C code file generation
+     containing an array.
+   * DER (Distinguish Encoding Rules) encoding
+   * no limits for INTEGER and ENUMERATED values
+ .
+ This package contains runtime libraries.
+
+Package: libtasn1-6-dev
+Version: 4.21.0
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 428
+Depends: libtasn1-6 (>= 4.21.0)
+Conflicts: libtasn1 (<< 4.21.0)
+Filename: pool/main/l/libtasn1-6-dev/libtasn1-6-dev_4.21.0_appletvos-arm64.deb
+Size: 165296
+MD5sum: 9cb882595c8ff8b23e1e734028c5544e
+SHA1: b0bccc08d701c63a1524479ba71fd1eb9c8a5a2b
+SHA256: 568026ebb47d992a8da800dd2559e93dcfd4895f5107b8f77490db65d14a12a9
+Section: Development
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://www.gnu.org/software/libtasn1
+Description: Manage ASN.1 structures (development)
+ Manage ASN1 (Abstract Syntax Notation One) structures.
+ The main features of this library are:
+   * on-line ASN1 structure management that doesn't require any C code
+     file generation.
+   * off-line ASN1 structure management with C code file generation
+     containing an array.
+   * DER (Distinguish Encoding Rules) encoding
+   * no limits for INTEGER and ENUMERATED values
+ .
+ This package contains header files and libraries for static linking.
+
+Package: libtasn1-bin
+Version: 4.21.0
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 356
+Depends: libiosexec1 (>= 1.3.1), libtasn1-6 (>= 4.21.0)
+Conflicts: libtasn1 (<< 4.21.0)
+Filename: pool/main/l/libtasn1-bin/libtasn1-bin_4.21.0_appletvos-arm64.deb
+Size: 49402
+MD5sum: 515208433ea761a473038320cf425f3f
+SHA1: 3bd03d6d1a2846ecb7ef90251be7394b2b879027
+SHA256: ed799a46ddabbace678ef42af5f50f74d740a673fcb07e8a05a58859053e2aa0
+Section: Security
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://www.gnu.org/software/libtasn1
+Description: Manage ASN.1 structures (binaries)
+ Manage ASN1 (Abstract Syntax Notation One) structures.
+ The main features of this library are:
+   * on-line ASN1 structure management that doesn't require any C code
+     file generation.
+   * off-line ASN1 structure management with C code file generation
+     containing an array.
+   * DER (Distinguish Encoding Rules) encoding
+   * no limits for INTEGER and ENUMERATED values
+ .
+ This package contains programs to encode, decode and parse asn1 data
+ structures.
+
+Package: libtextstyle-dev
+Version: 1.0
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 2204
+Depends: libtextstyle0v5 (= 1.0)
+Filename: pool/main/l/libtextstyle-dev/libtextstyle-dev_1.0_appletvos-arm64.deb
+Size: 881148
+MD5sum: 3b73c267b951ce22d3fb76c1daf00a14
+SHA1: d842bb0b87cd45f8149bbf4eb5412d62bae89426
+SHA256: 813242d49dc7af66f2fec08da0ea876a29b77d4cfdb4d65b0c17e3a5f22b57b5
+Section: Development
+Homepage: http://www.gnu.org/software/gettext/
+Description: internationalization helper for strings - development files
+
+Package: libtextstyle0v5
+Version: 1.0
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 316
+Depends: libiosexec1 (>= 1.3.1), libncursesw6
+Filename: pool/main/l/libtextstyle0v5/libtextstyle0v5_1.0_appletvos-arm64.deb
+Size: 138952
+MD5sum: 7423deb0389e28555e20c647807b1c7a
+SHA1: da481604ff4d87d1849fce6ad7cb8a555a1649ec
+SHA256: e5217fea2eb8e4cd539cf1b6587615cfd08df8e354396e4989bc42bdc931a68a
+Section: Libraries
+Homepage: http://www.gnu.org/software/gettext/
+Description: internationalization helper for strings
+
+Package: libunistring-dev
+Version: 1.4.2
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 4684
+Depends: libunistring5 (>= 1.4.2)
+Conflicts: libunistring (<< 1.4.2)
+Replaces: libunistring (<< 1.4.2)
+Filename: pool/main/l/libunistring-dev/libunistring-dev_1.4.2_appletvos-arm64.deb
+Size: 1415304
+MD5sum: 5de97c332018fd5e8c4224617cea4719
+SHA1: d05669eac1c74f68bebbb2cf229d316b3c2e8905
+SHA256: 52ac9b590e7c4179c7e8f579b5203c4ea8bc380f68742991d52ec7a6c2e8acc1
+Section: Development
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://www.gnu.org/software/libunistring/
+Description: Unicode string library for C - development files
+
+Package: libunistring5
+Version: 1.4.2
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 2020
+Depends: libiosexec1 (>= 1.3.1)
+Filename: pool/main/l/libunistring5/libunistring5_1.4.2_appletvos-arm64.deb
+Size: 755774
+MD5sum: f4ddd582eec1c371477911b4af89698d
+SHA1: ba7a698fc2ca2d63981d9e77d70582cec1c24925
+SHA256: e88a743fa3d59ed7e3e221705cb8d0941f9333bd493631ce7527459af686072d
+Section: Libraries
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://www.gnu.org/software/libunistring/
+Description: Unicode string library for C
+
+Package: libusb-1.0-0
+Version: 1.0.30
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 188
+Depends: libiosexec1 (>= 1.3.1)
+Filename: pool/main/l/libusb-1.0-0/libusb-1.0-0_1.0.30_appletvos-arm64.deb
+Size: 60660
+MD5sum: 81e34cd098c02237b1f24554ec8ae0e2
+SHA1: 2f4ebc8ea7e2d74043985247758d7b86ba648b3c
+SHA256: fb9838d94c76e384b673aad2048166c0dcabb290816fefecfb34b8364b5ce3aa
+Section: Development
+Description: userspace USB programming library
+ Library for programming USB applications.
+ .
+ This package contains what you need to run programs that use this
+ library.
+
+Package: libusb-1.0-0-dev
+Version: 1.0.30
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 408
+Depends: libusb-1.0-0 (= 1.0.30)
+Filename: pool/main/l/libusb-1.0-0-dev/libusb-1.0-0-dev_1.0.30_appletvos-arm64.deb
+Size: 183586
+MD5sum: ac504e27ee52ee34346023a8e3f6a892
+SHA1: 69857148de32edcfb073eff59e000641826dd477
+SHA256: b093483812474775acda9c63016c1d7b55ab8a42207ad72e35427a930b590760
+Section: Development
+Description: userspace USB programming library development files
+ Library for programming USB applications.
+ .
+ This package contains what you need for compiling sources that
+ use this library in your own code.
+
+Package: libutf8proc-dev
+Version: 2.9.0
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 424
+Depends: libutf8proc2
+Conflicts: libutf8proc (<< 2.9.0)
+Replaces: libutf8proc (<< 2.9.0)
+Filename: pool/main/l/libutf8proc-dev/libutf8proc-dev_2.9.0_appletvos-arm64.deb
+Size: 156806
+MD5sum: dd0940894e524b127a92bf9ae8f8f4c3
+SHA1: 6c2c07615ca857bf26d9c984cf1769a128ce1f98
+SHA256: e504e96c69de9f147ab0b3cb37e99c5c72c10f875f1cbe8e332787610d48687b
+Section: Development
+Priority: optional
+Multi-Arch: foreign
+Homepage: http://juliastrings.github.io/utf8proc/
+Description: C library for processing UTF-8 Unicode data (development files)
+ utf8proc is a small, clean C library that provides Unicode normalization,
+ case-folding, and other operations for data in the UTF-8 encoding, supporting
+ Unicode version 8.0.
+ .
+ This package contains the development files needed to compile software using
+ utf8proc.
+
+Package: libutf8proc3
+Version: 2.9.0
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 376
+Depends: libiosexec1 (>= 1.3.1)
+Conflicts: libutf8proc (<< 2.9.0)
+Replaces: libutf8proc (<< 2.9.0)
+Filename: pool/main/l/libutf8proc3/libutf8proc3_2.9.0_appletvos-arm64.deb
+Size: 87264
+MD5sum: f75536d2ff214109a8d3b6bcd9d94ff6
+SHA1: 0b674b2c4f8fd140d3287ea93912d551d550d226
+SHA256: 51ba30ec0f28dd1cb102219cabcd4ba8d2e079c514b59665179665c0e8f23521
+Section: Libraries
+Priority: optional
+Multi-Arch: foreign
+Homepage: http://juliastrings.github.io/utf8proc/
+Description: C library for processing UTF-8 Unicode data (shared library)
+ utf8proc is a small, clean C library that provides Unicode normalization,
+ case-folding, and other operations for data in the UTF-8 encoding, supporting
+ Unicode version 8.0.
+ .
+ This package contains a shared version of the library.
+
+Package: libwget5
+Version: 2.3.0
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 396
+Depends: libiosexec1 (>= 1.3.1), libgnutls30, libpcre2-8-0, libintl8, liblzma5 (>= 5.2.5), libnghttp2-14, libidn2-0, libintl8, libzstd1, libbrotli1, libgpgme45, libhsts0
+Filename: pool/main/l/libwget5/libwget5_2.3.0_appletvos-arm64.deb
+Size: 166186
+MD5sum: d87a6199222fad85ab1be1cfa5625cb0
+SHA1: 1cfb8b0d7a921926216b3f1bba9d69139cef8df0
+SHA256: 71e19bde3bdc884654940303c4ecbcbbfaaab7655d9ea3b2094011c1d6744fb4
+Section: Libraries
+Priority: important
+Description: Download library for files and recursive websites
+ GNU Wget is a network utility to retrieve files from the web
+ using HTTP(S) and FTP, the two most widely used internet
+ protocols. It works non-interactively, so it will work in
+ the background, after having logged off. The program supports
+ recursive retrieval of web-authoring pages as well as FTP
+ sites -- you can use Wget to make mirrors of archives and
+ home pages or to travel the web like a WWW robot.
+ .
+ This is the library that provides the basic functions needed by
+ a webclient.
+
+Package: libxxhash-dev
+Version: 0.8.2
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 304
+Depends: libxxhash0 (= 0.8.2)
+Filename: pool/main/l/libxxhash-dev/libxxhash-dev_0.8.2_appletvos-arm64.deb
+Size: 90490
+MD5sum: 90601ad1b6d1550a376680cfeef59230
+SHA1: a3bd636f679a14e28f14d6621af224130c05cd48
+SHA256: 216cece00f01a620769f0dafae2528470450ef2b27289deb91e8532cd1324bdf
+Section: Development
+Description: header files and a static library for libxxhash
+ xxHash is an Extremely fast Hash algorithm, running at RAM speed limits.
+ It successfully completes the SMHasher test suite which evaluates collision,
+ dispersion and randomness qualities of hash functions. Code is highly portable,
+ and hashes are identical on all platforms (little / big endian).
+ .
+ This package contains xxHash static library and header files.
+
+Package: libxxhash0
+Version: 0.8.2
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 56
+Depends: libiosexec1 (>= 1.3.1)
+Filename: pool/main/l/libxxhash0/libxxhash0_0.8.2_appletvos-arm64.deb
+Size: 11104
+MD5sum: de7714b79e70620a6791f85e44e161c8
+SHA1: 8f1884abaa10f726326721271ad27c29bcb3853d
+SHA256: da48316bed0ac409b3ee0d26aba89ff8a8a09576e9ebd9531462d35bc2d35545
+Section: Libraries
+Description: shared library for xxhash
+ xxHash is an Extremely fast Hash algorithm, running at RAM speed limits.
+ It successfully completes the SMHasher test suite which evaluates collision,
+ dispersion and randomness qualities of hash functions. Code is highly portable,
+ and hashes are identical on all platforms (little / big endian).
+ .
+ This package contains the shared library.
+
+Package: libzstd-dev
+Version: 1.6.0
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 1216
+Depends: libzstd1 (= 1.6.0), liblzma-dev, liblz4-dev
+Filename: pool/main/l/libzstd-dev/libzstd-dev_1.6.0_appletvos-arm64.deb
+Size: 636536
+MD5sum: 29b0f1c86d999c2ed6fedafac5b0ce2c
+SHA1: cb14d861f38ddd6dae5f144e6d4d6fa3559c348d
+SHA256: bdcd826780ed73cdb0b4b48a3138a7a16f783bf444f1c2dc5a6aac9cce62e53b
+Section: Development
+Description: fast lossless compression algorithm -- development files
+ Zstd, short for Zstandard, is a fast lossless compression algorithm, targeting
+ real-time compression scenarios at zlib-level compression ratio.
+ .
+ This package contains the headers and static library.
+
+Package: libzstd1
+Version: 1.6.0
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 508
+Depends: libiosexec1 (>= 1.3.1), liblz4-1, liblzma5 (>= 5.2.5)
+Filename: pool/main/l/libzstd1/libzstd1_1.6.0_appletvos-arm64.deb
+Size: 201532
+MD5sum: eb8e6c07bb4c95dff0e2cf283dcdc1db
+SHA1: 54e17f25c241044719039b6a8d95d47dd38fbefb
+SHA256: da3afa80bac088b351044d7607e4404c77bce6ca4b1a0159dd1ba1306bc82643
+Section: Libraries
+Description: fast lossless compression algorithm
+ Zstd, short for Zstandard, is a fast lossless compression algorithm, targeting
+ real-time compression scenarios at zlib-level compression ratio.
+ .
+ This package contains the shared library.
+
+Package: lsof
+Version: 73
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 252
+Depends: libiosexec1 (>= 1.3.1), libncursesw6
+Filename: pool/main/l/lsof/lsof_73_appletvos-arm64.deb
+Size: 112414
+MD5sum: 9d09b96ffe012ff71cfd2d26c9b084db
+SHA1: 643c5e62c253507608bc28ea142c0173e53afbe2
+SHA256: 2e89098ba8b5c9e2b8e5f6ac9e258951db3cef747706571af98fc4a51594b85f
+Section: Administration
+Priority: standard
+Multi-Arch: foreign
+Description: shows what files programs have open
+
+Package: lz4
+Version: 1.11.1
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 284
+Depends: libiosexec1 (>= 1.3.1), liblz4-1 (= 1.11.1)
+Filename: pool/main/l/lz4/lz4_1.11.1_appletvos-arm64.deb
+Size: 112288
+MD5sum: 8c8b4ce5c7728c635437bf3cc4fe1cc5
+SHA1: 799f8abc9732cbd041e559bda9ee9c6afb51ef03
+SHA256: 5d0e8f26aee05e44cb22a934489bf1954a782abf6e3f9e0efd33639f33246b27
+Section: Archiving
+Priority: important
+Multi-Arch: foreign
+Homepage: http://tukaani.org/lzma/
+Description: Fast LZ compression algorithm library - tool
+
+Package: mawk
+Version: 1.3.4.20200120
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 256
+Depends: libiosexec1 (>= 1.3.1)
+Provides: awk
+Filename: pool/main/m/mawk/mawk_1.3.4.20200120_appletvos-arm64.deb
+Size: 96722
+MD5sum: 3e6d2e30a34dd52b7b2ae4f0b9372450
+SHA1: 938e47af5ff38ff930fc543aa14aabb31520e9de
+SHA256: 586d0a0f16709f0a5e63bb592ed5b70bbcdbc446ea1b702ab01a0466e087f7ad
+Section: Utilities
+Priority: optional
+Description: Pattern scanning and text processing language
+ Mawk is an interpreter for the AWK Programming Language. The AWK
+ language is useful for manipulation of data files, text retrieval and
+ processing, and for prototyping and experimenting with algorithms. Mawk
+ is a new awk meaning it implements the AWK language as defined in Aho,
+ Kernighan and Weinberger, The AWK Programming Language, Addison-Wesley
+ Publishing, 1988. (Hereafter referred to as the AWK book.) Mawk conforms
+ to the POSIX 1003.2 (draft 11.3) definition of the AWK language
+ which contains a few features not described in the AWK book, and mawk
+ provides a small number of extensions.
+ .
+ Mawk is smaller and much faster than gawk. It has some compile-time
+ limits such as NF = 32767 and sprintf buffer = 1020.
+
+Package: nano
+Version: 9.2
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 3008
+Depends: libiosexec1 (>= 1.3.1), libmagic1, libncursesw6, libintl8
+Filename: pool/main/n/nano/nano_9.2_appletvos-arm64.deb
+Size: 798526
+MD5sum: 6c44e30a115ef7445c6ff8a8d70d0ef7
+SHA1: 12150019c2d1f492c45f5b5ae16185a9b8c8b585
+SHA256: b2a5ac9ffc759769704334d568f56763bd4b368b3b48f5e7fb103281aae7130f
+Section: Text_Editors
+Priority: standard
+Homepage: https://www.nano-editor.org/
+Description: Completely free, modern clone of Pico.
+ GNU nano is an easy-to-use text editor originally
+ designed as a replacement for Pico, the ncurses-based
+ editor from the non-free mailer package Pine (itself now
+ available under the Apache License as Alpine). However,
+ GNU nano also implements many features missing ih Pico,
+ including:
+ - Undo/redo
+ - Line numbering
+ - Syntax coloring
+ - Soft-wrapping of overlong lines
+ - Selecting text by holding Shift
+ - Interactive search and replace
+ - A go-to line (and column) command
+ - Support for multiple file buffers
+ - Auto-identation
+ - Tab completion of filenames and search terms
+ - Toggling features while running
+ - Full internationalization support
+
+Package: ncurses-bin
+Version: 6.6
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 984
+Depends: libiosexec1 (>= 1.3.1), libncursesw6 (= 6.6)
+Conflicts: ncurses (<< 6.6)
+Replaces: ncurses (<< 6.6)
+Filename: pool/main/n/ncurses-bin/ncurses-bin_6.6_appletvos-arm64.deb
+Size: 384308
+MD5sum: 829ecda9ff4dd5a78c71ee5d02d59cbd
+SHA1: 60c4d9925f113264d289d82ee42e722bac659463
+SHA256: 1aa6927a6986dfa4f55bc458d841d0da4a76c3df91aae2c3487c855d740fd0b8
+Section: Utilities
+Priority: important
+Description: terminal-related programs and man pages
+
+Package: ncurses-doc
+Version: 6.6
+Architecture: all
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 784
+Depends: libncursesw6 (= 6.6)
+Conflicts: ncurses (<< 6.6)
+Replaces: ncurses (<< 6.6)
+Filename: pool/main/n/ncurses-doc/ncurses-doc_6.6_all.deb
+Size: 577638
+MD5sum: 947a561b32295887dda2ac85461218f2
+SHA1: 9031f29e249da8284c85df7df4c189e86feb7c9c
+SHA256: 9c27cc2a9fb38b86eb4f222a4648ccc6a34a470ef1e38f476e03f7d3ff0684b7
+Section: Development
+Priority: optional
+Description: developer's guide and documentation for ncurses
+
+Package: ncurses-term
+Version: 6.6
+Architecture: all
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 7680
+Depends: libncursesw6 (= 6.6)
+Conflicts: ncurses (<< 6.6)
+Replaces: ncurses (<< 6.6)
+Filename: pool/main/n/ncurses-term/ncurses-term_6.6_all.deb
+Size: 568916
+MD5sum: 74b7c219526546aed5995f5887b6a613
+SHA1: 48bfb17659afd4d1dc598a42563b09a8780a6a9f
+SHA256: 64a4c5858a93a748dd1f64b489e883dda11cdba8b97f985c6cd7ff887fe66df6
+Section: System
+Priority: required
+Description: This package contains terminfo data files to support most types of terminals.
+
+Package: neofetch
+Version: 7.3.11
+Architecture: all
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 580
+Depends: bash (>= 5.0), awk
+Conflicts: com.matdev.neofetch-ios
+Replaces: com.matdev.neofetch-ios
+Filename: pool/main/n/neofetch/neofetch_7.3.11_all.deb
+Size: 191938
+MD5sum: 7f8a5590ba2fd92bb6df447a8127de55
+SHA1: b7968b75a6a4000f3e703434347882a6a08c2175
+SHA256: da3887d9a6f7e2bd0239bb730c3f176d54cb2065a7a46d77e43e6e56fd61369c
+Section: Utilities
+Priority: optional
+Homepage: https://github.com/dylanaraps/neofetch
+Description: Shows System Information with Distribution Logo
+ Neoftech is a cross-platform and easy-to-use system information
+ command line script that collects your system information
+ and display it on the terminal next to an image, it could be your
+ distributions logo or any ascii art of your choice.
+Author: Dylan Araps <dylan.araps@gmail.com>
+
+Package: nettle-bin
+Version: 4.0
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 488
+Depends: libiosexec1 (>= 1.3.1), libgmp10, libnettle9, libhogweed7
+Conflicts: nettle
+Replaces: nettle
+Filename: pool/main/n/nettle-bin/nettle-bin_4.0_appletvos-arm64.deb
+Size: 53970
+MD5sum: 05d5e513f5f26052c1415f78a879d5d5
+SHA1: 5e7a238f89b6624f166c7be9e52e06d9847ed045
+SHA256: 7e361c86858698a920f720b5bb78fee193afb0b79ea78643df99d7eb38a8505e
+Section: Utilities
+Priority: optional
+Homepage: http://www.lysator.liu.se/~nisse/nettle/
+Description: low level cryptographic library (binary tools)
+
+Package: nettle-dev
+Version: 4.0
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 4156
+Depends: libnettle9 (= 4.0), libhogweed7 (= 4.0)
+Conflicts: nettle
+Replaces: nettle
+Filename: pool/main/n/nettle-dev/nettle-dev_4.0_appletvos-arm64.deb
+Size: 1407962
+MD5sum: 75d9d0fd4c86100f40e3d9901c01b20e
+SHA1: b2761ffb739b6d294f4cde81022710a1f7eb31d9
+SHA256: abd86652782c09d7fd1f19416318c08266835200b3e776ecf0a3828138aac9d1
+Section: Development
+Priority: optional
+Homepage: http://www.lysator.liu.se/~nisse/nettle/
+Description: low level cryptographic library (development files)
+
+Package: nghttp2
+Version: 1.71.0
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 16
+Depends: nghttp2-client (>= 1.71.0), nghttp2-proxy (>= 1.71.0), nghttp2-server (>= 1.71.0)
+Filename: pool/main/n/nghttp2/nghttp2_1.71.0_appletvos-arm64.deb
+Size: 3660
+MD5sum: 0410cabc985e9b4fd6f36e106dc4c6f8
+SHA1: 7ffa7f84acdf2578992d83f827adbbfd1c599ce4
+SHA256: c3a6df853d4f45c53662295b2eccb7e25369b70dda548a8237fa5fb6a84f2d99
+Section: Networking
+Priority: optional
+Homepage: https://nghttp2.org/
+Description: server, proxy and client implementing HTTP/2
+ This package will install a set of programs implementing the HTTP/2
+ protocol: a standalone server (nghttp2-server), a reverse proxy
+ (nghttp2-proxy) and a client (nghttp2-client). It provides no files
+ on its own and is not necessary for these programs to work.
+
+Package: nghttp2-client
+Version: 1.71.0
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 316
+Depends: libiosexec1 (>= 1.3.1), libnghttp2-14 (= 1.71.0), libc-ares2, libev4, libjansson4, libjemalloc2, libssl4, libnghttp3-9, libngtcp2-16
+Filename: pool/main/n/nghttp2-client/nghttp2-client_1.71.0_appletvos-arm64.deb
+Size: 116904
+MD5sum: 73755fdee89d7398ebb68fc8dd93c3b7
+SHA1: 5c0dd7114ba457d64caf96fc4f2a56fc1b156d66
+SHA256: 5d9f719d530b980c898e091ad6141d44d1af5c29c65c69015b432317f48c0ff0
+Section: Networking
+Priority: standard
+Homepage: https://nghttp2.org/
+Description: client implementing HTTP/2 protocol
+ This is a command line client implementing the HTTP/2 protocol. It
+ gives access to many low-level and advanced aspects of the protocol
+ and therefore is useful for debugging.
+
+Package: nghttp2-proxy
+Version: 1.71.0
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 976
+Depends: libiosexec1 (>= 1.3.1), libnghttp2-14 (= 1.71.0), libc-ares2, libev4, libjansson4, libjemalloc2, libssl4, libngtcp2-16, libnghttp3-9
+Filename: pool/main/n/nghttp2-proxy/nghttp2-proxy_1.71.0_appletvos-arm64.deb
+Size: 383508
+MD5sum: ded99cc93c428e212e5990f58e770b0d
+SHA1: 51d71b89376e5938747dcf4fd2845c1db3777683
+SHA256: d46b60c41bb52ba464d638529db163aad67032afd8d51b81737294bc25db1c4b
+Section: Networking
+Priority: standard
+Homepage: https://nghttp2.org/
+Description: reverse proxy implementing HTTP/2 protocol
+ This is a standalone server implementing the HTTP/2 protocol with
+ HTTP/1.1 fallback for clients that do not support it. It can be used
+ as a frontend in front of web servers that do not support HTTP/2.
+
+Package: nghttp2-server
+Version: 1.71.0
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 252
+Depends: libiosexec1 (>= 1.3.1), libnghttp2-14 (= 1.71.0), libc-ares2, libev4, libjansson4, libjemalloc2, libssl4, libnghttp3-9, libngtcp2-16
+Filename: pool/main/n/nghttp2-server/nghttp2-server_1.71.0_appletvos-arm64.deb
+Size: 97172
+MD5sum: 5fac9010393128868dcf0fd4cce4a321
+SHA1: 826a2927e387c34fb798dc625983a48bc93ac75d
+SHA256: 8279cb7f906fc2dc95ab726a91a25813b7e47130f4debb862645146a75f261e2
+Section: Networking
+Priority: standard
+Homepage: https://nghttp2.org/
+Description: server implementing HTTP/2 protocol
+ This is a standalone server implementing the HTTP/2 protocol with
+ HTTP/1.1 fallback for clients that do not support it. It can be used
+ to serve files from a local directory.
+
+Package: openssl
+Version: 4.0.4
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 940
+Depends: libiosexec1 (>= 1.3.1), libssl4 (= 4.0.4)
+Filename: pool/main/o/openssl/openssl_4.0.4_appletvos-arm64.deb
+Size: 367388
+MD5sum: a50f92965361e327b4d07e292f6ce8fe
+SHA1: b618e1c9fac5730208f05d7ecac3d13044b37f5c
+SHA256: 0d529c68c0a193396c27740da73fa6585c4c3cb52ccb80ebbe7901ab12f84896
+Section: Security
+Priority: standard
+Description: Secure Sockets Layer toolkit - cryptographic utility
+ This package is part of the OpenSSL project's implementation of the SSL
+ and TLS cryptographic protocols for secure communication over the
+ Internet.
+ .
+ It contains the general-purpose command line binary /usr/bin/openssl,
+ useful for cryptographic operations such as:
+  * creating RSA, DH, and DSA key parameters;
+  * creating X.509 certificates, CSRs, and CRLs;
+  * calculating message digests;
+  * encrypting and decrypting with ciphers;
+  * testing SSL/TLS clients and servers;
+  * handling S/MIME signed or encrypted mail.
+
+Package: p11-kit
+Version: 0.26.4
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 708
+Depends: libiosexec1 (>= 1.3.1), libp11-kit0 (>= 0.26.4), p11-kit-modules (>= 0.26.4), libtasn1-6, libintl8, ca-certificates
+Filename: pool/main/p/p11-kit/p11-kit_0.26.4_appletvos-arm64.deb
+Size: 132280
+MD5sum: 8d98f28b370c182a73ee6b65b5d44daa
+SHA1: 4b4714ee0a1db1c519d2073bf734bf423099eb01
+SHA256: af6f089e8f2899e92e764c2bd2a4c04a25391a02ffd35cb612194fb66b715fdb
+Section: Security
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://p11-glue.github.io/p11-glue/p11-kit.html
+Description: p11-glue utilities
+ The p11-kit library provides a way to load and enumerate Public-Key
+ Cryptography Standard #11 modules, along with a standard configuration
+ setup for installing PKCS#11 modules so that they're discoverable. It
+ also solves problems with coordinating the use of PKCS#11 by different
+ components or libraries living in the same process.
+ .
+ This package contains the p11-kit tool for listing PKCS#11 modules.
+
+Package: p11-kit-modules
+Version: 0.26.4
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 1272
+Depends: libiosexec1 (>= 1.3.1), libp11-kit0 (= 0.26.4), libtasn1-6, libintl8, libffi8, ca-certificates
+Conflicts: p11-kit (<< 0.26.4)
+Replaces: p11-kit (<< 0.26.4)
+Filename: pool/main/p/p11-kit-modules/p11-kit-modules_0.26.4_appletvos-arm64.deb
+Size: 206132
+MD5sum: cb2be0d5bc690ee1cf7741c554c6960b
+SHA1: ef7f520a3083c679da18f73a43bf00a9e5c0b63f
+SHA256: 126be3877983f9d944ace9a50351527bd2509fa9b6ee17dc713f1dc20dba2c7a
+Section: Security
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://p11-glue.github.io/p11-glue/p11-kit.html
+Description: p11-glue proxy and trust modules
+ The p11-kit library provides a way to load and enumerate Public-Key
+ Cryptography Standard #11 modules, along with a standard configuration
+ setup for installing PKCS#11 modules so that they're discoverable. It
+ also solves problems with coordinating the use of PKCS#11 by different
+ components or libraries living in the same process.
+ .
+ This package contains the p11-kit proxy module and the system trust
+ policy module.
+
+Package: p7zip
+Version: 17.04
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 8988
+Depends: libiosexec1 (>= 1.3.1)
+Filename: pool/main/p/p7zip/p7zip_17.04_appletvos-arm64.deb
+Size: 4010828
+MD5sum: 586024f7075c62f3833722217c863d7f
+SHA1: 474c1c34ada5cef78a66c24cf38ffe6310c74795
+SHA256: 6a56387c71373fdca56fc73fef570055fc8436730aa688ad4473d349caff32b4
+Section: Archiving
+Priority: optional
+Multi-Arch: foreign
+Description: 7z and 7za file archivers with high compression ratio
+ .
+ p7zip is the Unix command-line port of 7-Zip, a file archiver that handles the 7z format which features very high compression ratios.
+ .
+ p7zip provides utilities to pack and unpack 7z archives within a shell or using a GUI (such as Ark, File  Roller or Nautilus).
+ .
+ Installing p7zip-full allows File Roller to use the very efficient 7z compression format for packing and unpacking files and directories. Additionally, it provides the 7z and 7za commands.
+ .
+ List of supported formats:
+ .
+  - Packing / unpacking: 7z, ZIP, GZIP, BZIP2, XZ and TAR
+  - Unpacking only: APM, ARJ, CAB, CHM, CPIO, CramFS, DEB, DMG, FAT,
+    HFS, ISO, LZH, LZMA, LZMA2, MBR, MSI, MSLZ, NSIS, NTFS, RPM, SquashFS, UDF,
+    VHD, WIM, XAR and Z.
+
+Package: pcre2-utils
+Version: 10.47
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 480
+Depends: libiosexec1 (>= 1.3.1), libpcre2-8-0 (= 10.47), libpcre2-16-0 (= 10.47), libpcre2-32-0 (= 10.47), libpcre2-posix3 (= 10.47)
+Conflicts: pcre2 (<< 1:0), libpcre2 (<< 10.47)
+Replaces: pcre2
+Filename: pool/main/p/pcre2-utils/pcre2-utils_10.47_appletvos-arm64.deb
+Size: 180640
+MD5sum: 09a245bcd06a4afb1b6a1b17ec67f8c1
+SHA1: 396f3ebf4ed5bfad5603ce1243a451a20f3b08a3
+SHA256: d6b6c58f90bb845ad09903acff09f1ef76e83739716f3cc333b0ecc0dba66d9f
+Section: Utilities
+Priority: standard
+Multi-Arch: foreign
+Description: New Perl Compatible Regular Expression Library - utilities
+ This is PCRE2, the new implementation of PCRE, a library of functions
+ to support regular expressions whose syntax and semantics are as
+ close as possible to those of the Perl 5 language. New projects
+ should use this library in preference to the older library.
+ .
+ This package contains the utilities pcre2grep (like grep with PCRE)
+ and pcre2test (a test program for the library, but also useful for
+ experimenting with regular expressions). Both programs are also
+ useful examples of programming with libpcre2.
+
+Package: pfetch
+Version: 0.6.0
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 52
+Filename: pool/main/p/pfetch/pfetch_0.6.0_appletvos-arm64.deb
+Size: 16796
+MD5sum: 5ad552928b230e390df493e222bfb228
+SHA1: d3bf819808c6697acf1675feab2b14a70e1649ac
+SHA256: a60eb62a5acdf09a8e9132e105960643c0b68279d872065ab0f2680ea819ddac
+Section: Utilities
+Priority: optional
+Description: A pretty system information tool written in POSIX sh
+
+Package: pinentry
+Version: 1.3.3
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 288
+Depends: libiosexec1 (>= 1.3.1), libassuan9, libgpg-error0, libncursesw6
+Filename: pool/main/p/pinentry/pinentry_1.3.3_appletvos-arm64.deb
+Size: 57122
+MD5sum: 19efd9f0c8ea0369e45d09b800c315be
+SHA1: 4b4c2d23873d25d48f174b8846cca6c6e1bdf7e7
+SHA256: 777fccd6d78953ef0d1b880f7255575351efba85b8caae73b0aadfc8c9816cce
+Section: Security
+Priority: standard
+Description: Passphrase entry dialog utilizing the Assuan protocol
+
+Package: psl
+Version: 0.23.3
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 144
+Depends: libiosexec1 (>= 1.3.1), libpsl5 (= 0.23.3), libicu79
+Filename: pool/main/p/psl/psl_0.23.3_appletvos-arm64.deb
+Size: 24698
+MD5sum: d73f02ef4432c372d7bd70b30b25ab82
+SHA1: f3ff03478694fe60d5792f9fdccab8883ee0c4f7
+SHA256: 3da504e5deced30d4115fb3c28095cdf21c877c4506a2d6ed63dcaead830d40d
+Section: Utilities
+Priority: optional
+Homepage: https://rockdaboot.github.io/libpsl
+Description: Explore the Public Suffix List
+ libpsl allows checking domains against the Public Suffix List.
+ It can be used to avoid privacy-leaking 'super-cookies',
+ 'super domain' certificates, for domain highlighting purposes
+ sorting domain lists by site and more.
+ .
+ Please see https://publicsuffix.org for more detailed information.
+ .
+ This package provides a command line tool (psl) for exploring
+ the Public Suffix List.
+
+Package: rsync
+Version: 3.2.4-1
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 628
+Depends: libiosexec1 (>= 1.3.1), libssl4, libzstd1, liblz4-1, libxxhash0, libpopt0
+Suggests: openssh-client, openssh-server
+Filename: pool/main/r/rsync/rsync_3.2.4-1_appletvos-arm64.deb
+Size: 328412
+MD5sum: 842c1ec9ff1abdf03b6a60cc1fa72eb2
+SHA1: aa5fd0031bc094a3015c608f791e6d21fbf40011
+SHA256: 0855bd492039ebe09f7d562f8025162365b04e96cb57bc669de122cd7facf6e4
+Section: Networking
+Priority: important
+Homepage: http://rsync.samba.org/
+Description: fast, versatile, remote (and local) file-copying tool
+ rsync is a fast and versatile file-copying tool which can copy locally
+ and to/from a remote host. It offers many options to control its behavior,
+ and its remote-update protocol can minimize network traffic to make
+ transferring updates between machines fast and efficient.
+ .
+ It is widely used for backups and mirroring and as an improved copy
+ command for everyday use.
+ .
+ This package provides both the rsync command line tool and optional
+ daemon functionality.
+
+Package: rtmpdump
+Version: 2.6-1
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 356
+Depends: libiosexec1 (>= 1.3.1), libgnutls30, libhogweed7, libnettle9, libgmp10, librtmp1
+Filename: pool/main/r/rtmpdump/rtmpdump_2.6-1_appletvos-arm64.deb
+Size: 59836
+MD5sum: 950fdf5a685e35f3680d68f740b49270
+SHA1: a5e30029e623468f110a7cc0b3eb8b1d10bff97e
+SHA256: d8d06c10a56b091520de346a3a97f538c1448db88b237eb2880ff9170442be4c
+Section: Utilities
+Priority: standard
+Description: small dumper for media content streamed over the RTMP protocol
+ A small dumper for media content streamed over the RTMP protocol (like BBC's
+ iPlayer high quality streams). Supplying an RTMP URL will result in a dumped
+ flv file, which can be played/transcoded with standard tools.
+
+Package: scdaemon
+Version: 2.5.21
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 784
+Depends: libiosexec1 (>= 1.3.1), gpg-agent (= 2.5.21), libassuan9, libgcrypt20, libgpg-error0, libksba8, libnpth0, libusb-1.0-0, libintl8
+Conflicts: gnupg2, gnupg (<< 2.5.21)
+Replaces: gnupg2
+Filename: pool/main/s/scdaemon/scdaemon_2.5.21_appletvos-arm64.deb
+Size: 351222
+MD5sum: e330e35faea23e3f2b736a6db8e15876
+SHA1: c4072d6ae4918e4e90dc7e9e4f4440ea30ada9ca
+SHA256: 73cbd0c9ded5083062031ad65d8217d07b6a73470a4458674dc923e2e1e6990f
+Section: Security
+Priority: standard
+Description: GNU privacy guard - smart card support
+ GnuPG is GNU's tool for secure communication and data storage.
+ It can be used to encrypt data and to create digital signatures.
+ It includes an advanced key management facility and is compliant
+ with the proposed OpenPGP Internet standard as described in RFC4880.
+ .
+ This package contains the smart card program scdaemon, which is used
+ by gpg-agent to access OpenPGP smart cards.
+
+Package: sqlite3
+Version: 3.55.0
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 2700
+Depends: libiosexec1 (>= 1.3.1), libsqlite3-1 (= 3.55.0), libreadline8, libncursesw6
+Filename: pool/main/s/sqlite3/sqlite3_3.55.0_appletvos-arm64.deb
+Size: 1205886
+MD5sum: f01fb42f28935542950a22bda009e7d8
+SHA1: 167900a2977b45a01b6c9c429e4aa48a284459f2
+SHA256: d3fe053edf4c36707b84688b92c2bf5a1aa859f65d63c747989c1f88d5546676
+Section: Data_Storage
+Priority: standard
+Homepage: https://www.sqlite.org/
+Description: Command line interface for SQLite 3
+
+Package: tmux
+Version: 3.4
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 880
+Depends: libiosexec1 (>= 1.3.1), libevent-2.1-7, libutf8proc3, libncursesw6, gettext-localizations
+Filename: pool/main/t/tmux/tmux_3.4_appletvos-arm64.deb
+Size: 402558
+MD5sum: 7ce5494e26ce24394e01d01324b8864c
+SHA1: e46ef8a0e627bb00d95e8e95a19dfcd03a4a8a1b
+SHA256: 3cf05f9bb5e80811ca55a5fbce4d722b20899716cd88a7932c7619d72bf92496
+Section: Terminal_Support
+Priority: important
+Description: multiplexes a terminal into many
+
+Package: top
+Version: 125
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 152
+Depends: libiosexec1 (>= 1.3.1), libncursesw6
+Filename: pool/main/t/top/top_125_appletvos-arm64.deb
+Size: 39906
+MD5sum: 78c5b88fbe4481a916bbd9ca9e484b11
+SHA1: eb1b7a9ed9137a06be53e5d006f4a8ad67f98ba3
+SHA256: 8385fdc9d9736a2b2604a234aa3e1a5794e1a868c85dfca4c7c7e4e61935a469
+Section: Administration
+Priority: important
+Multi-Arch: foreign
+Description: at-a-glance process watching tool
+
+Package: tree
+Version: 2.0.1
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 168
+Depends: libiosexec1 (>= 1.3.1)
+Filename: pool/main/t/tree/tree_2.0.1_appletvos-arm64.deb
+Size: 51920
+MD5sum: ea301f8ab40a8b98ee25d66812caebcc
+SHA1: e74a74ad70bf615fd039654851a4d9585427373d
+SHA256: 8cfb83919681cfc7bbaf2b4cf6ac92db2392ac49dde47d7eb32b885050ecb42a
+Section: Utilities
+Priority: optional
+Description: A directory listing program displaying a depth indented list of files
+
+Package: unzip
+Version: 6.0-28
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 716
+Depends: libiosexec1 (>= 1.3.1)
+Filename: pool/main/u/unzip/unzip_6.0-28_appletvos-arm64.deb
+Size: 148348
+MD5sum: f85a820f642b163e9c3b886921767100
+SHA1: 975b300290c5771b9415626d5aee4baa947b4d10
+SHA256: 53d3f8ddc27b783d4215db283b8d7e26263788e11f15a46421c59bbe7d98e400
+Section: Archiving
+Priority: important
+Description: de-compesses files in zip format
+
+Package: vim
+Version: 9.0.1000
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 43136
+Depends: libiosexec1 (>= 1.3.1), libncursesw6, xxd, libintl8, libsodium23
+Filename: pool/main/v/vim/vim_9.0.1000_appletvos-arm64.deb
+Size: 10769108
+MD5sum: 18094434032aa40fd17b2582631ec8e8
+SHA1: 5d27ece17a86562c70483a81d05b0ba00f25f6e9
+SHA256: e98837e06e4473bb0b43062cc71f1858a6eea80c71d7a105e01cea81f39d4156
+Section: Text_Editors
+Priority: standard
+Description: Vi IMproved - enhanced vi editor
+ Vim is an almost compatible version of the UNIX editor Vi.
+ .
+ Many new features have been added: multi level undo, syntax highlighting, command line history, on-line help, filename completion, block operations, folding, Unicode support, etc.
+
+Package: wget2
+Version: 2.3.0
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 1412
+Depends: libiosexec1 (>= 1.3.1), libwget5 (= 2.3.0)
+Filename: pool/main/w/wget2/wget2_2.3.0_appletvos-arm64.deb
+Size: 346018
+MD5sum: 99ea78a71cc0f26da6efebeafdda726a
+SHA1: b66dc01611e6578003279da307a7965b5caca605
+SHA256: f455b5fb78149a8306f57050acecdd1c0d23e9f6118fbfb129b45e0eb06b1683
+Section: Networking
+Priority: important
+Description: file and recursive website downloader
+ GNU Wget is a network utility to retrieve files from the web
+ using HTTP(S) and FTP, the two most widely used internet
+ protocols. It works non-interactively, so it will work in
+ the background, after having logged off. The program supports
+ recursive retrieval of web-authoring pages as well as FTP
+ sites -- you can use Wget to make mirrors of archives and
+ home pages or to travel the web like a WWW robot.
+ .
+ Wget works particularly well with slow or unstable connections
+ by continuing to retrieve a document until the document is fully
+ downloaded. Re-getting files from where it left off works on
+ servers (both HTTP and FTP) that support it. Both HTTP and FTP
+ retrievals can be time stamped, so Wget can see if the remote
+ file has changed since the last retrieval and automatically
+ retrieve the new version if it has.
+ .
+ Wget supports proxy servers; this can lighten the network load,
+ speed up retrieval, and provide access behind firewalls.
+ .
+ GNU Wget2 is the successor of GNU Wget.
+
+Package: wget2-dev
+Version: 2.3.0
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 2204
+Depends: wget2 (= 2.3.0)
+Filename: pool/main/w/wget2-dev/wget2-dev_2.3.0_appletvos-arm64.deb
+Size: 733402
+MD5sum: dd0c5f1264fc22209863679ccdda325b
+SHA1: 277fa82ffa2e7ec8009b792d88899690ed26dca3
+SHA256: 6b4d8a0affce43c89876825f3cfa0bb29f4d351576cd76d926013e4df5a03d14
+Section: Development
+Priority: important
+Description: development file for libwget2
+ GNU Wget is a network utility to retrieve files from the web
+ using HTTP(S) and FTP, the two most widely used internet
+ protocols. It works non-interactively, so it will work in
+ the background, after having logged off. The program supports
+ recursive retrieval of web-authoring pages as well as FTP
+ sites -- you can use Wget to make mirrors of archives and
+ home pages or to travel the web like a WWW robot.
+ .
+ These are the development files to build software with libwget.
+
+Package: xxd
+Version: 9.0.1000
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 144
+Depends: libiosexec1 (>= 1.3.1), libintl8
+Conflicts: vim (<< 8.2.0650)
+Filename: pool/main/x/xxd/xxd_9.0.1000_appletvos-arm64.deb
+Size: 40638
+MD5sum: 988aaf294e7ea8e356a6949ef9441a63
+SHA1: 0b4ed02f648d62a840dc132cc3d6f74065e0322a
+SHA256: 709a1de5ec18bb863f21f33903ad0235fff6a543402372db95ab7fa80536b4ff
+Section: Text_Editors
+Priority: standard
+Description: tool to make (or reverse) a hex dump
+ xxd creates a hex dump of a given file or standard input. It can also convert a hex dump back to its original binary form.
+
+Package: xxhash
+Version: 0.8.2
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 120
+Depends: libiosexec1 (>= 1.3.1)
+Filename: pool/main/x/xxhash/xxhash_0.8.2_appletvos-arm64.deb
+Size: 30040
+MD5sum: 5479aed890e7ea13f21e846384f3d2fc
+SHA1: 61dd010c8e0e966fc1c6dc43d59266d69af1dcff
+SHA256: 1c40def6db9ff1598630747f4233c21993830e772e6bcd33206706b3ac158c53
+Section: Security
+Description: Extremely fast hash algorithm
+ xxHash is an Extremely fast Hash algorithm, running at RAM speed limits.
+ It successfully completes the SMHasher test suite which evaluates collision,
+ dispersion and randomness qualities of hash functions. Code is highly portable,
+ and hashes are identical on all platforms (little / big endian).
+
+Package: xz-utils
+Version: 5.8.5
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 1076
+Depends: libiosexec1 (>= 1.3.1), liblzma5 (>= 5.8.5), libintl8
+Conflicts: xz (<<1:0), lzma (<<3:0)
+Replaces: xz, lzma
+Provides: xz (=1:0), lzma (=3:0)
+Filename: pool/main/x/xz-utils/xz-utils_5.8.5_appletvos-arm64.deb
+Size: 265136
+MD5sum: e58d439c447f388091a8c369de41c093
+SHA1: 9dbd48d5fd295b8eda1abe571b58111de1e5a24f
+SHA256: 19c431d9edceca21a2d96b224fb3203271ecf56b1ef2a77577f2f092c727824f
+Section: Archiving
+Priority: standard
+Homepage: https://tukaani.org/xz/
+Description: XZ-format compression utilities
+ XZ is the successor to the Lempel-Ziv/Markov-chain Algorithm
+ compression format, which provides memory-hungry but powerful
+ compression (often better than bzip2) and fast, easy decompression.
+ .
+ This package provides the command line tools for working with XZ
+ compression, including xz, unxz, xzcat, xzgrep, and so on. They can
+ also handle the older LZMA format, and if invoked via appropriate
+ symlinks will emulate the behavior of the commands in the lzma
+ package.
+ .
+ The XZ format is similar to the older LZMA format but includes some
+ improvements for general use:
+ .
+  * 'file' magic for detecting XZ files;
+  * crc64 data integrity check;
+  * limited random-access reading support;
+  * improved support for multithreading (not used in xz-utils);
+  * support for flushing the encoder.
+
+Package: xzdec
+Version: 5.8.5
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 300
+Depends: libiosexec1 (>= 1.3.1)
+Conflicts: xz (<<1:0), lzma (<<3:0)
+Replaces: xz, lzma
+Filename: pool/main/x/xzdec/xzdec_5.8.5_appletvos-arm64.deb
+Size: 82490
+MD5sum: 1754b6df01a7ab68db5a8e5a287199a1
+SHA1: 3b3d382100b7742f04821c5fcec8e718a80dd48c
+SHA256: 39c3c8986bfcad1a783fd9cf2137046baeb1037e9ad4ea37ce38cdbd958b2469
+Section: Archiving
+Priority: optional
+Homepage: https://tukaani.org/xz/
+Description: XZ-format compression utilities - tiny decompressors
+ XZ is the successor to the Lempel-Ziv/Markov-chain Algorithm
+ compression format, which provides memory-hungry but powerful
+ compression (often better than bzip2) and fast, easy decompression.
+ .
+ This package provides the xzdec and lzmadec utilities, which write
+ the decompressed version of a compressed file to standard output. The
+ binaries are very small, so they can be easily stored on small media
+ with some compressed files, and they are linked statically against
+ liblzma so they can be used on machines without a compatible version
+ of liblzma installed. However, they have:
+ .
+   * no compression support;
+   * no support for writing to a file other than standard output;
+   * no translated messages;
+   * been optimized for size rather than speed.
+ .
+ For a full-featured xzcat command without these limitations, use
+ the xz-utils package instead.
+
+Package: zip
+Version: 3.0-12
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 648
+Depends: libiosexec1 (>= 1.3.1)
+Filename: pool/main/z/zip/zip_3.0-12_appletvos-arm64.deb
+Size: 157608
+MD5sum: 95b968b2ea28a482eda7509cc7992068
+SHA1: dbe795137aa9a58f47c4fc8403cd09ffbe7ea729
+SHA256: c279855c27a608a4f3409e5ddf0937179b54178291814bd6c5419cb544a9c5de
+Section: Archiving
+Priority: important
+Multi-Arch: foreign
+Description: standard Windows compression tool
+
+Package: zstd
+Version: 1.6.0
+Architecture: appletvos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 700
+Depends: libiosexec1 (>= 1.3.1), libzstd1 (= 1.6.0), liblz4-1, liblzma5 (>= 5.2.5)
+Filename: pool/main/z/zstd/zstd_1.6.0_appletvos-arm64.deb
+Size: 273640
+MD5sum: 1bde73afdf1ed2a36a90000313c68cb5
+SHA1: 717b41a3a9d62d26c675f7fa149addc4e83c89eb
+SHA256: 2d1e1ac9d016befe50aaee2fcf6c82e96d7e2ed7bf5b0149bc2fe48186eafcf4
+Section: Archiving
+Priority: standard
+Description: fast lossless compression algorithm -- CLI tool
+ Zstd, short for Zstandard, is a fast lossless compression algorithm, targeting
+ real-time compression scenarios at zlib-level compression ratio.
+ .
+ This package contains the CLI program implementing zstd.
+

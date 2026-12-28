@@ -14,24 +14,40 @@ Priority: optional
 Homepage: http://www.gnu.org/software/gettext/
 Description: autopoint program from GNU gettext
 
+Package: blance-archive-keyring
+Version: 1.0.0
+Architecture: all
+Maintainer: blance714 <16617466+blance714@users.noreply.github.com>
+Installed-Size: 4
+Filename: pool/main/b/blance-archive-keyring/blance-archive-keyring_1.0.0_all.deb
+Size: 1214
+MD5sum: 808f8effcd75b1f36552a556e5624e93
+SHA1: 7f04c936ef6dcbf476f749fb263189ee4b171da5
+SHA256: 824f44eccc111fd182d5f94bcdb88e39844dae6659175595144186b767dd4fc6
+Section: Keyrings
+Priority: important
+Homepage: https://apt.blance714.site/
+Description: GnuPG archive key of the blance714 Rootless APT repository
+ The blance714 Rootless APT repository for Apple platforms (tvOS & iOS, /var/jb)
+ digitally signs its Release files. This package installs the archive keyring to
+ /var/jb/usr/share/keyrings/blance-archive-keyring.gpg for APT verification.
+
 Package: blance-tvos-keyring
 Version: 1.0.0
 Architecture: all
 Maintainer: blance714 <16617466+blance714@users.noreply.github.com>
 Installed-Size: 4
 Filename: pool/main/b/blance-tvos-keyring/blance-tvos-keyring_1.0.0_all.deb
-Size: 1232
-MD5sum: adc06dfd36970128a4a659fe2eaeb82a
-SHA1: 727acf03184c34d213717392fe16595219542c7c
-SHA256: e963a02782ca8c7a46eac197d0e49cacd5c23f8b9138f3cfd0088e9570f79c01
+Size: 1190
+MD5sum: 765ed0725f0fd9e7ed9fe6b80eae7a61
+SHA1: 4c0ad2cf4145ef28bf0860fc8e810b01a9f05800
+SHA256: 7afcf24d5cec3beafb94aee75d54b9babb46725f5e4300412397c7c2e697f743
 Section: Keyrings
 Priority: important
-Homepage: https://blance714.github.io/tvos-apt/
-Description: GnuPG archive key of the blance714 tvOS Rootless APT repository
- The blance714 tvOS Rootless APT repository digitally signs its Release files.
- This package contains the archive keyring installed to
- /var/jb/usr/share/keyrings/blance-tvos-archive-keyring.gpg for verifying
- packages with APT on rootless tvOS (/var/jb).
+Homepage: https://apt.blance714.site/
+Description: GnuPG archive key of the blance714 tvOS Rootless APT repository (legacy name)
+ Backwards-compatible keyring package installing the blance714 archive key to
+ /var/jb/usr/share/keyrings/blance-tvos-archive-keyring.gpg for rootless tvOS.
 
 Package: brotli
 Version: 1.2.1
