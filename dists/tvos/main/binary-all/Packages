@@ -1,0 +1,112 @@
+Package: blance-tvos-keyring
+Version: 1.0.0
+Architecture: all
+Maintainer: blance714 <16617466+blance714@users.noreply.github.com>
+Installed-Size: 4
+Filename: pool/main/b/blance-tvos-keyring/blance-tvos-keyring_1.0.0_all.deb
+Size: 1232
+MD5sum: adc06dfd36970128a4a659fe2eaeb82a
+SHA1: 727acf03184c34d213717392fe16595219542c7c
+SHA256: e963a02782ca8c7a46eac197d0e49cacd5c23f8b9138f3cfd0088e9570f79c01
+Section: Keyrings
+Priority: important
+Homepage: https://blance714.github.io/tvos-apt/
+Description: GnuPG archive key of the blance714 tvOS Rootless APT repository
+ The blance714 tvOS Rootless APT repository digitally signs its Release files.
+ This package contains the archive keyring installed to
+ /var/jb/usr/share/keyrings/blance-tvos-archive-keyring.gpg for verifying
+ packages with APT on rootless tvOS (/var/jb).
+
+Package: ca-certificates
+Version: 20261228
+Architecture: all
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 192
+Filename: pool/main/c/ca-certificates/ca-certificates_20261228_all.deb
+Size: 108270
+MD5sum: 7cd496c9f2e77edf7c22cda881f95a0b
+SHA1: 43e1e49432e4acaf1c0f4db924f8a3a1c70f473f
+SHA256: 339a381260128145739f5f48c4ac24e842615b204382d7ad0adc19da57f4b734
+Section: Utilities
+Priority: optional
+Multi-Arch: foreign
+Description: Common CA certificates
+ Contains the certificate authorities shipped with Mozilla's browser to allow SSL-based applications to check for the authenticity of SSL connections.
+ .
+ Please note that Procursus can neither confirm nor deny whether the certificate authorities whose certificates are included in this package have in any way been audited for trustworthiness or RFC 3647 compliance. Full responsibility to assess them belongs to the local system administrator.
+
+Package: libssl-doc
+Version: 4.0.4
+Architecture: all
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 4248
+Filename: pool/main/l/libssl-doc/libssl-doc_4.0.4_all.deb
+Size: 2721882
+MD5sum: 531aebc0414947c10d0b0c71e8600792
+SHA1: c2a743382d07923601eaa6f59817981031564f31
+SHA256: 06ebc806bbf13c52241a522d97de413a476d75723a99bc58daf85a31a400c85b
+Section: Documentation
+Description: Secure Sockets Layer toolkit - development documentation
+ This package is part of the OpenSSL project's implementation of the SSL
+ and TLS cryptographic protocols for secure communication over the
+ Internet.
+ .
+ It contains manpages and demo files for libssl and libcrypto.
+
+Package: ncurses-doc
+Version: 6.6
+Architecture: all
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 784
+Depends: libncursesw6 (= 6.6)
+Conflicts: ncurses (<< 6.6)
+Replaces: ncurses (<< 6.6)
+Filename: pool/main/n/ncurses-doc/ncurses-doc_6.6_all.deb
+Size: 577638
+MD5sum: 947a561b32295887dda2ac85461218f2
+SHA1: 9031f29e249da8284c85df7df4c189e86feb7c9c
+SHA256: 9c27cc2a9fb38b86eb4f222a4648ccc6a34a470ef1e38f476e03f7d3ff0684b7
+Section: Development
+Priority: optional
+Description: developer's guide and documentation for ncurses
+
+Package: ncurses-term
+Version: 6.6
+Architecture: all
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 7680
+Depends: libncursesw6 (= 6.6)
+Conflicts: ncurses (<< 6.6)
+Replaces: ncurses (<< 6.6)
+Filename: pool/main/n/ncurses-term/ncurses-term_6.6_all.deb
+Size: 568916
+MD5sum: 74b7c219526546aed5995f5887b6a613
+SHA1: 48bfb17659afd4d1dc598a42563b09a8780a6a9f
+SHA256: 64a4c5858a93a748dd1f64b489e883dda11cdba8b97f985c6cd7ff887fe66df6
+Section: System
+Priority: required
+Description: This package contains terminfo data files to support most types of terminals.
+
+Package: neofetch
+Version: 7.3.11
+Architecture: all
+Maintainer: Procursus Team <support@procurs.us>
+Installed-Size: 580
+Depends: bash (>= 5.0), awk
+Conflicts: com.matdev.neofetch-ios
+Replaces: com.matdev.neofetch-ios
+Filename: pool/main/n/neofetch/neofetch_7.3.11_all.deb
+Size: 191938
+MD5sum: 7f8a5590ba2fd92bb6df447a8127de55
+SHA1: b7968b75a6a4000f3e703434347882a6a08c2175
+SHA256: da3887d9a6f7e2bd0239bb730c3f176d54cb2065a7a46d77e43e6e56fd61369c
+Section: Utilities
+Priority: optional
+Homepage: https://github.com/dylanaraps/neofetch
+Description: Shows System Information with Distribution Logo
+ Neoftech is a cross-platform and easy-to-use system information
+ command line script that collects your system information
+ and display it on the terminal next to an image, it could be your
+ distributions logo or any ascii art of your choice.
+Author: Dylan Araps <dylan.araps@gmail.com>
+

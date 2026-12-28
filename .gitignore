@@ -1,0 +1,28 @@
+# CRITICAL SECURITY: Never commit private GPG keys or keyrings
+*.sec
+*.key
+*.pem
+*.p12
+*.rev
+*private*
+*secret*
+secring*
+trustdb.gpg*
+private-keys-v1.d/
+openpgp-revocs.d/
+.gnupg/
+
+# OS & Editor junk
+.DS_Store
+._*
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# Temporary & cache files
+*.tmp
+*.bak
+__pycache__/
+*.pyc
+.staging/

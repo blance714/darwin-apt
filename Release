@@ -1,0 +1,29 @@
+Origin: blance714 tvOS Rootless
+Label: blance714 tvOS Rootless
+Suite: stable
+Codename: tvos
+Version: 1.0
+Architectures: appletvos-arm64 all
+Components: main
+Description: Rootless APT repository for tvOS (appletvos-arm64, /var/jb)
+Date: Mon, 28 Dec 2026 09:36:28 +0000
+MD5Sum:
+ 6e90c953c8d00fe88547a052f15512dc            96481 Packages
+ f8d8f0e906bb4a1c67589410fababb3c            24885 Packages.gz
+ d71fc29786f8b60e5e34841f6b2b2ec8            21844 Packages.xz
+ 6dbd82e9b17b572be69706ef2407ba08            22450 Packages.zst
+SHA1:
+ 18c81f7a82323d1ce9a78b09929b6db98d7db645            96481 Packages
+ cb58fa2b94999b51292e6c849c47a1aae642b372            24885 Packages.gz
+ a6e07e17201dad580889a2cec90aada956b0cb37            21844 Packages.xz
+ 6f942312f840c9716df52f6ae8474486c0a0355a            22450 Packages.zst
+SHA256:
+ 61b7cfeda51a007967ddce2cb2a72c603309f4622fa6f90ca409774640fcff25            96481 Packages
+ 9eecef4192c9e713bcddd99ee55d7ece300c675aadb5cca2c54cac4487af1cfa            24885 Packages.gz
+ e6316e1cc6863b344e3921bd9e21137f9ed1832384bc8887318446c169eb7cbf            21844 Packages.xz
+ 3c8108de47df56019ac0a75a62443ebcb47f28defd508bad15d943e712dd9b55            22450 Packages.zst
+SHA512:
+ 3d919cc6af52e9e083aae66822daf3ff8887898869ab1e02e8edb814d90415b1631aeed1d04bf2ee6af1f7e6ce6832f05c15419f40afd121c9ad5e4e07eeacf8            96481 Packages
+ 10cc2140ef7271d61983eddefdab48556b222c1117c3230a73037603620173b93d7f42c0c5f128c32063067bffa536cbd91f853dac4c514b166e1633b7d74d8f            24885 Packages.gz
+ 3c88aabe8e8859bb197173788cf851b450dcd6f38bbdfc8a0169aba4e240d93883e2b9a86cc3cc3c0b6342e15c823d35eeee605e008c334ea38c29c94136b6c6            21844 Packages.xz
+ 71ec8149feced63e896cd849cdabf6ce71b69473a99fad53bd1122179c74c18189033b936d6fcd99b96055b1e4f9af2bb9efc282bf9ca1575551e5bd11bbb5f0            22450 Packages.zst

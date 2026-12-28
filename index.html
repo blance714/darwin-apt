@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>blance714 tvOS Rootless APT Repository</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --bg-elev: #111827;
+      --bg-card: #151e2e;
+      --border: #243047;
+      --text: #e5ecf6;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --green: #34d399;
+      --green-soft: rgba(52, 211, 153, 0.14);
+      --purple: #a78bfa;
+      --purple-soft: rgba(167, 139, 250, 0.14);
+      --code-bg: #090d14;
+      --radius: 12px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: radial-gradient(circle at top right, #13203a 0%, var(--bg) 45%);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 36px 20px 72px;
+    }
+    header {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+    }
+    .badge.green {
+      background: var(--green-soft);
+      color: var(--green);
+      border-color: rgba(52, 211, 153, 0.28);
+    }
+    .badge.purple {
+      background: var(--purple-soft);
+      color: var(--purple);
+      border-color: rgba(167, 139, 250, 0.28);
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(26px, 4vw, 36px);
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 760px;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .stat {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+    }
+    .stat-label {
+      font-size: 12px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .stat-val {
+      font-size: 20px;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+    .stat-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+      font-family: var(--mono);
+      word-break: break-all;
+    }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .setup-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    @media (min-width: 860px) {
+      .setup-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    .snippet-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    pre {
+      margin: 0;
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      overflow-x: auto;
+      font-family: var(--mono);
+      font-size: 12.5px;
+      color: #dbeafe;
+      line-height: 1.5;
+    }
+    button.copy-btn {
+      background: var(--bg-elev);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: border-color 0.15s, color 0.15s;
+    }
+    button.copy-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .key-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+      font-size: 13px;
+    }
+    .key-pill {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-family: var(--mono);
+      font-size: 12px;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .controls input, .controls select {
+      background: var(--code-bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 14px;
+      outline: none;
+    }
+    .controls input {
+      flex: 1 1 260px;
+    }
+    .controls input:focus, .controls select:focus {
+      border-color: var(--accent);
+    }
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--code-bg);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+    th, td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid #1b2538;
+      vertical-align: top;
+    }
+    th {
+      background: #101726;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      position: sticky;
+      top: 0;
+    }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: rgba(56, 189, 248, 0.04); }
+    .pkg-name {
+      font-family: var(--mono);
+      font-weight: 600;
+      color: #f8fafc;
+      white-space: nowrap;
+    }
+    .pkg-ver {
+      font-family: var(--mono);
+      color: var(--green);
+      white-space: nowrap;
+    }
+    .pkg-arch {
+      font-family: var(--mono);
+      font-size: 12px;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    .pkg-arch.all {
+      color: var(--purple);
+      border-color: rgba(167, 139, 250, 0.35);
+    }
+    .pkg-desc {
+      color: var(--muted);
+      max-width: 440px;
+    }
+    .pkg-size {
+      font-family: var(--mono);
+      color: var(--muted);
+      white-space: nowrap;
+      text-align: right;
+    }
+    .empty {
+      text-align: center;
+      padding: 32px;
+      color: var(--muted);
+    }
+    footer {
+      margin-top: 28px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="badges">
+        <span class="badge">tvOS Rootless</span>
+        <span class="badge green">appletvos-arm64 &amp; all</span>
+        <span class="badge purple">Prefix: /var/jb</span>
+        <span class="badge">GPG Signed (Ed25519)</span>
+      </div>
+      <h1>blance714 tvOS Rootless APT Repository</h1>
+      <p class="subtitle">
+        Static, dual-layout APT repository (standard <code>dists/tvos/main</code> suite &amp; flat root <code>./</code>)
+        built for rootless tvOS (<code>appletvos-arm64</code>, <code>/var/jb</code>) with Procursus packages.
+      </p>
+    </header>
+
+    <section class="stats-grid">
+      <div class="stat">
+        <div class="stat-label">Packages Indexed</div>
+        <div class="stat-val" id="stat-count">119</div>
+        <div class="stat-sub">all: 6 · appletvos-arm64: 113</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Total Archive Size</div>
+        <div class="stat-val">58.39 MiB</div>
+        <div class="stat-sub">Suite: tvos / main</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Last Updated (UTC)</div>
+        <div class="stat-val" style="font-size:15px;padding-top:4px">2026-12-28 09:36:28 UTC</div>
+        <div class="stat-sub">Dual Suite + Flat Signed</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">GPG Signing Key</div>
+        <div class="stat-val" style="font-size:14px;padding-top:4px;font-family:var(--mono)">FE2C306C0A40D9B8</div>
+        <div class="stat-sub">00F9 79AC C7D8 836A E8F9 5AF6 FE2C 306C 0A40 D9B8</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Quick Setup</h2>
+      <div class="setup-grid">
+        <div>
+          <div class="snippet-label">
+            <span>1. One-Line Setup (Rootless tvOS)</span>
+            <button class="copy-btn" data-copy="cmd-oneliner">Copy</button>
+          </div>
+          <pre id="cmd-oneliner">curl -fsSL https://blance714.github.io/tvos-apt/setup.sh | sudo sh</pre>
+
+          <div class="snippet-label" style="margin-top:14px">
+            <span>Flat Repo Fallback (single-line sources.list)</span>
+            <button class="copy-btn" data-copy="cmd-flat">Copy</button>
+          </div>
+          <pre id="cmd-flat">deb [signed-by=/var/jb/usr/share/keyrings/blance-tvos-archive-keyring.gpg] https://blance714.github.io/tvos-apt/ ./</pre>
+        </div>
+
+        <div>
+          <div class="snippet-label">
+            <span>2. Manual DEB822 (/var/jb/etc/apt/sources.list.d/blance-tvos.sources)</span>
+            <button class="copy-btn" data-copy="cmd-deb822">Copy</button>
+          </div>
+          <pre id="cmd-deb822">Types: deb
+URIs: https://blance714.github.io/tvos-apt/
+Suites: tvos
+Components: main
+Signed-By: /var/jb/usr/share/keyrings/blance-tvos-archive-keyring.gpg</pre>
+        </div>
+      </div>
+
+      <div class="key-links">
+        <a class="key-pill" href="blance-tvos-archive-keyring.gpg">blance-tvos-archive-keyring.gpg</a>
+        <a class="key-pill" href="blance-tvos-archive-keyring.asc">blance-tvos-archive-keyring.asc</a>
+        <a class="key-pill" href="setup.sh">setup.sh</a>
+        <a class="key-pill" href="dists/tvos/InRelease">dists/tvos/InRelease</a>
+        <a class="key-pill" href="InRelease">InRelease (flat)</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>
+        <span>Hosted Packages</span>
+        <span style="font-size:13px;font-weight:500;color:var(--muted)" id="shown-count">Showing 119 of 119</span>
+      </h2>
+
+      <div class="controls">
+        <input id="search" type="search" placeholder="Search package name, version, section, or description..." autocomplete="off">
+        <select id="arch-filter">
+          <option value="">All Architectures</option>
+          <option value="appletvos-arm64">appletvos-arm64</option>
+          <option value="all">all</option>
+        </select>
+        <select id="section-filter">
+          <option value="">All Sections</option>
+          <option value="Archiving">Archiving</option>
+          <option value="Development">Development</option>
+          <option value="Documentation">Documentation</option>
+          <option value="Keyrings">Keyrings</option>
+          <option value="Libraries">Libraries</option>
+          <option value="Localizations">Localizations</option>
+          <option value="Networking">Networking</option>
+          <option value="Security">Security</option>
+          <option value="System">System</option>
+          <option value="Utilities">Utilities</option>
+        </select>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Package</th>
+              <th>Version</th>
+              <th>Arch</th>
+              <th>Section</th>
+              <th>Description</th>
+              <th style="text-align:right">Size</th>
+            </tr>
+          </thead>
+          <tbody id="pkg-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer>
+      Hosted on GitHub Pages · Repository: <a href="https://github.com/blance714/tvos-apt">blance714/tvos-apt</a>
+    </footer>
+  </div>
+
+  <script>
+    const PACKAGES = [{"name": "autopoint", "version": "1.0", "arch": "appletvos-arm64", "section": "Development", "size": 668412, "sizeHuman": "652.7 KiB", "filename": "pool/main/a/autopoint/autopoint_1.0_appletvos-arm64.deb", "summary": "autopoint program from GNU gettext", "homepage": "http://www.gnu.org/software/gettext/"}, {"name": "blance-tvos-keyring", "version": "1.0.0", "arch": "all", "section": "Keyrings", "size": 1232, "sizeHuman": "1.2 KiB", "filename": "pool/main/b/blance-tvos-keyring/blance-tvos-keyring_1.0.0_all.deb", "summary": "GnuPG archive key of the blance714 tvOS Rootless APT repository", "homepage": "https://blance714.github.io/tvos-apt/"}, {"name": "brotli", "version": "1.2.1", "arch": "appletvos-arm64", "section": "Utilities", "size": 18432, "sizeHuman": "18.0 KiB", "filename": "pool/main/b/brotli/brotli_1.2.1_appletvos-arm64.deb", "summary": "Command line utility for the Brotli compression format", "homepage": "https://www.brotli.org/"}, {"name": "ca-certificates", "version": "20261228", "arch": "all", "section": "Utilities", "size": 108270, "sizeHuman": "105.7 KiB", "filename": "pool/main/c/ca-certificates/ca-certificates_20261228_all.deb", "summary": "Common CA certificates", "homepage": ""}, {"name": "curl", "version": "8.24.0", "arch": "appletvos-arm64", "section": "Networking", "size": 253728, "sizeHuman": "247.8 KiB", "filename": "pool/main/c/curl/curl_8.24.0_appletvos-arm64.deb", "summary": "command line tool for transferring data with URL syntax", "homepage": "http://curl.haxx.se/"}, {"name": "fastfetch", "version": "2.73.1", "arch": "appletvos-arm64", "section": "Utilities", "size": 585088, "sizeHuman": "571.4 KiB", "filename": "pool/main/f/fastfetch/fastfetch_2.73.1_appletvos-arm64.deb", "summary": "An actively maintained, feature-rich and performance oriented, neofetch like system information tool", "homepage": "https://github.com/fastfetch-cli/fastfetch"}, {"name": "gettext", "version": "1.0", "arch": "appletvos-arm64", "section": "System", "size": 1953170, "sizeHuman": "1.86 MiB", "filename": "pool/main/g/gettext/gettext_1.0_appletvos-arm64.deb", "summary": "internationalization helper for strings", "homepage": "http://www.gnu.org/software/gettext/"}, {"name": "gettext-base", "version": "1.0", "arch": "appletvos-arm64", "section": "System", "size": 87464, "sizeHuman": "85.4 KiB", "filename": "pool/main/g/gettext-base/gettext-base_1.0_appletvos-arm64.deb", "summary": "GNU Internationalization utilities for the base system", "homepage": "http://www.gnu.org/software/gettext/"}, {"name": "gettext-localizations", "version": "2020.10.07", "arch": "appletvos-arm64", "section": "Localizations", "size": 2060948, "sizeHuman": "1.97 MiB", "filename": "pool/main/g/gettext-localizations/gettext-localizations_2020.10.07_appletvos-arm64.deb", "summary": "Locale files necessary for command line tool translation.", "homepage": ""}, {"name": "gnutls-bin", "version": "3.8.14", "arch": "appletvos-arm64", "section": "Utilities", "size": 333582, "sizeHuman": "325.8 KiB", "filename": "pool/main/g/gnutls-bin/gnutls-bin_3.8.14_appletvos-arm64.deb", "summary": "GNU TLS library - commandline utilities", "homepage": ""}, {"name": "gpgrt-tools", "version": "1.61", "arch": "appletvos-arm64", "section": "Utilities", "size": 221926, "sizeHuman": "216.7 KiB", "filename": "pool/main/g/gpgrt-tools/gpgrt-tools_1.61_appletvos-arm64.deb", "summary": "gpgrt (also known as libgpg-error) defines common error values, messages, and common runtime functionality for all GnuPG components. This package contains yat2m, a Texinfo to nroff/troff converter useful for building manpages, and gpg-error, a binary for deciphering GnuPG/libgcrypt error codes.", "homepage": ""}, {"name": "icu-devtools", "version": "79.1", "arch": "appletvos-arm64", "section": "Development", "size": 218286, "sizeHuman": "213.2 KiB", "filename": "pool/main/i/icu-devtools/icu-devtools_79.1_appletvos-arm64.deb", "summary": "Development utilities for International Components for Unicode", "homepage": ""}, {"name": "idn2", "version": "2.3.8", "arch": "appletvos-arm64", "section": "Utilities", "size": 39336, "sizeHuman": "38.4 KiB", "filename": "pool/main/i/idn2/idn2_2.3.8_appletvos-arm64.deb", "summary": "Internationalized domain names (IDNA2008/TR46) command line tool", "homepage": "https://www.gnu.org/software/libidn/#libidn2"}, {"name": "libbrotli-dev", "version": "1.2.1", "arch": "appletvos-arm64", "section": "Development", "size": 856484, "sizeHuman": "836.4 KiB", "filename": "pool/main/l/libbrotli-dev/libbrotli-dev_1.2.1_appletvos-arm64.deb", "summary": "Development files for the Brotli compression format", "homepage": "https://www.brotli.org/"}, {"name": "libbrotli1", "version": "1.2.1", "arch": "appletvos-arm64", "section": "Development", "size": 415200, "sizeHuman": "405.5 KiB", "filename": "pool/main/l/libbrotli1/libbrotli1_1.2.1_appletvos-arm64.deb", "summary": "Shared libraries for the Brotli compression format", "homepage": "https://www.brotli.org/"}, {"name": "libc-ares-dev", "version": "1.34.9", "arch": "appletvos-arm64", "section": "Development", "size": 434226, "sizeHuman": "424.0 KiB", "filename": "pool/main/l/libc-ares-dev/libc-ares-dev_1.34.9_appletvos-arm64.deb", "summary": "Development files for the c-ares asynchronous name resolver library.", "homepage": "https://c-ares.haxx.se/"}, {"name": "libc-ares2", "version": "1.34.9", "arch": "appletvos-arm64", "section": "Development", "size": 86774, "sizeHuman": "84.7 KiB", "filename": "pool/main/l/libc-ares2/libc-ares2_1.34.9_appletvos-arm64.deb", "summary": "Shared libraries for the c-ares asynchronous name resolver library.", "homepage": "https://c-ares.haxx.se/"}, {"name": "libcurl4", "version": "8.24.0", "arch": "appletvos-arm64", "section": "Libraries", "size": 414724, "sizeHuman": "405.0 KiB", "filename": "pool/main/l/libcurl4/libcurl4_8.24.0_appletvos-arm64.deb", "summary": "easy-to-use client-side URL transfer library (OpenSSL flavour)", "homepage": "http://curl.haxx.se/"}, {"name": "libcurl4-openssl-dev", "version": "8.24.0", "arch": "appletvos-arm64", "section": "Development", "size": 2323260, "sizeHuman": "2.22 MiB", "filename": "pool/main/l/libcurl4-openssl-dev/libcurl4-openssl-dev_8.24.0_appletvos-arm64.deb", "summary": "development files and documentation for libcurl (OpenSSL flavour)", "homepage": "http://curl.haxx.se/"}, {"name": "libevent-2.1-7", "version": "2.1.13", "arch": "appletvos-arm64", "section": "Libraries", "size": 138966, "sizeHuman": "135.7 KiB", "filename": "pool/main/l/libevent-2.1-7/libevent-2.1-7_2.1.13_appletvos-arm64.deb", "summary": "Asynchronous event notification library", "homepage": ""}, {"name": "libevent-core-2.1-7", "version": "2.1.13", "arch": "appletvos-arm64", "section": "Libraries", "size": 79054, "sizeHuman": "77.2 KiB", "filename": "pool/main/l/libevent-core-2.1-7/libevent-core-2.1-7_2.1.13_appletvos-arm64.deb", "summary": "Asynchronous event notification library (core)", "homepage": ""}, {"name": "libevent-dev", "version": "2.1.13", "arch": "appletvos-arm64", "section": "Development", "size": 402746, "sizeHuman": "393.3 KiB", "filename": "pool/main/l/libevent-dev/libevent-dev_2.1.13_appletvos-arm64.deb", "summary": "Asynchronous event notification library (development files)", "homepage": ""}, {"name": "libevent-extra-2.1-7", "version": "2.1.13", "arch": "appletvos-arm64", "section": "Libraries", "size": 57174, "sizeHuman": "55.8 KiB", "filename": "pool/main/l/libevent-extra-2.1-7/libevent-extra-2.1-7_2.1.13_appletvos-arm64.deb", "summary": "Asynchronous event notification library (extra)", "homepage": ""}, {"name": "libevent-openssl-2.1-7", "version": "2.1.13", "arch": "appletvos-arm64", "section": "Libraries", "size": 11916, "sizeHuman": "11.6 KiB", "filename": "pool/main/l/libevent-openssl-2.1-7/libevent-openssl-2.1-7_2.1.13_appletvos-arm64.deb", "summary": "Asynchronous event notification library (openssl)", "homepage": ""}, {"name": "libevent-pthreads-2.1-7", "version": "2.1.13", "arch": "appletvos-arm64", "section": "Libraries", "size": 5392, "sizeHuman": "5.3 KiB", "filename": "pool/main/l/libevent-pthreads-2.1-7/libevent-pthreads-2.1-7_2.1.13_appletvos-arm64.deb", "summary": "Asynchronous event notification library (pthreads)", "homepage": ""}, {"name": "libffi-dev", "version": "3.7.1", "arch": "appletvos-arm64", "section": "Development", "size": 35378, "sizeHuman": "34.5 KiB", "filename": "pool/main/l/libffi-dev/libffi-dev_3.7.1_appletvos-arm64.deb", "summary": "Foreign Function Interface library (development files)", "homepage": ""}, {"name": "libffi8", "version": "3.7.1", "arch": "appletvos-arm64", "section": "Libraries", "size": 9876, "sizeHuman": "9.6 KiB", "filename": "pool/main/l/libffi8/libffi8_3.7.1_appletvos-arm64.deb", "summary": "Foreign Function Interface library runtime", "homepage": ""}, {"name": "libgcrypt20", "version": "1.12.2", "arch": "appletvos-arm64", "section": "Libraries", "size": 514430, "sizeHuman": "502.4 KiB", "filename": "pool/main/l/libgcrypt20/libgcrypt20_1.12.2_appletvos-arm64.deb", "summary": "LGPL cryptographic algorithm library (Libraries)", "homepage": ""}, {"name": "libgcrypt20-dev", "version": "1.12.2", "arch": "appletvos-arm64", "section": "Development", "size": 1285572, "sizeHuman": "1.23 MiB", "filename": "pool/main/l/libgcrypt20-dev/libgcrypt20-dev_1.12.2_appletvos-arm64.deb", "summary": "LGPL cryptographic algorithm library (Development files)", "homepage": ""}, {"name": "libgettextpo-dev", "version": "1.0", "arch": "appletvos-arm64", "section": "Development", "size": 561860, "sizeHuman": "548.7 KiB", "filename": "pool/main/l/libgettextpo-dev/libgettextpo-dev_1.0_appletvos-arm64.deb", "summary": "process PO files - static libraries and headers", "homepage": "http://www.gnu.org/software/gettext/"}, {"name": "libgettextpo0", "version": "1.0", "arch": "appletvos-arm64", "section": "Libraries", "size": 168278, "sizeHuman": "164.3 KiB", "filename": "pool/main/l/libgettextpo0/libgettextpo0_1.0_appletvos-arm64.deb", "summary": "process PO files - shared library", "homepage": "http://www.gnu.org/software/gettext/"}, {"name": "libgmp-dev", "version": "6.3.0", "arch": "appletvos-arm64", "section": "Development", "size": 730108, "sizeHuman": "713.0 KiB", "filename": "pool/main/l/libgmp-dev/libgmp-dev_6.3.0_appletvos-arm64.deb", "summary": "Multiprecision arithmetic library developers tools", "homepage": "https://gmplib.org/"}, {"name": "libgmp10", "version": "6.3.0", "arch": "appletvos-arm64", "section": "Libraries", "size": 293752, "sizeHuman": "286.9 KiB", "filename": "pool/main/l/libgmp10/libgmp10_6.3.0_appletvos-arm64.deb", "summary": "Multiprecision arithmetic library", "homepage": "https://gmplib.org/"}, {"name": "libgmpxx4ldbl", "version": "6.3.0", "arch": "appletvos-arm64", "section": "Libraries", "size": 38832, "sizeHuman": "37.9 KiB", "filename": "pool/main/l/libgmpxx4ldbl/libgmpxx4ldbl_6.3.0_appletvos-arm64.deb", "summary": "Multiprecision arithmetic library (C++ bindings)", "homepage": "https://gmplib.org/"}, {"name": "libgnutls30", "version": "3.8.14", "arch": "appletvos-arm64", "section": "Libraries", "size": 943802, "sizeHuman": "921.7 KiB", "filename": "pool/main/l/libgnutls30/libgnutls30_3.8.14_appletvos-arm64.deb", "summary": "GNU TLS library - main runtime library", "homepage": "http://www.gnu.org/software/gnutls/"}, {"name": "libgnutls30-dev", "version": "3.8.14", "arch": "appletvos-arm64", "section": "Libraries", "size": 206052, "sizeHuman": "201.2 KiB", "filename": "pool/main/l/libgnutls30-dev/libgnutls30-dev_3.8.14_appletvos-arm64.deb", "summary": "GNU TLS library - development files", "homepage": "http://www.gnu.org/software/gnutls/"}, {"name": "libgnutlsxx30", "version": "3.8.14", "arch": "appletvos-arm64", "section": "Libraries", "size": 142862, "sizeHuman": "139.5 KiB", "filename": "pool/main/l/libgnutlsxx30/libgnutlsxx30_3.8.14_appletvos-arm64.deb", "summary": "GNU TLS library - C++ runtime library", "homepage": "http://www.gnu.org/software/gnutls/"}, {"name": "libgpg-error-dev", "version": "1.61", "arch": "appletvos-arm64", "section": "Development", "size": 228294, "sizeHuman": "222.9 KiB", "filename": "pool/main/l/libgpg-error-dev/libgpg-error-dev_1.61_appletvos-arm64.deb", "summary": "GnuPG development runtime library (developer tools)", "homepage": ""}, {"name": "libgpg-error0", "version": "1.61", "arch": "appletvos-arm64", "section": "Libraries", "size": 94832, "sizeHuman": "92.6 KiB", "filename": "pool/main/l/libgpg-error0/libgpg-error0_1.61_appletvos-arm64.deb", "summary": "GnuPG development runtime library", "homepage": ""}, {"name": "libhogweed7", "version": "4.0", "arch": "appletvos-arm64", "section": "Libraries", "size": 216416, "sizeHuman": "211.3 KiB", "filename": "pool/main/l/libhogweed7/libhogweed7_4.0_appletvos-arm64.deb", "summary": "low level cryptographic library (public-key cryptos)", "homepage": "http://www.lysator.liu.se/~nisse/nettle/"}, {"name": "libicu-dev", "version": "79.1", "arch": "appletvos-arm64", "section": "Development", "size": 17058, "sizeHuman": "16.7 KiB", "filename": "pool/main/l/libicu-dev/libicu-dev_79.1_appletvos-arm64.deb", "summary": "Development files for International Components for Unicode", "homepage": ""}, {"name": "libicu79", "version": "79.1", "arch": "appletvos-arm64", "section": "Libraries", "size": 13921288, "sizeHuman": "13.28 MiB", "filename": "pool/main/l/libicu79/libicu79_79.1_appletvos-arm64.deb", "summary": "International Components for Unicode", "homepage": ""}, {"name": "libidn2-0", "version": "2.3.8", "arch": "appletvos-arm64", "section": "Libraries", "size": 126012, "sizeHuman": "123.1 KiB", "filename": "pool/main/l/libidn2-0/libidn2-0_2.3.8_appletvos-arm64.deb", "summary": "Internationalized domain names (IDNA2008/TR46) library", "homepage": "https://www.gnu.org/software/libidn/#libidn2"}, {"name": "libidn2-dev", "version": "2.3.8", "arch": "appletvos-arm64", "section": "Development", "size": 223290, "sizeHuman": "218.1 KiB", "filename": "pool/main/l/libidn2-dev/libidn2-dev_2.3.8_appletvos-arm64.deb", "summary": "Internationalized domain names (IDNA2008/TR46) development files", "homepage": "https://www.gnu.org/software/libidn/#libidn2"}, {"name": "libintl-dev", "version": "1.0", "arch": "appletvos-arm64", "section": "Development", "size": 232868, "sizeHuman": "227.4 KiB", "filename": "pool/main/l/libintl-dev/libintl-dev_1.0_appletvos-arm64.deb", "summary": "internationalization helper for strings - development files", "homepage": "http://www.gnu.org/software/gettext/"}, {"name": "libintl8", "version": "1.0", "arch": "appletvos-arm64", "section": "System", "size": 76698, "sizeHuman": "74.9 KiB", "filename": "pool/main/l/libintl8/libintl8_1.0_appletvos-arm64.deb", "summary": "internationalization helper for strings", "homepage": "http://www.gnu.org/software/gettext/"}, {"name": "libiosexec-dev", "version": "1.3.1", "arch": "appletvos-arm64", "section": "Development", "size": 30810, "sizeHuman": "30.1 KiB", "filename": "pool/main/l/libiosexec-dev/libiosexec-dev_1.3.1_appletvos-arm64.deb", "summary": "development files for libiosexec", "homepage": "http://github.com/ProcursusTeam/libiosexec"}, {"name": "libiosexec1", "version": "1.3.1", "arch": "appletvos-arm64", "section": "Libraries", "size": 10402, "sizeHuman": "10.2 KiB", "filename": "pool/main/l/libiosexec1/libiosexec1_1.3.1_appletvos-arm64.deb", "summary": "shim for execve w/ shell script support", "homepage": "http://github.com/ProcursusTeam/libiosexec"}, {"name": "liblz4-1", "version": "1.11.1", "arch": "appletvos-arm64", "section": "Libraries", "size": 70166, "sizeHuman": "68.5 KiB", "filename": "pool/main/l/liblz4-1/liblz4-1_1.11.1_appletvos-arm64.deb", "summary": "Fast LZ compression algorithm library - runtime", "homepage": "http://tukaani.org/lzma/"}, {"name": "liblz4-dev", "version": "1.11.1", "arch": "appletvos-arm64", "section": "Development", "size": 222202, "sizeHuman": "217.0 KiB", "filename": "pool/main/l/liblz4-dev/liblz4-dev_1.11.1_appletvos-arm64.deb", "summary": "Fast LZ compression algorithm library - development files", "homepage": "http://tukaani.org/lzma/"}, {"name": "liblzma-dev", "version": "5.8.5", "arch": "appletvos-arm64", "section": "Development", "size": 237414, "sizeHuman": "231.8 KiB", "filename": "pool/main/l/liblzma-dev/liblzma-dev_5.8.5_appletvos-arm64.deb", "summary": "XZ-format compression library - development files", "homepage": "https://tukaani.org/xz/"}, {"name": "liblzma5", "version": "5.8.5", "arch": "appletvos-arm64", "section": "Libraries", "size": 136408, "sizeHuman": "133.2 KiB", "filename": "pool/main/l/liblzma5/liblzma5_5.8.5_appletvos-arm64.deb", "summary": "XZ-format compression library", "homepage": "https://tukaani.org/xz/"}, {"name": "libncurses-dev", "version": "6.6", "arch": "appletvos-arm64", "section": "Development", "size": 1080426, "sizeHuman": "1.03 MiB", "filename": "pool/main/l/libncurses-dev/libncurses-dev_6.6_appletvos-arm64.deb", "summary": "developer's libraries for ncurses", "homepage": ""}, {"name": "libncursesw6", "version": "6.6", "arch": "appletvos-arm64", "section": "Libraries", "size": 402246, "sizeHuman": "392.8 KiB", "filename": "pool/main/l/libncursesw6/libncursesw6_6.6_appletvos-arm64.deb", "summary": "shared libraries for terminal handling (wide character support)", "homepage": ""}, {"name": "libnettle9", "version": "4.0", "arch": "appletvos-arm64", "section": "Libraries", "size": 192184, "sizeHuman": "187.7 KiB", "filename": "pool/main/l/libnettle9/libnettle9_4.0_appletvos-arm64.deb", "summary": "low level cryptographic library (symmetric and one-way cryptos)", "homepage": "http://www.lysator.liu.se/~nisse/nettle/"}, {"name": "libnghttp2-14", "version": "1.71.0", "arch": "appletvos-arm64", "section": "Libraries", "size": 67212, "sizeHuman": "65.6 KiB", "filename": "pool/main/l/libnghttp2-14/libnghttp2-14_1.71.0_appletvos-arm64.deb", "summary": "library implementing HTTP/2 protocol (shared library)", "homepage": "https://nghttp2.org/"}, {"name": "libnghttp2-dev", "version": "1.71.0", "arch": "appletvos-arm64", "section": "Development", "size": 247114, "sizeHuman": "241.3 KiB", "filename": "pool/main/l/libnghttp2-dev/libnghttp2-dev_1.71.0_appletvos-arm64.deb", "summary": "library implementing HTTP/2 protocol (development files)", "homepage": "https://nghttp2.org/"}, {"name": "libnghttp3-9", "version": "1.19.0", "arch": "appletvos-arm64", "section": "Libraries", "size": 63782, "sizeHuman": "62.3 KiB", "filename": "pool/main/l/libnghttp3-9/libnghttp3-9_1.19.0_appletvos-arm64.deb", "summary": "HTTP/3 library with QUIC and QPACK (library)", "homepage": "https://nghttp2.org/nghttp3/"}, {"name": "libnghttp3-dev", "version": "1.19.0", "arch": "appletvos-arm64", "section": "Development", "size": 220120, "sizeHuman": "215.0 KiB", "filename": "pool/main/l/libnghttp3-dev/libnghttp3-dev_1.19.0_appletvos-arm64.deb", "summary": "HTTP/3 library with QUIC and QPACK (development)", "homepage": "https://nghttp2.org/nghttp3/"}, {"name": "libngtcp2-16", "version": "1.25.0", "arch": "appletvos-arm64", "section": "Libraries", "size": 125512, "sizeHuman": "122.6 KiB", "filename": "pool/main/l/libngtcp2-16/libngtcp2-16_1.25.0_appletvos-arm64.deb", "summary": "implementation of QUIC protocol (library)", "homepage": "https://nghttp2.org/ngtcp2/"}, {"name": "libngtcp2-crypto-gnutls-dev", "version": "1.25.0", "arch": "appletvos-arm64", "section": "Development", "size": 40562, "sizeHuman": "39.6 KiB", "filename": "pool/main/l/libngtcp2-crypto-gnutls-dev/libngtcp2-crypto-gnutls-dev_1.25.0_appletvos-arm64.deb", "summary": "implementation of QUIC protocol (development)", "homepage": "https://nghttp2.org/ngtcp2/"}, {"name": "libngtcp2-crypto-gnutls8", "version": "1.25.0", "arch": "appletvos-arm64", "section": "Libraries", "size": 14986, "sizeHuman": "14.6 KiB", "filename": "pool/main/l/libngtcp2-crypto-gnutls8/libngtcp2-crypto-gnutls8_1.25.0_appletvos-arm64.deb", "summary": "implementation of QUIC protocol (library)", "homepage": "https://nghttp2.org/ngtcp2/"}, {"name": "libngtcp2-crypto-ossl-dev", "version": "1.25.0", "arch": "appletvos-arm64", "section": "Development", "size": 39918, "sizeHuman": "39.0 KiB", "filename": "pool/main/l/libngtcp2-crypto-ossl-dev/libngtcp2-crypto-ossl-dev_1.25.0_appletvos-arm64.deb", "summary": "development files for crypto helper library (OpenSSL)", "homepage": "https://github.com/ngtcp2/ngtcp2"}, {"name": "libngtcp2-crypto-ossl0", "version": "1.25.0", "arch": "appletvos-arm64", "section": "Libraries", "size": 17268, "sizeHuman": "16.9 KiB", "filename": "pool/main/l/libngtcp2-crypto-ossl0/libngtcp2-crypto-ossl0_1.25.0_appletvos-arm64.deb", "summary": "crypto helper library for with OpenSSL backend", "homepage": "https://github.com/ngtcp2/ngtcp2"}, {"name": "libngtcp2-dev", "version": "1.25.0", "arch": "appletvos-arm64", "section": "Development", "size": 468304, "sizeHuman": "457.3 KiB", "filename": "pool/main/l/libngtcp2-dev/libngtcp2-dev_1.25.0_appletvos-arm64.deb", "summary": "implementation of QUIC protocol (development)", "homepage": "https://nghttp2.org/ngtcp2/"}, {"name": "libonig-dev", "version": "6.9.6", "arch": "appletvos-arm64", "section": "Development", "size": 460856, "sizeHuman": "450.1 KiB", "filename": "pool/main/l/libonig-dev/libonig-dev_6.9.6_appletvos-arm64.deb", "summary": "regular expression library - development files", "homepage": ""}, {"name": "libonig5", "version": "6.9.6", "arch": "appletvos-arm64", "section": "Development", "size": 171148, "sizeHuman": "167.1 KiB", "filename": "pool/main/l/libonig5/libonig5_6.9.6_appletvos-arm64.deb", "summary": "regular expression library", "homepage": ""}, {"name": "libp11-kit-dev", "version": "0.26.4", "arch": "appletvos-arm64", "section": "Development", "size": 107388, "sizeHuman": "104.9 KiB", "filename": "pool/main/l/libp11-kit-dev/libp11-kit-dev_0.26.4_appletvos-arm64.deb", "summary": "library for loading and coordinating access to PKCS#11 modules - development", "homepage": "https://p11-glue.github.io/p11-glue/p11-kit.html"}, {"name": "libp11-kit0", "version": "0.26.4", "arch": "appletvos-arm64", "section": "Libraries", "size": 214756, "sizeHuman": "209.7 KiB", "filename": "pool/main/l/libp11-kit0/libp11-kit0_0.26.4_appletvos-arm64.deb", "summary": "library for loading and coordinating access to PKCS#11 modules - runtime", "homepage": "https://p11-glue.github.io/p11-glue/p11-kit.html"}, {"name": "libpopt-dev", "version": "1.18", "arch": "appletvos-arm64", "section": "Development", "size": 74970, "sizeHuman": "73.2 KiB", "filename": "pool/main/l/libpopt-dev/libpopt-dev_1.18_appletvos-arm64.deb", "summary": "lib for parsing cmdline parameters - development files", "homepage": ""}, {"name": "libpopt0", "version": "1.18", "arch": "appletvos-arm64", "section": "Libraries", "size": 40816, "sizeHuman": "39.9 KiB", "filename": "pool/main/l/libpopt0/libpopt0_1.18_appletvos-arm64.deb", "summary": "lib for parsing cmdline parameters", "homepage": ""}, {"name": "libpsl-dev", "version": "0.23.3", "arch": "appletvos-arm64", "section": "Development", "size": 80914, "sizeHuman": "79.0 KiB", "filename": "pool/main/l/libpsl-dev/libpsl-dev_0.23.3_appletvos-arm64.deb", "summary": "Headers and development files for the C Public Suffix Library", "homepage": "https://rockdaboot.github.io/libpsl"}, {"name": "libpsl5", "version": "0.23.3", "arch": "appletvos-arm64", "section": "Libraries", "size": 66060, "sizeHuman": "64.5 KiB", "filename": "pool/main/l/libpsl5/libpsl5_0.23.3_appletvos-arm64.deb", "summary": "C library for the Public Suffix List", "homepage": "https://rockdaboot.github.io/libpsl"}, {"name": "libreadline-dev", "version": "8.3.0-1", "arch": "appletvos-arm64", "section": "Development", "size": 343878, "sizeHuman": "335.8 KiB", "filename": "pool/main/l/libreadline-dev/libreadline-dev_8.3.0-1_appletvos-arm64.deb", "summary": "GNU readline and history libraries, development files", "homepage": ""}, {"name": "libreadline8", "version": "8.3.0-1", "arch": "appletvos-arm64", "section": "Libraries", "size": 161824, "sizeHuman": "158.0 KiB", "filename": "pool/main/l/libreadline8/libreadline8_8.3.0-1_appletvos-arm64.deb", "summary": "GNU readline and history libraries, run-time libraries", "homepage": ""}, {"name": "librtmp-dev", "version": "2.6-1", "arch": "appletvos-arm64", "section": "Development", "size": 154434, "sizeHuman": "150.8 KiB", "filename": "pool/main/l/librtmp-dev/librtmp-dev_2.6-1_appletvos-arm64.deb", "summary": "toolkit for RTMP streams (development files)", "homepage": ""}, {"name": "librtmp1", "version": "2.6-1", "arch": "appletvos-arm64", "section": "Libraries", "size": 75126, "sizeHuman": "73.4 KiB", "filename": "pool/main/l/librtmp1/librtmp1_2.6-1_appletvos-arm64.deb", "summary": "toolkit for RTMP streams (shared library)", "homepage": ""}, {"name": "libssh2-1", "version": "1.11.0", "arch": "appletvos-arm64", "section": "Libraries", "size": 191664, "sizeHuman": "187.2 KiB", "filename": "pool/main/l/libssh2-1/libssh2-1_1.11.0_appletvos-arm64.deb", "summary": "SSH2 client-side library", "homepage": "https://www.libssh2.org/"}, {"name": "libssh2-dev", "version": "1.11.0", "arch": "appletvos-arm64", "section": "Development", "size": 551316, "sizeHuman": "538.4 KiB", "filename": "pool/main/l/libssh2-dev/libssh2-dev_1.11.0_appletvos-arm64.deb", "summary": "SSH2 client-side library (development headers)", "homepage": "https://www.libssh2.org/"}, {"name": "libssl-dev", "version": "4.0.4", "arch": "appletvos-arm64", "section": "Development", "size": 7215700, "sizeHuman": "6.88 MiB", "filename": "pool/main/l/libssl-dev/libssl-dev_4.0.4_appletvos-arm64.deb", "summary": "Secure Sockets Layer toolkit - development files", "homepage": ""}, {"name": "libssl-doc", "version": "4.0.4", "arch": "all", "section": "Documentation", "size": 2721882, "sizeHuman": "2.60 MiB", "filename": "pool/main/l/libssl-doc/libssl-doc_4.0.4_all.deb", "summary": "Secure Sockets Layer toolkit - development documentation", "homepage": ""}, {"name": "libssl4", "version": "4.0.4", "arch": "appletvos-arm64", "section": "Libraries", "size": 2698366, "sizeHuman": "2.57 MiB", "filename": "pool/main/l/libssl4/libssl4_4.0.4_appletvos-arm64.deb", "summary": "Secure Sockets Layer toolkit - shared libraries", "homepage": ""}, {"name": "libtasn1-6", "version": "4.21.0", "arch": "appletvos-arm64", "section": "Libraries", "size": 58052, "sizeHuman": "56.7 KiB", "filename": "pool/main/l/libtasn1-6/libtasn1-6_4.21.0_appletvos-arm64.deb", "summary": "Manage ASN.1 structures (runtime)", "homepage": "https://www.gnu.org/software/libtasn1"}, {"name": "libtasn1-6-dev", "version": "4.21.0", "arch": "appletvos-arm64", "section": "Development", "size": 165296, "sizeHuman": "161.4 KiB", "filename": "pool/main/l/libtasn1-6-dev/libtasn1-6-dev_4.21.0_appletvos-arm64.deb", "summary": "Manage ASN.1 structures (development)", "homepage": "https://www.gnu.org/software/libtasn1"}, {"name": "libtasn1-bin", "version": "4.21.0", "arch": "appletvos-arm64", "section": "Security", "size": 49402, "sizeHuman": "48.2 KiB", "filename": "pool/main/l/libtasn1-bin/libtasn1-bin_4.21.0_appletvos-arm64.deb", "summary": "Manage ASN.1 structures (binaries)", "homepage": "https://www.gnu.org/software/libtasn1"}, {"name": "libtextstyle-dev", "version": "1.0", "arch": "appletvos-arm64", "section": "Development", "size": 881148, "sizeHuman": "860.5 KiB", "filename": "pool/main/l/libtextstyle-dev/libtextstyle-dev_1.0_appletvos-arm64.deb", "summary": "internationalization helper for strings - development files", "homepage": "http://www.gnu.org/software/gettext/"}, {"name": "libtextstyle0v5", "version": "1.0", "arch": "appletvos-arm64", "section": "Libraries", "size": 138952, "sizeHuman": "135.7 KiB", "filename": "pool/main/l/libtextstyle0v5/libtextstyle0v5_1.0_appletvos-arm64.deb", "summary": "internationalization helper for strings", "homepage": "http://www.gnu.org/software/gettext/"}, {"name": "libunistring-dev", "version": "1.4.2", "arch": "appletvos-arm64", "section": "Development", "size": 1415304, "sizeHuman": "1.35 MiB", "filename": "pool/main/l/libunistring-dev/libunistring-dev_1.4.2_appletvos-arm64.deb", "summary": "Unicode string library for C - development files", "homepage": "https://www.gnu.org/software/libunistring/"}, {"name": "libunistring5", "version": "1.4.2", "arch": "appletvos-arm64", "section": "Libraries", "size": 755774, "sizeHuman": "738.1 KiB", "filename": "pool/main/l/libunistring5/libunistring5_1.4.2_appletvos-arm64.deb", "summary": "Unicode string library for C", "homepage": "https://www.gnu.org/software/libunistring/"}, {"name": "libutf8proc-dev", "version": "2.9.0", "arch": "appletvos-arm64", "section": "Development", "size": 156806, "sizeHuman": "153.1 KiB", "filename": "pool/main/l/libutf8proc-dev/libutf8proc-dev_2.9.0_appletvos-arm64.deb", "summary": "C library for processing UTF-8 Unicode data (development files)", "homepage": "http://juliastrings.github.io/utf8proc/"}, {"name": "libutf8proc3", "version": "2.9.0", "arch": "appletvos-arm64", "section": "Libraries", "size": 87264, "sizeHuman": "85.2 KiB", "filename": "pool/main/l/libutf8proc3/libutf8proc3_2.9.0_appletvos-arm64.deb", "summary": "C library for processing UTF-8 Unicode data (shared library)", "homepage": "http://juliastrings.github.io/utf8proc/"}, {"name": "libxxhash-dev", "version": "0.8.2", "arch": "appletvos-arm64", "section": "Development", "size": 90490, "sizeHuman": "88.4 KiB", "filename": "pool/main/l/libxxhash-dev/libxxhash-dev_0.8.2_appletvos-arm64.deb", "summary": "header files and a static library for libxxhash", "homepage": ""}, {"name": "libxxhash0", "version": "0.8.2", "arch": "appletvos-arm64", "section": "Libraries", "size": 11104, "sizeHuman": "10.8 KiB", "filename": "pool/main/l/libxxhash0/libxxhash0_0.8.2_appletvos-arm64.deb", "summary": "shared library for xxhash", "homepage": ""}, {"name": "libzstd-dev", "version": "1.6.0", "arch": "appletvos-arm64", "section": "Development", "size": 636536, "sizeHuman": "621.6 KiB", "filename": "pool/main/l/libzstd-dev/libzstd-dev_1.6.0_appletvos-arm64.deb", "summary": "fast lossless compression algorithm -- development files", "homepage": ""}, {"name": "libzstd1", "version": "1.6.0", "arch": "appletvos-arm64", "section": "Libraries", "size": 201532, "sizeHuman": "196.8 KiB", "filename": "pool/main/l/libzstd1/libzstd1_1.6.0_appletvos-arm64.deb", "summary": "fast lossless compression algorithm", "homepage": ""}, {"name": "lz4", "version": "1.11.1", "arch": "appletvos-arm64", "section": "Archiving", "size": 112288, "sizeHuman": "109.7 KiB", "filename": "pool/main/l/lz4/lz4_1.11.1_appletvos-arm64.deb", "summary": "Fast LZ compression algorithm library - tool", "homepage": "http://tukaani.org/lzma/"}, {"name": "ncurses-bin", "version": "6.6", "arch": "appletvos-arm64", "section": "Utilities", "size": 384308, "sizeHuman": "375.3 KiB", "filename": "pool/main/n/ncurses-bin/ncurses-bin_6.6_appletvos-arm64.deb", "summary": "terminal-related programs and man pages", "homepage": ""}, {"name": "ncurses-doc", "version": "6.6", "arch": "all", "section": "Development", "size": 577638, "sizeHuman": "564.1 KiB", "filename": "pool/main/n/ncurses-doc/ncurses-doc_6.6_all.deb", "summary": "developer's guide and documentation for ncurses", "homepage": ""}, {"name": "ncurses-term", "version": "6.6", "arch": "all", "section": "System", "size": 568916, "sizeHuman": "555.6 KiB", "filename": "pool/main/n/ncurses-term/ncurses-term_6.6_all.deb", "summary": "This package contains terminfo data files to support most types of terminals.", "homepage": ""}, {"name": "neofetch", "version": "7.3.11", "arch": "all", "section": "Utilities", "size": 191938, "sizeHuman": "187.4 KiB", "filename": "pool/main/n/neofetch/neofetch_7.3.11_all.deb", "summary": "Shows System Information with Distribution Logo", "homepage": "https://github.com/dylanaraps/neofetch"}, {"name": "nettle-bin", "version": "4.0", "arch": "appletvos-arm64", "section": "Utilities", "size": 53970, "sizeHuman": "52.7 KiB", "filename": "pool/main/n/nettle-bin/nettle-bin_4.0_appletvos-arm64.deb", "summary": "low level cryptographic library (binary tools)", "homepage": "http://www.lysator.liu.se/~nisse/nettle/"}, {"name": "nettle-dev", "version": "4.0", "arch": "appletvos-arm64", "section": "Development", "size": 1407962, "sizeHuman": "1.34 MiB", "filename": "pool/main/n/nettle-dev/nettle-dev_4.0_appletvos-arm64.deb", "summary": "low level cryptographic library (development files)", "homepage": "http://www.lysator.liu.se/~nisse/nettle/"}, {"name": "nghttp2", "version": "1.71.0", "arch": "appletvos-arm64", "section": "Networking", "size": 3660, "sizeHuman": "3.6 KiB", "filename": "pool/main/n/nghttp2/nghttp2_1.71.0_appletvos-arm64.deb", "summary": "server, proxy and client implementing HTTP/2", "homepage": "https://nghttp2.org/"}, {"name": "nghttp2-client", "version": "1.71.0", "arch": "appletvos-arm64", "section": "Networking", "size": 116904, "sizeHuman": "114.2 KiB", "filename": "pool/main/n/nghttp2-client/nghttp2-client_1.71.0_appletvos-arm64.deb", "summary": "client implementing HTTP/2 protocol", "homepage": "https://nghttp2.org/"}, {"name": "nghttp2-proxy", "version": "1.71.0", "arch": "appletvos-arm64", "section": "Networking", "size": 383508, "sizeHuman": "374.5 KiB", "filename": "pool/main/n/nghttp2-proxy/nghttp2-proxy_1.71.0_appletvos-arm64.deb", "summary": "reverse proxy implementing HTTP/2 protocol", "homepage": "https://nghttp2.org/"}, {"name": "nghttp2-server", "version": "1.71.0", "arch": "appletvos-arm64", "section": "Networking", "size": 97172, "sizeHuman": "94.9 KiB", "filename": "pool/main/n/nghttp2-server/nghttp2-server_1.71.0_appletvos-arm64.deb", "summary": "server implementing HTTP/2 protocol", "homepage": "https://nghttp2.org/"}, {"name": "openssl", "version": "4.0.4", "arch": "appletvos-arm64", "section": "Security", "size": 367388, "sizeHuman": "358.8 KiB", "filename": "pool/main/o/openssl/openssl_4.0.4_appletvos-arm64.deb", "summary": "Secure Sockets Layer toolkit - cryptographic utility", "homepage": ""}, {"name": "p11-kit", "version": "0.26.4", "arch": "appletvos-arm64", "section": "Security", "size": 132280, "sizeHuman": "129.2 KiB", "filename": "pool/main/p/p11-kit/p11-kit_0.26.4_appletvos-arm64.deb", "summary": "p11-glue utilities", "homepage": "https://p11-glue.github.io/p11-glue/p11-kit.html"}, {"name": "p11-kit-modules", "version": "0.26.4", "arch": "appletvos-arm64", "section": "Security", "size": 206132, "sizeHuman": "201.3 KiB", "filename": "pool/main/p/p11-kit-modules/p11-kit-modules_0.26.4_appletvos-arm64.deb", "summary": "p11-glue proxy and trust modules", "homepage": "https://p11-glue.github.io/p11-glue/p11-kit.html"}, {"name": "pfetch", "version": "0.6.0", "arch": "appletvos-arm64", "section": "Utilities", "size": 16796, "sizeHuman": "16.4 KiB", "filename": "pool/main/p/pfetch/pfetch_0.6.0_appletvos-arm64.deb", "summary": "A pretty system information tool written in POSIX sh", "homepage": ""}, {"name": "psl", "version": "0.23.3", "arch": "appletvos-arm64", "section": "Utilities", "size": 24698, "sizeHuman": "24.1 KiB", "filename": "pool/main/p/psl/psl_0.23.3_appletvos-arm64.deb", "summary": "Explore the Public Suffix List", "homepage": "https://rockdaboot.github.io/libpsl"}, {"name": "rtmpdump", "version": "2.6-1", "arch": "appletvos-arm64", "section": "Utilities", "size": 59836, "sizeHuman": "58.4 KiB", "filename": "pool/main/r/rtmpdump/rtmpdump_2.6-1_appletvos-arm64.deb", "summary": "small dumper for media content streamed over the RTMP protocol", "homepage": ""}, {"name": "tree", "version": "2.0.1", "arch": "appletvos-arm64", "section": "Utilities", "size": 51920, "sizeHuman": "50.7 KiB", "filename": "pool/main/t/tree/tree_2.0.1_appletvos-arm64.deb", "summary": "A directory listing program displaying a depth indented list of files", "homepage": ""}, {"name": "unzip", "version": "6.0-28", "arch": "appletvos-arm64", "section": "Archiving", "size": 148348, "sizeHuman": "144.9 KiB", "filename": "pool/main/u/unzip/unzip_6.0-28_appletvos-arm64.deb", "summary": "de-compesses files in zip format", "homepage": ""}, {"name": "xxhash", "version": "0.8.2", "arch": "appletvos-arm64", "section": "Security", "size": 30040, "sizeHuman": "29.3 KiB", "filename": "pool/main/x/xxhash/xxhash_0.8.2_appletvos-arm64.deb", "summary": "Extremely fast hash algorithm", "homepage": ""}, {"name": "xz-utils", "version": "5.8.5", "arch": "appletvos-arm64", "section": "Archiving", "size": 265136, "sizeHuman": "258.9 KiB", "filename": "pool/main/x/xz-utils/xz-utils_5.8.5_appletvos-arm64.deb", "summary": "XZ-format compression utilities", "homepage": "https://tukaani.org/xz/"}, {"name": "xzdec", "version": "5.8.5", "arch": "appletvos-arm64", "section": "Archiving", "size": 82490, "sizeHuman": "80.6 KiB", "filename": "pool/main/x/xzdec/xzdec_5.8.5_appletvos-arm64.deb", "summary": "XZ-format compression utilities - tiny decompressors", "homepage": "https://tukaani.org/xz/"}, {"name": "zip", "version": "3.0-12", "arch": "appletvos-arm64", "section": "Archiving", "size": 157608, "sizeHuman": "153.9 KiB", "filename": "pool/main/z/zip/zip_3.0-12_appletvos-arm64.deb", "summary": "standard Windows compression tool", "homepage": ""}, {"name": "zstd", "version": "1.6.0", "arch": "appletvos-arm64", "section": "Archiving", "size": 273640, "sizeHuman": "267.2 KiB", "filename": "pool/main/z/zstd/zstd_1.6.0_appletvos-arm64.deb", "summary": "fast lossless compression algorithm -- CLI tool", "homepage": ""}];
+
+    // Automatically adapt displayed repo URLs when accessed via a custom domain (e.g. Cloudflare)
+    (function adaptRepoUrl() {
+      if (window.location.protocol === "http:" || window.location.protocol === "https:") {
+        const path = window.location.pathname.replace(/\/index\.html$/, "").replace(/\/+$/, "");
+        const liveBase = window.location.origin + path;
+        document.getElementById("cmd-oneliner").textContent =
+          `curl -fsSL ${liveBase}/setup.sh | sudo sh`;
+        document.getElementById("cmd-flat").textContent =
+          `deb [signed-by=/var/jb/usr/share/keyrings/blance-tvos-archive-keyring.gpg] ${liveBase}/ ./`;
+        document.getElementById("cmd-deb822").textContent =
+`Types: deb
+URIs: ${liveBase}/
+Suites: tvos
+Components: main
+Signed-By: /var/jb/usr/share/keyrings/blance-tvos-archive-keyring.gpg`;
+      }
+    })();
+
+    document.querySelectorAll(".copy-btn").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const target = document.getElementById(btn.dataset.copy);
+        try {
+          await navigator.clipboard.writeText(target.textContent);
+          const orig = btn.textContent;
+          btn.textContent = "Copied!";
+          setTimeout(() => (btn.textContent = orig), 1400);
+        } catch (_) {}
+      });
+    });
+
+    const searchInput = document.getElementById("search");
+    const archFilter = document.getElementById("arch-filter");
+    const sectionFilter = document.getElementById("section-filter");
+    const tbody = document.getElementById("pkg-tbody");
+    const shownCount = document.getElementById("shown-count");
+
+    function esc(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function render() {
+      const q = searchInput.value.trim().toLowerCase();
+      const arch = archFilter.value;
+      const sec = sectionFilter.value;
+
+      const filtered = PACKAGES.filter((p) => {
+        if (arch && p.arch !== arch) return false;
+        if (sec && p.section !== sec) return false;
+        if (!q) return true;
+        return (
+          p.name.toLowerCase().includes(q) ||
+          p.version.toLowerCase().includes(q) ||
+          p.section.toLowerCase().includes(q) ||
+          p.summary.toLowerCase().includes(q)
+        );
+      });
+
+      shownCount.textContent = `Showing ${filtered.length} of ${PACKAGES.length}`;
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" class="empty">No matching packages found.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = filtered
+        .map((p) => `
+          <tr>
+            <td class="pkg-name"><a href="${esc(p.filename)}">${esc(p.name)}</a></td>
+            <td class="pkg-ver">${esc(p.version)}</td>
+            <td><span class="pkg-arch ${p.arch === "all" ? "all" : ""}">${esc(p.arch)}</span></td>
+            <td>${esc(p.section)}</td>
+            <td class="pkg-desc">${esc(p.summary)}</td>
+            <td class="pkg-size">${esc(p.sizeHuman)}</td>
+          </tr>
+        `)
+        .join("");
+    }
+
+    searchInput.addEventListener("input", render);
+    archFilter.addEventListener("change", render);
+    sectionFilter.addEventListener("change", render);
+    render();
+  </script>
+</body>
+</html>
