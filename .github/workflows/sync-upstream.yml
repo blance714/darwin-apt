@@ -1,0 +1,171 @@
+name: Sync Upstream to Cloudflare R2
+
+on:
+  schedule:
+    # Daily at 19:15 UTC (03:15 UTC+8)
+    - cron: '15 19 * * *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Sync mode'
+        type: choice
+        default: 'auto'
+        options:
+          - auto
+          - check-only
+          - force-node
+      node_majors:
+        description: 'Node.js major versions to track (comma-separated)'
+        type: string
+        default: '20,22,24'
+      force_node_version:
+        description: 'Node.js version(s) when mode=force-node (e.g. 20.19.0 or latest-20,latest-24)'
+        type: string
+        default: ''
+      apt_default_node_major:
+        description: 'Node.js major version packaged into APT (nodejs + libnode<ABI> + libnode-dev)'
+        type: string
+        default: '22'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sync-upstream
+  cancel-in-progress: false
+
+jobs:
+  check:
+    name: Check Upstream vs R2
+    runs-on: ubuntu-latest
+    outputs:
+      has_work: ${{ steps.check.outputs.has_work }}
+      node_matrix: ${{ steps.check.outputs.node_matrix }}
+      pending_count: ${{ steps.check.outputs.pending_count }}
+    steps:
+      - name: Checkout CI scripts
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            scripts
+
+      - name: Verify AWS CLI
+        run: aws --version
+
+      - name: Check upstream Node.js & Python against R2
+        id: check
+        env:
+          R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+        run: |
+          python3 scripts/ci/check_upstream.py \
+            --mode "${{ inputs.mode || 'auto' }}" \
+            --node-majors "${{ inputs.node_majors || '20,22,24' }}" \
+            --force-node-version "${{ inputs.force_node_version || '' }}" \
+            --apt-default-node-major "${{ inputs.apt_default_node_major || '22' }}"
+
+  build-node:
+    name: Build Node v${{ matrix.version }} (tvOS arm64)
+    needs: check
+    if: needs.check.outputs.has_work == 'true'
+    runs-on: macos-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJson(needs.check.outputs.node_matrix) }}
+    steps:
+      - name: Checkout darwin-apt CI scripts
+        uses: actions/checkout@v4
+        with:
+          path: darwin-apt
+          sparse-checkout: |
+            scripts
+
+      - name: Checkout Procursus (feat/tvos-rootless)
+        uses: actions/checkout@v4
+        with:
+          repository: blance714/Procursus
+          ref: feat/tvos-rootless
+          path: Procursus
+          fetch-depth: 1
+
+      - name: Install lightweight Homebrew build tools
+        run: |
+          brew install \
+            bash \
+            gnu-tar \
+            gnu-sed \
+            grep \
+            gpatch \
+            findutils \
+            coreutils \
+            make \
+            dpkg \
+            fakeroot \
+            ldid-procursus \
+            pkgconf \
+            xz \
+            zstd \
+            icu4c
+
+      - name: Seed Procursus from R2 & cross-compile Node v${{ matrix.version }}
+        env:
+          R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          PROCURSUS_DIR: ${{ github.workspace }}/Procursus
+          OUT_DIR: ${{ github.workspace }}/out-node-${{ matrix.version }}
+          NODE_VERSION: ${{ matrix.version }}
+          BUILD_APT: ${{ matrix.build_apt }}
+          NODE_DATE: ${{ matrix.date }}
+          NODE_NPM: ${{ matrix.npm }}
+          NODE_V8: ${{ matrix.v8 }}
+          NODE_LTS: ${{ matrix.lts }}
+          NODE_SECURITY: ${{ matrix.security }}
+        run: |
+          bash darwin-apt/scripts/ci/build_node_tvos.sh
+
+      - name: Upload Node v${{ matrix.version }} build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: node-v${{ matrix.version }}
+          path: ${{ github.workspace }}/out-node-${{ matrix.version }}
+          retention-days: 3
+
+  publish-r2:
+    name: Sign & Publish to Cloudflare R2
+    needs: [check, build-node]
+    if: needs.check.outputs.has_work == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout scripts and public keyrings
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            scripts/
+            blance-archive-keyring.gpg
+            blance-archive-keyring.asc
+            blance-tvos-archive-keyring.gpg
+            blance-tvos-archive-keyring.asc
+
+      - name: Download build artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+
+      - name: Merge metadata, GPG-sign, and sync atomically to R2
+        env:
+          R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          GPG_PRIVATE_KEY: ${{ secrets.GPG_PRIVATE_KEY }}
+        run: |
+          python3 scripts/ci/publish_r2.py \
+            --repo-root "$PWD" \
+            --artifacts-dir "$PWD/artifacts"

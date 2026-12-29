@@ -9,13 +9,17 @@ from __future__ import annotations
 import argparse
 import datetime
 import email.utils
+import gzip
 import hashlib
 import html
 import json
+import lzma
 import os
 import pathlib
+import shutil
+import subprocess
 import sys
-from typing import Dict, List, Tuple
+from typing import Dict, List, Optional, Tuple
 
 
 ORIGIN = "blance714 Rootless"
@@ -86,11 +90,10 @@ def build_release_file(
     return "\n".join(lines) + "\n"
 
 
-def parse_packages(packages_path: pathlib.Path) -> List[Dict[str, str]]:
-    text = packages_path.read_text(encoding="utf-8", errors="replace")
+def parse_packages_text(text: str) -> List[Dict[str, str]]:
     stanzas: List[Dict[str, str]] = []
     current: Dict[str, str] = {}
-    last_key: str | None = None
+    last_key: Optional[str] = None
 
     for raw_line in text.splitlines():
         if not raw_line.strip():
@@ -114,7 +117,202 @@ def parse_packages(packages_path: pathlib.Path) -> List[Dict[str, str]]:
     return stanzas
 
 
-def verify_packages_index(repo_root: pathlib.Path, packages_path: pathlib.Path) -> List[Dict[str, str]]:
+def parse_packages(packages_path: pathlib.Path) -> List[Dict[str, str]]:
+    return parse_packages_text(packages_path.read_text(encoding="utf-8", errors="replace"))
+
+
+def serialize_stanza(stanza: Dict[str, str]) -> str:
+    lines: List[str] = []
+    for key, val in stanza.items():
+        if not key:
+            continue
+        parts = val.splitlines()
+        if not parts:
+            lines.append(f"{key}:")
+        else:
+            lines.append(f"{key}: {parts[0]}")
+            for cont in parts[1:]:
+                lines.append(f" {cont}")
+    return "\n".join(lines) + "\n"
+
+
+def serialize_packages(stanzas: List[Dict[str, str]]) -> str:
+    if not stanzas:
+        return ""
+    return "\n".join(serialize_stanza(s) for s in stanzas)
+
+
+def compress_packages_file(packages_path: pathlib.Path) -> None:
+    raw = packages_path.read_bytes()
+
+    with gzip.open(str(packages_path) + ".gz", "wb", compresslevel=9) as f_gz:
+        f_gz.write(raw)
+
+    with lzma.open(str(packages_path) + ".xz", "wb", preset=9) as f_xz:
+        f_xz.write(raw)
+
+    zstd_bin = shutil.which("zstd")
+    if not zstd_bin:
+        for candidate in ("/opt/homebrew/bin/zstd", "/usr/local/bin/zstd", "/usr/bin/zstd"):
+            if os.path.isfile(candidate) and os.access(candidate, os.X_OK):
+                zstd_bin = candidate
+                break
+    if not zstd_bin:
+        raise FileNotFoundError("zstd binary not found on PATH")
+    subprocess.run(
+        [zstd_bin, "-19", "-q", "-f", "-k", str(packages_path), "-o", str(packages_path) + ".zst"],
+        check=True,
+    )
+
+
+def scan_local_debs(repo_root: pathlib.Path) -> List[Dict[str, str]]:
+    """Scan local pool/main/**/*.deb using dpkg-deb -f and compute APT checksum fields."""
+    pool_main = repo_root / "pool" / "main"
+    if not pool_main.is_dir():
+        return []
+
+    dpkg_deb = shutil.which("dpkg-deb")
+    if not dpkg_deb:
+        for candidate in ("/opt/homebrew/bin/dpkg-deb", "/usr/local/bin/dpkg-deb", "/usr/bin/dpkg-deb"):
+            if os.path.isfile(candidate) and os.access(candidate, os.X_OK):
+                dpkg_deb = candidate
+                break
+    if not dpkg_deb:
+        raise FileNotFoundError("dpkg-deb binary not found on PATH")
+
+    stanzas: List[Dict[str, str]] = []
+    for deb_path in sorted(pool_main.rglob("*.deb")):
+        if not deb_path.is_file() or deb_path.stat().st_size == 0:
+            continue
+        control_text = subprocess.check_output(
+            [dpkg_deb, "-f", str(deb_path)],
+            stderr=subprocess.DEVNULL,
+            text=True,
+        )
+        parsed = parse_packages_text(control_text)
+        if not parsed:
+            raise RuntimeError(f"Failed to parse control file for {deb_path}")
+        stanza = parsed[0]
+        if not stanza.get("Package") or not stanza.get("Architecture"):
+            raise RuntimeError(f"Missing Package/Architecture in {deb_path}")
+
+        rel_filename = deb_path.relative_to(repo_root).as_posix()
+        data = deb_path.read_bytes()
+
+        # Preserve Debian dpkg-scanpackages field ordering (insert Filename/Size/hashes before Description)
+        ordered: Dict[str, str] = {}
+        desc_val: Optional[str] = None
+        for k, v in stanza.items():
+            if k in ("Filename", "Size", "MD5sum", "SHA1", "SHA256", "SHA512"):
+                continue
+            if k == "Description":
+                desc_val = v
+                continue
+            ordered[k] = v
+
+        ordered["Filename"] = rel_filename
+        ordered["Size"] = str(len(data))
+        ordered["MD5sum"] = hashlib.md5(data).hexdigest()
+        ordered["SHA1"] = hashlib.sha1(data).hexdigest()
+        ordered["SHA256"] = hashlib.sha256(data).hexdigest()
+        ordered["SHA512"] = hashlib.sha512(data).hexdigest()
+        if desc_val is not None:
+            ordered["Description"] = desc_val
+        stanzas.append(ordered)
+
+    return stanzas
+
+
+def merge_and_write_packages(
+    repo_root: pathlib.Path,
+    base_packages_files: List[pathlib.Path],
+    suites: List[str],
+    archs: List[str],
+    keep_versions: bool = False,
+) -> Tuple[List[Dict[str, str]], List[str]]:
+    """
+    Merge existing stanzas from --base-packages with any local .deb files in pool/main/,
+    writing flat Packages* and dists/<suite>/main/binary-<arch>/Packages*.
+    """
+    merged: Dict[Tuple[str, ...], Dict[str, str]] = {}
+
+    def make_key(stanza: Dict[str, str]) -> Tuple[str, ...]:
+        pkg = stanza.get("Package", "").strip()
+        ver = stanza.get("Version", "").strip()
+        arch = stanza.get("Architecture", "").strip()
+        if not pkg or not arch:
+            raise RuntimeError(f"Invalid package stanza missing Package/Architecture: {stanza}")
+        return (pkg, ver, arch) if keep_versions else (pkg, arch)
+
+    base_count = 0
+    for base_path in base_packages_files:
+        if not base_path.is_file():
+            raise FileNotFoundError(f"Base Packages file not found: {base_path}")
+        for stanza in parse_packages(base_path):
+            key = make_key(stanza)
+            merged[key] = stanza
+            base_count += 1
+
+    local_stanzas = scan_local_debs(repo_root)
+    for stanza in local_stanzas:
+        key = make_key(stanza)
+        merged[key] = stanza
+
+    all_stanzas = sorted(
+        merged.values(),
+        key=lambda p: (
+            p.get("Package", "").lower(),
+            p.get("Version", ""),
+            p.get("Architecture", ""),
+        ),
+    )
+    if not all_stanzas:
+        raise RuntimeError("Merged Packages index is empty (no base stanzas and no local .debs)")
+
+    # Auto-discover architectures from merged stanzas + requested --archs (keep 'all' last)
+    arch_set = set(archs) | {s.get("Architecture", "").strip() for s in all_stanzas if s.get("Architecture")}
+    non_all = sorted(a for a in arch_set if a and a != "all")
+    final_archs = non_all + (["all"] if "all" in arch_set else [])
+
+    # Write primary suite indices, then mirror to secondary suites
+    primary_suite = suites[0]
+    for arch in final_archs:
+        if arch == "all":
+            arch_stanzas = [s for s in all_stanzas if s.get("Architecture") == "all"]
+        else:
+            arch_stanzas = [s for s in all_stanzas if s.get("Architecture") in (arch, "all")]
+
+        out_dir = repo_root / "dists" / primary_suite / COMPONENTS / f"binary-{arch}"
+        out_dir.mkdir(parents=True, exist_ok=True)
+        pkg_file = out_dir / "Packages"
+        pkg_file.write_text(serialize_packages(arch_stanzas), encoding="utf-8")
+        compress_packages_file(pkg_file)
+
+    for suite in suites[1:]:
+        for arch in final_archs:
+            src_dir = repo_root / "dists" / primary_suite / COMPONENTS / f"binary-{arch}"
+            dst_dir = repo_root / "dists" / suite / COMPONENTS / f"binary-{arch}"
+            dst_dir.mkdir(parents=True, exist_ok=True)
+            for fname in ("Packages", "Packages.gz", "Packages.xz", "Packages.zst"):
+                shutil.copy2(src_dir / fname, dst_dir / fname)
+
+    # Write flat root Packages*
+    flat_file = repo_root / "Packages"
+    flat_file.write_text(serialize_packages(all_stanzas), encoding="utf-8")
+    compress_packages_file(flat_file)
+
+    print(
+        f"[merge] Base entries read={base_count}, local .debs merged={len(local_stanzas)}, "
+        f"total unique packages={len(all_stanzas)}, archs={final_archs}"
+    )
+    return all_stanzas, final_archs
+
+
+def verify_packages_index(
+    repo_root: pathlib.Path,
+    packages_path: pathlib.Path,
+    allow_remote_missing: bool = False,
+) -> List[Dict[str, str]]:
     stanzas = parse_packages(packages_path)
     if not stanzas:
         raise RuntimeError(f"Packages index is empty: {packages_path}")
@@ -126,23 +324,97 @@ def verify_packages_index(repo_root: pathlib.Path, packages_path: pathlib.Path) 
             raise RuntimeError(f"{packages_path}: {name} missing Filename field")
         if filename.startswith("/") or filename.startswith("./"):
             raise RuntimeError(f"{packages_path}: {name} has non-normalized Filename: {filename}")
+        expected_size = int(pkg.get("Size", "-1"))
+        if expected_size <= 0:
+            raise RuntimeError(f"{packages_path}: {name} has invalid Size: {expected_size}")
+        expected_sha256 = pkg.get("SHA256", "")
+        if not expected_sha256:
+            raise RuntimeError(f"{packages_path}: {name} missing SHA256 field")
+
         deb_path = repo_root / filename
         if not deb_path.is_file():
+            if allow_remote_missing:
+                continue
             raise FileNotFoundError(f"{packages_path}: {name} points to missing file {filename}")
         actual_size = deb_path.stat().st_size
-        expected_size = int(pkg.get("Size", "-1"))
         if actual_size != expected_size:
             raise RuntimeError(
                 f"{packages_path}: {name} Size mismatch (index={expected_size}, disk={actual_size})"
             )
-        expected_sha256 = pkg.get("SHA256", "")
-        if expected_sha256:
-            actual_sha256 = hashlib.sha256(deb_path.read_bytes()).hexdigest()
-            if actual_sha256 != expected_sha256:
-                raise RuntimeError(
-                    f"{packages_path}: {name} SHA256 mismatch (index={expected_sha256}, disk={actual_sha256})"
-                )
+        actual_sha256 = hashlib.sha256(deb_path.read_bytes()).hexdigest()
+        if actual_sha256 != expected_sha256:
+            raise RuntimeError(
+                f"{packages_path}: {name} SHA256 mismatch (index={expected_sha256}, disk={actual_sha256})"
+            )
     return stanzas
+
+
+def sign_and_verify_releases(repo_root: pathlib.Path, suites: List[str], gpg_key_id: str) -> None:
+    gpg = shutil.which("gpg") or "/opt/homebrew/bin/gpg"
+    gpgv = shutil.which("gpgv") or "/opt/homebrew/bin/gpgv"
+    keyring = repo_root / "blance-archive-keyring.gpg"
+    if not keyring.is_file():
+        raise FileNotFoundError(f"Missing public keyring for signature verification: {keyring}")
+
+    targets = [repo_root / "dists" / s for s in suites] + [repo_root]
+    for target_dir in targets:
+        rel = target_dir / "Release"
+        inrel = target_dir / "InRelease"
+        relgpg = target_dir / "Release.gpg"
+        for p in (inrel, relgpg):
+            if p.exists():
+                p.unlink()
+        subprocess.run(
+            [
+                gpg,
+                "--batch",
+                "--yes",
+                "--digest-algo",
+                "SHA512",
+                "--default-key",
+                gpg_key_id,
+                "--clearsign",
+                "-o",
+                str(inrel),
+                str(rel),
+            ],
+            check=True,
+        )
+        subprocess.run(
+            [
+                gpg,
+                "--batch",
+                "--yes",
+                "--digest-algo",
+                "SHA512",
+                "--default-key",
+                gpg_key_id,
+                "-abs",
+                "-o",
+                str(relgpg),
+                str(rel),
+            ],
+            check=True,
+        )
+        subprocess.run(
+            [gpgv, "--keyring", str(keyring), str(inrel)],
+            check=True,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
+        subprocess.run(
+            [gpgv, "--keyring", str(keyring), str(relgpg), str(rel)],
+            check=True,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
+        subprocess.run(
+            [gpg, "--verify", str(inrel)],
+            check=True,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
+    print(f"[sign] Signed & verified Release/InRelease/Release.gpg for suites={suites} + flat root")
 
 
 def generate_setup_sh(
@@ -844,7 +1116,7 @@ Signed-By: /var/jb/usr/share/keyrings/blance-archive-keyring.gpg</pre>
     </section>
 
     <footer>
-      Served via Cloudflare Pages · Source: <a href="https://github.com/blance714/darwin-apt">blance714/darwin-apt</a>
+      Served via Cloudflare R2 · Source: <a href="https://github.com/blance714/darwin-apt">blance714/darwin-apt</a>
     </footer>
   </div>
 
@@ -953,6 +1225,23 @@ def main() -> int:
     parser.add_argument("--gpg-fingerprint", required=True)
     parser.add_argument("--suites", default="stable,tvos")
     parser.add_argument("--archs", default="appletvos-arm64,all")
+    parser.add_argument(
+        "--base-packages",
+        action="append",
+        type=pathlib.Path,
+        default=None,
+        help="Existing Packages index file(s) to merge with local pool/main/*.deb (repeatable)",
+    )
+    parser.add_argument(
+        "--keep-versions",
+        action="store_true",
+        help="When merging with --base-packages, key stanzas by (Package, Version, Architecture) instead of (Package, Architecture)",
+    )
+    parser.add_argument(
+        "--sign",
+        action="store_true",
+        help="Also GPG-sign all suite Release files and flat ./Release into InRelease + Release.gpg and verify",
+    )
     args = parser.parse_args()
 
     repo_root: pathlib.Path = args.repo_root.resolve()
@@ -963,14 +1252,28 @@ def main() -> int:
     date_rfc2822 = email.utils.format_datetime(now_utc, usegmt=False)
     date_human = now_utc.strftime("%Y-%m-%d %H:%M:%S UTC")
 
+    allow_remote_missing = bool(args.base_packages)
+    if args.base_packages:
+        _, archs = merge_and_write_packages(
+            repo_root=repo_root,
+            base_packages_files=args.base_packages,
+            suites=suites,
+            archs=archs,
+            keep_versions=args.keep_versions,
+        )
+
     # 1. Verify flat Packages and every suite/arch Packages index against pool/
-    flat_pkgs = verify_packages_index(repo_root, repo_root / "Packages")
+    flat_pkgs = verify_packages_index(
+        repo_root, repo_root / "Packages", allow_remote_missing=allow_remote_missing
+    )
     suite_counts: Dict[str, Dict[str, int]] = {}
     for suite in suites:
         suite_counts[suite] = {}
         for arch in archs:
             pkg_index = repo_root / "dists" / suite / COMPONENTS / f"binary-{arch}" / "Packages"
-            stanzas = verify_packages_index(repo_root, pkg_index)
+            stanzas = verify_packages_index(
+                repo_root, pkg_index, allow_remote_missing=allow_remote_missing
+            )
             suite_counts[suite][arch] = len(stanzas)
 
     # 2. Write component Release + suite Release for each suite
@@ -1007,6 +1310,10 @@ def main() -> int:
 
     generate_setup_sh(repo_root, args.repo_url, suites[0], args.gpg_fingerprint, keyring_sha256)
     generate_index_html(repo_root, flat_pkgs, args.repo_url, suites, archs, args.gpg_fingerprint, date_human)
+
+    # 5. Optionally GPG-sign and verify
+    if args.sign:
+        sign_and_verify_releases(repo_root, suites, args.gpg_fingerprint)
 
     summary = ", ".join(
         f"{s}=(" + "/".join(f"{a}:{suite_counts[s][a]}" for a in archs) + ")"
