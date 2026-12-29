@@ -26,3 +26,16 @@ Thumbs.db
 __pycache__/
 *.pyc
 .staging/
+
+# Cloudflare R2 hosted binary payloads & generated indices (not tracked in Git)
+/pool/
+/dists/
+/mise/
+/Packages
+/Packages.gz
+/Packages.xz
+/Packages.zst
+/Release
+/Release.gpg
+/InRelease
+/_redirects
