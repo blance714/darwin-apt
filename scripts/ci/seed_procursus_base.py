@@ -274,6 +274,17 @@ def main() -> int:
         if not copied_icu:
             raise RuntimeError("ICU headers (unicode/ucnv.h) missing from libicu-dev and Homebrew icu4c")
 
+    # Fallback: older libbrotli-dev .deb omitted brotli/shared_dictionary.h (included by encode.h).
+    brotli_sd = build_base / "var" / "jb" / "usr" / "include" / "brotli" / "shared_dictionary.h"
+    if not brotli_sd.is_file():
+        brotli_ver = index.get("libbrotli-dev", {}).get("Version", "1.2.1").split("-", 1)[0]
+        url = f"https://raw.githubusercontent.com/google/brotli/v{brotli_ver}/c/include/brotli/shared_dictionary.h"
+        brotli_sd.parent.mkdir(parents=True, exist_ok=True)
+        req = urllib.request.Request(url, headers={"User-Agent": "blance714-darwin-apt-seeder/1.0"})
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            brotli_sd.write_bytes(resp.read())
+        print(f"[seed] Populated missing brotli/shared_dictionary.h (v{brotli_ver}) -> {brotli_sd}")
+
     for sub in stamps:
         stamp_dir = build_work / sub
         stamp_dir.mkdir(parents=True, exist_ok=True)
