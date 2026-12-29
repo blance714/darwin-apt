@@ -120,7 +120,7 @@ jobs:
             xz \
             zstd \
             icu4c
-          curl -fsSL https://raw.githubusercontent.com/julian-klode/triehash/main/triehash -o /opt/homebrew/bin/triehash
+          curl -fsSL https://raw.githubusercontent.com/julian-klode/triehash/master/triehash.pl -o /opt/homebrew/bin/triehash
           chmod 0755 /opt/homebrew/bin/triehash
 
       - name: Seed Procursus from R2 & cross-compile Node v${{ matrix.version }}
