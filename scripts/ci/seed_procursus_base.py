@@ -165,8 +165,8 @@ def rewrite_pkgconfig_prefixes(build_base: pathlib.Path, memo_prefix: str = "/va
     for pc in sorted(pc_dir.glob("*.pc")):
         orig = pc.read_text(encoding="utf-8", errors="replace")
         updated = re.sub(
-            r"^prefix=/var/jb/usr\s*$",
-            f"prefix={new_prefix}",
+            r"^(prefix|exec_prefix)\s*=\s*/var/jb/usr\s*$",
+            rf"\1={new_prefix}",
             orig,
             flags=re.MULTILINE,
         )
@@ -246,6 +246,33 @@ def main() -> int:
 
     rewritten = rewrite_pkgconfig_prefixes(build_base)
     print(f"[seed] Rewrote prefix= in {rewritten} pkg-config (.pc) file(s)")
+
+    # Fallback: older libicu-dev .debs omitted usr/include/unicode; copy identical
+    # headers from Homebrew icu4c if missing so Node.js/V8 find <unicode/ucnv.h>.
+    unicode_dst = build_base / "var" / "jb" / "usr" / "include" / "unicode"
+    if not (unicode_dst / "ucnv.h").is_file():
+        icu_candidates: List[pathlib.Path] = []
+        brew_bin = shutil.which("brew")
+        if brew_bin:
+            proc = subprocess.run(
+                [brew_bin, "--prefix", "icu4c"],
+                text=True,
+                capture_output=True,
+            )
+            if proc.returncode == 0 and proc.stdout.strip():
+                icu_candidates.append(pathlib.Path(proc.stdout.strip()))
+        icu_candidates.extend(sorted(pathlib.Path("/opt/homebrew/opt").glob("icu4c*"), reverse=True))
+        copied_icu = False
+        for cand in icu_candidates:
+            src_unicode = cand / "include" / "unicode"
+            if (src_unicode / "ucnv.h").is_file():
+                unicode_dst.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copytree(src_unicode, unicode_dst, dirs_exist_ok=True)
+                print(f"[seed] Populated missing ICU headers from {src_unicode} -> {unicode_dst}")
+                copied_icu = True
+                break
+        if not copied_icu:
+            raise RuntimeError("ICU headers (unicode/ucnv.h) missing from libicu-dev and Homebrew icu4c")
 
     for sub in stamps:
         stamp_dir = build_work / sub
