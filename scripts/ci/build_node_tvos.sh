@@ -96,7 +96,7 @@ fi
 MISE_VER_DIR="$OUT_DIR/mise/node/v${NODE_VERSION}"
 mkdir -p "$MISE_VER_DIR"
 
-TAR_STAGE="$(mktemp -d)"
+TAR_STAGE="$(mktemp -d "$OUT_DIR/.tar-stage.XXXXXX")"
 trap 'rm -rf "$TAR_STAGE"' EXIT
 PKG_ROOT="$TAR_STAGE/node-v${NODE_VERSION}-tvos-arm64"
 mkdir -p "$PKG_ROOT/bin" "$PKG_ROOT/lib" "$PKG_ROOT/include" "$PKG_ROOT/share"
@@ -126,9 +126,25 @@ ensure_rpath "$PKG_ROOT/bin/node" "@loader_path/../lib"
 ensure_rpath "$PKG_ROOT/bin/node" "/var/jb/usr/lib"
 
 # Re-sign Mach-O binaries with ldid using Procursus entitlements
+# Merge general.xml + nodejs.xml for bin/node to match Procursus SIGN behavior
+python3 - \
+  "$PROCURSUS_DIR/build_misc/entitlements/general.xml" \
+  "$PROCURSUS_DIR/build_misc/entitlements/nodejs.xml" \
+  "$TAR_STAGE/merged-nodejs.xml" <<'PY'
+import pathlib, plistlib, sys
+
+general_path, nodejs_path, out_path = [pathlib.Path(p) for p in sys.argv[1:4]]
+with general_path.open("rb") as f:
+    general = plistlib.load(f)
+with nodejs_path.open("rb") as f:
+    nodejs = plistlib.load(f)
+merged = {**general, **nodejs}
+with out_path.open("wb") as f:
+    plistlib.dump(merged, f, fmt=plistlib.FMT_XML, sort_keys=False)
+PY
 LDID_BIN="$(command -v ldid)"
 "$LDID_BIN" -S"$PROCURSUS_DIR/build_misc/entitlements/general.xml" "$PKG_ROOT/lib/libnode.${NODEJS_ABI}.dylib"
-"$LDID_BIN" -S"$PROCURSUS_DIR/build_misc/entitlements/nodejs.xml" "$PKG_ROOT/bin/node"
+"$LDID_BIN" -S"$TAR_STAGE/merged-nodejs.xml" "$PKG_ROOT/bin/node"
 
 TAR_NAME="node-v${NODE_VERSION}-tvos-arm64.tar.xz"
 DARWIN_ALIAS="node-v${NODE_VERSION}-darwin-arm64.tar.xz"
