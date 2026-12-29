@@ -8,6 +8,8 @@
 set -euo pipefail
 umask 022
 
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
 PROCURSUS_DIR="${PROCURSUS_DIR:?PROCURSUS_DIR is required}"
 NODE_VERSION="${NODE_VERSION:?NODE_VERSION is required (e.g. 22.24.0)}"
 NODE_VERSION="${NODE_VERSION#v}"
@@ -40,7 +42,6 @@ gmake \
   setup
 
 # 2. Seed prebuilt runtime + -dev .debs from R2 into build_base/
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 python3 "$SCRIPT_DIR/seed_procursus_base.py" \
   --procursus-dir "$PROCURSUS_DIR" \
   --target "$MEMO_TARGET" \
