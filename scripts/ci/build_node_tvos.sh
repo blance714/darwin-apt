@@ -24,7 +24,7 @@ NODE_V8="${NODE_V8:-}"
 NODE_LTS="${NODE_LTS:-false}"
 NODE_SECURITY="${NODE_SECURITY:-false}"
 
-export PATH="/opt/homebrew/opt/gnu-tar/libexec/gnubin:/opt/homebrew/opt/gnu-sed/libexec/gnubin:/opt/homebrew/opt/grep/libexec/gnubin:/opt/homebrew/opt/findutils/libexec/gnubin:/opt/homebrew/opt/coreutils/libexec/gnubin:/opt/homebrew/bin:/usr/local/bin:$PATH"
+export PATH="/opt/homebrew/opt/file-formula/bin:/opt/homebrew/opt/gettext/bin:/opt/homebrew/opt/ncurses/bin:/opt/homebrew/opt/gpatch/libexec/gnubin:/opt/homebrew/opt/make/libexec/gnubin:/opt/homebrew/opt/m4/bin:/opt/homebrew/opt/bison/bin:/opt/homebrew/opt/flex/bin:/opt/homebrew/opt/gnu-tar/libexec/gnubin:/opt/homebrew/opt/gnu-sed/libexec/gnubin:/opt/homebrew/opt/grep/libexec/gnubin:/opt/homebrew/opt/findutils/libexec/gnubin:/opt/homebrew/opt/coreutils/libexec/gnubin:/opt/homebrew/bin:/usr/local/bin:$PATH"
 
 SDK_VER="$(xcrun --sdk appletvos --show-sdk-version)"
 echo "[build-node] Node v${NODE_VERSION} | target=${MEMO_TARGET} cfver=${MEMO_CFVER} tvOS SDK=${SDK_VER} | BUILD_APT=${BUILD_APT}"
@@ -33,6 +33,7 @@ cd "$PROCURSUS_DIR"
 
 # 1. Initialize Procursus build directories & SDK stubs
 gmake \
+  MEMO_CI_MINIMAL=1 \
   MEMO_TARGET="$MEMO_TARGET" \
   MEMO_CFVER="$MEMO_CFVER" \
   APPLETVOS_DEPLOYMENT_TARGET="$SDK_VER" \
@@ -52,6 +53,7 @@ BUILD_DIST_DIR="$PROCURSUS_DIR/build_dist/$MEMO_TARGET/$MEMO_CFVER"
 
 rm -rf "$BUILD_WORK/nodejs" "$BUILD_STAGE/nodejs"
 gmake \
+  MEMO_CI_MINIMAL=1 \
   MEMO_TARGET="$MEMO_TARGET" \
   MEMO_CFVER="$MEMO_CFVER" \
   APPLETVOS_DEPLOYMENT_TARGET="$SDK_VER" \
@@ -68,6 +70,7 @@ echo "[build-node] Auto-detected NODEJS_ABI=${NODEJS_ABI} for Node v${NODE_VERSI
 
 # 5. Cross-compile & stage Node.js
 gmake \
+  MEMO_CI_MINIMAL=1 \
   MEMO_TARGET="$MEMO_TARGET" \
   MEMO_CFVER="$MEMO_CFVER" \
   APPLETVOS_DEPLOYMENT_TARGET="$SDK_VER" \
@@ -169,6 +172,7 @@ PY
 if [ "$BUILD_APT" = "true" ]; then
   echo "[build-node] Packaging APT .debs (nodejs, libnode${NODEJS_ABI}, libnode-dev) ..."
   gmake \
+    MEMO_CI_MINIMAL=1 \
     MEMO_TARGET="$MEMO_TARGET" \
     MEMO_CFVER="$MEMO_CFVER" \
     APPLETVOS_DEPLOYMENT_TARGET="$SDK_VER" \
